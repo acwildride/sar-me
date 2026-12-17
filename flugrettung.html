@@ -1,96 +1,287 @@
-<!doctype html><html lang="de"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flugrettung Südtirol | Live-Radar v4.0</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>:root{--ink:#123c46;--petrol:#087e83;--light:#e9f4f3;--bg:#f3f7f8;--line:#d6e4e6;--muted:#647982}*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}header{background:linear-gradient(110deg,#123c46,#087e83);color:white;padding:24px max(22px,calc((100vw - 1420px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}header h1{font-size:27px;margin:3px 0}header p{margin:4px 0;color:#d4efed}.tag{border:1px solid #a9d8d5;border-radius:20px;padding:8px 12px;font-size:13px}main{max-width:1460px;margin:auto;padding:22px}.notice{background:#fff7e7;border:1px solid #e9d5a9;border-radius:10px;padding:12px 15px;margin-bottom:16px;color:#6e521b}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #123c4609}.stat{padding:17px}.stat strong{font-size:26px;display:block;margin-top:6px}.stat small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr);gap:16px}.panel{overflow:hidden}.panelhead{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.panelhead h2{font-size:18px;margin:0}#map{height:560px;background:#e4eeee}.mapnote{padding:11px 16px;color:var(--muted);font-size:12px}.fleet{padding:12px;display:grid;gap:10px}.card{padding:15px;border-left:5px solid var(--petrol)}.card.off{border-left-color:#9fb1b5}.card.stale{border-left-color:#d99c33}.card h3{margin:0 0 5px;font-size:16px}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.badge{font-size:12px;border-radius:16px;padding:5px 9px;background:#edf1f3;color:#52646c;white-space:nowrap}.badge.on{background:#dff5e9;color:#17623b}.badge.old{background:#fff1d5;color:#835700}.warn{margin-top:8px;font-size:12px;background:#fff1ef;border:1px solid #e8bdb5;color:#852e25;border-radius:8px;padding:7px 9px}.meta{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}button,select,input{font:inherit}button{background:var(--petrol);border:0;color:white;border-radius:8px;padding:9px 13px;cursor:pointer}button.secondary{background:#e6f1f1;color:var(--ink)}button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible{outline:3px solid #f7b955;outline-offset:2px}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.status{margin:14px 0;padding:13px 16px;border:1px solid var(--line);background:white;border-radius:10px;font-size:14px}.status.error{background:#fff1ef;border-color:#e8bdb5;color:#852e25}.status.warn{background:#fff7e7;border-color:#e9d5a9;color:#6e521b}.status.ok{background:#e8f6ee;color:#1c633f}.foot{margin-top:16px;color:#607781;font-size:12px;line-height:1.65}.leaflet-popup-content{font-family:Segoe UI,Arial,sans-serif}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.helicon{font-size:25px;text-shadow:0 1px 2px white;transform-origin:center}.helicon.other{font-size:17px;filter:grayscale(1)}.tiny{font-size:12px;color:var(--muted)}table.others{width:100%;border-collapse:collapse;font-size:12px}table.others td,table.others th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}table.others th{color:var(--muted);font-weight:600}@media(max-width:900px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#map{height:440px}}@media(max-width:440px){main{padding:12px}.stat{padding:12px}.stat strong{font-size:21px}header{padding:18px}header h1{font-size:23px}}body.dark{--ink:#d9ecee;--petrol:#38a9ad;--light:#173a41;--bg:#0d2028;--line:#35515a;--muted:#a6bfc5;color:var(--ink)}body.dark .stat,body.dark .card,body.dark .panel,body.dark .status{background:#172e37}body.dark .notice,body.dark .status.warn{background:#40351f;color:#f3dfae;border-color:#78653b}body.dark .badge{background:#2b4851;color:#d4e6e8}body.dark .badge.on{background:#1c513d;color:#aef2c9}body.dark .badge.old{background:#5c471e;color:#ffe3a1}body.dark .warn{background:#4b2928;color:#ffcbca;border-color:#7a3f3c}body.dark button.secondary{background:#33545b;color:#eefbfb}body.dark .status.ok{background:#183e34;color:#b2f2d0}body.dark .status.error{background:#4b2928;color:#ffcbca}body.dark input{background:#203b43;color:#f0fbfc}#addForm{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px}#addForm[hidden]{display:none}#addForm input{width:100%;padding:9px;border:1px solid var(--line);border-radius:7px}#addForm label{font-size:13px;font-weight:600}.remove{font-size:12px;padding:5px 8px;background:#9a4b47;margin-top:8px}body.dark .foot{color:#adc4c9}</style></head><body><header><div><div style="letter-spacing:.15em;font-size:12px;opacity:.85" id="dept">ANÄSTHESIE & INTENSIVSTATION MERAN</div><h1>🚁 <span id="title">Flugrettung Südtirol</span></h1><p id="sub">Transponder-Monitor · ADS-B · Flugparameter & Flugspur</p></div><div class="controls"><button type="button" id="lang" class="secondary">DE / IT</button><button type="button" id="theme" class="secondary">☾ Dunkel</button><span class="tag">v4.0 · by A. Clara</span></div></header>
-<main>
-<div class="notice" id="notice"></div>
-<div class="stats"><div class="stat"><small id="sMon"></small><strong id="countMon">–</strong></div><div class="stat"><small id="sSig"></small><strong id="countLive">–</strong></div><div class="stat"><small id="sPos"></small><strong id="countPos">–</strong></div><div class="stat"><small id="sLast"></small><strong id="lastCheck" style="font-size:19px">–</strong></div></div>
-<div class="layout"><section class="panel"><div class="panelhead"><h2 id="hMap"></h2><div class="controls"><button id="refresh"></button><button id="fit" class="secondary"></button><label class="tiny"><input type="checkbox" id="showOthers" checked> <span id="lOthers"></span></label></div></div><div id="map" role="region" aria-label="Karte"></div><div class="mapnote"><div class="legend"><span><i class="dot" style="background:#087e83"></i><span id="lg1"></span></span><span><i class="dot" style="background:#d99c33"></i><span id="lg2"></span></span><span><i class="dot" style="background:#9aa9ad"></i><span id="lg4"></span></span><span><i class="dot" style="background:#71868b"></i><span id="lg3"></span></span></div><p id="mapnote"></p></div></section>
-<section class="panel"><div class="panelhead"><h2 id="hFleet"></h2><span class="tiny" id="interval"></span></div><div class="fleet" id="fleet"></div><div class="fleet"><button type="button" id="addToggle"></button><form id="addForm" hidden><label for="reg" id="lReg"></label><input id="reg" required placeholder="I-XXXX" maxlength="12"><label for="hex" id="lHex"></label><input id="hex" placeholder="300abc" maxlength="6"><p class="tiny" id="formHint"></p><button type="submit" id="save"></button><button type="button" class="secondary" id="cancelAdd"></button></form></div></section></div>
-<div class="status" id="status" aria-live="polite"></div>
-<section class="panel" style="margin-top:16px"><div class="panelhead"><h2 id="hOthers"></h2><span class="tiny" id="othersHint"></span></div><div style="padding:8px 12px;overflow-x:auto"><table class="others"><thead><tr><th id="tReg"></th><th id="tTyp"></th><th id="tCall"></th><th id="tAlt"></th><th id="tSpd"></th><th id="tCon"></th></tr></thead><tbody id="othersBody"></tbody></table></div></section>
-<section class="panel" style="margin-top:16px"><div class="panelhead"><h2 id="hSet"></h2></div><div style="padding:16px"><label for="endpoint"><b id="lApi"></b></label><div class="controls" style="margin-top:8px"><input id="endpoint" style="flex:1;min-width:200px;padding:10px;border:1px solid var(--line);border-radius:8px"><button id="apply"></button></div><p class="tiny" id="apihint"></p></div></section>
-<p class="foot" id="foot"></p>
-</main>
+<!doctype html><html lang="de" data-theme="light"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flugrettung Südtirol | Live-Radar v0.2</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root,[data-theme="light"]{color-scheme:light;
+ --bg:#f4f5f3;--fl:#fcfcfb;--fl2:#f0efec;--rand:#e1e0db;--rand2:#cfcdc6;
+ --tx:#0b0b0b;--tx2:#52514e;--tx3:#7a7975;--akzent:#1c5cab;--akzent-bg:#e6f0fc;
+ --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#8a52c7;--s5:#e87ba4;--s6:#eda100;
+ --ok:#0ca30c;--gelb:#fab219;--rot:#d03b3b;--grau:#9b9a94;
+ --ok-bg:#e8f6e8;--gelb-bg:#fff5dc;--rot-bg:#fbe7e7;--grau-bg:#efeeea;
+ --grid:#e8e7e2;--schatten:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);--karte:#e4e6e1}
+[data-theme="dark"]{color-scheme:dark;
+ --bg:#121211;--fl:#1a1a19;--fl2:#222220;--rand:#2e2e2b;--rand2:#3d3d39;
+ --tx:#f0efec;--tx2:#c3c2b7;--tx3:#8f8e86;--akzent:#6da7ec;--akzent-bg:#1c2a3d;
+ --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#a274e0;--s5:#d55181;--s6:#c98500;
+ --ok:#2bbf4a;--gelb:#fab219;--rot:#e05252;--grau:#6f6e68;
+ --ok-bg:#16301a;--gelb-bg:#33290f;--rot-bg:#3d1c1c;--grau-bg:#262624;
+ --grid:#2a2a27;--schatten:0 1px 2px rgba(0,0,0,.4);--karte:#1b1c1d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.kopf{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:18px;padding:10px 22px;background:var(--fl);border-bottom:1px solid var(--rand);flex-wrap:wrap}
+.marke{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--akzent);display:grid;place-items:center}
+.logo svg{width:28px;height:28px}
+.kopf h1{margin:0;font-size:18px;line-height:1.2}.marke span{font-size:12px;color:var(--tx2)}
+.rechts{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kopf-stand{font-size:12px;line-height:1.35;color:var(--tx2);text-align:right}.kopf-stand b{color:var(--tx)}
+.seg{display:inline-flex;border:1px solid var(--rand2);border-radius:9px;overflow:hidden;background:var(--fl)}
+.seg button{border:0;background:transparent;padding:5px 12px;cursor:pointer;color:var(--tx2);font-size:13px;font-weight:600}
+.seg button.an{background:var(--akzent-bg);color:var(--akzent)}
+.version{font-size:12px;color:var(--tx2);border:1px solid var(--rand2);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1480px;margin:0 auto;padding:18px 22px 40px}
+.hinweis{border-left:4px solid var(--gelb);background:var(--gelb-bg);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--tx);margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.karte,.kpi{background:var(--fl);border:1px solid var(--rand);border-radius:12px;box-shadow:var(--schatten)}
+.kpi{padding:14px 16px}.kpi .lbl{font-size:12.5px;color:var(--tx2);display:flex;gap:6px;align-items:center}
+.kpi .val{font-size:28px;font-weight:650;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .ctx{font-size:12px;color:var(--tx3)}
+.punkt{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.haupt{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);gap:14px;align-items:start}
+.kartenkopf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--rand)}
+.kartenkopf h2{margin:0;font-size:15px;margin-right:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--tx2);cursor:pointer;user-select:none}
+#map{height:640px;background:var(--karte)}
+.leaflet-container{font:inherit}
+.kartenfuss{padding:10px 14px;font-size:12px;color:var(--tx3);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.kartenfuss i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.flotte{display:grid;gap:10px;max-height:760px;overflow:auto;padding-right:2px}
+.fz{background:var(--fl);border:1px solid var(--rand);border-radius:12px;box-shadow:var(--schatten);padding:12px 14px;border-left:4px solid var(--farbe,var(--grau));cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.fz:hover{box-shadow:0 2px 14px rgba(0,0,0,.09)}.fz.fokus{outline:2px solid var(--farbe);outline-offset:-1px}
+.fz.leer{opacity:.78;padding:9px 14px}
+.fz-kopf{display:flex;align-items:center;gap:10px}
+.fz-kopf h3{margin:0;font-size:15px}.fz-kopf .reg{font-size:12px;color:var(--tx2)}
+.status{margin-left:auto;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.status.live{background:var(--ok-bg);color:var(--ok)}.status.alt{background:var(--gelb-bg);color:#9a6a00}.status.aus{background:var(--grau-bg);color:var(--tx2)}.status.warn{background:var(--rot-bg);color:var(--rot)}
+[data-theme="dark"] .status.alt{color:var(--gelb)}
+.status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:5px;animation:puls 1.6s infinite}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(12,163,12,.55)}70%{box-shadow:0 0 0 6px rgba(12,163,12,0)}100%{box-shadow:0 0 0 0 rgba(12,163,12,0)}}
+.werte{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:10px 12px;align-items:center;margin-top:10px}
+.kompass{width:58px;height:58px;grid-row:span 2}
+.wert .k{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em}
+.wert .v{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.wert .v small{font-size:11.5px;font-weight:500;color:var(--tx2);margin-left:2px}
+.spark{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spark figure{margin:0}.spark figcaption{font-size:11px;color:var(--tx3);display:flex;justify-content:space-between}
+.spark svg{display:block;width:100%;height:46px;overflow:visible}
+.zeile{margin-top:8px;font-size:12px;color:var(--tx2);display:flex;flex-wrap:wrap;gap:4px 12px}
+.zeile b{color:var(--tx);font-weight:600}
+.empfang{height:4px;border-radius:2px;background:var(--grid);margin-top:9px;overflow:hidden}.empfang i{display:block;height:100%;background:var(--ok)}
+.warnung{margin-top:8px;font-size:12px;background:var(--rot-bg);color:var(--rot);border-radius:8px;padding:6px 9px}
+.entfernen{margin-top:8px;font-size:12px;border:1px solid var(--rand2);background:transparent;border-radius:7px;padding:3px 9px;cursor:pointer;color:var(--tx2)}
+.neu{background:var(--fl);border:1px dashed var(--rand2);border-radius:12px;padding:10px 14px}
+.neu>button{border:0;background:none;color:var(--akzent);font-weight:600;cursor:pointer;padding:2px 0}
+#addForm{display:grid;gap:7px;margin-top:8px}#addForm[hidden]{display:none}
+#addForm input{width:100%;padding:8px;border:1px solid var(--rand2);border-radius:7px;background:var(--fl);color:var(--tx);font:inherit}
+#addForm label{font-size:12.5px;font-weight:600}.knopf{border:0;border-radius:8px;padding:7px 12px;background:var(--akzent);color:#fff;cursor:pointer;font-weight:600}
+[data-theme="dark"] .knopf{color:#0b0b0b}.knopf.zweit{background:var(--fl2);color:var(--tx)}
+h2.sek{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--tx2);margin:22px 0 10px;font-weight:650}
+table.weitere{width:100%;border-collapse:collapse;font-size:13px}
+table.weitere th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx3);font-weight:600;text-align:left;padding:8px 12px;border-bottom:1px solid var(--rand)}
+table.weitere td{padding:8px 12px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+table.weitere tbody tr{cursor:pointer}table.weitere tbody tr:hover{background:var(--fl2)}table.weitere tr.fokus{background:var(--akzent-bg)}
+.zeigen{font-size:12px;color:var(--akzent);font-weight:600;white-space:nowrap}
+.meldung{margin:12px 0 0;padding:9px 13px;border-radius:10px;font-size:13px;border:1px solid var(--rand);background:var(--fl)}
+.meldung.ok{border-left:4px solid var(--ok)}.meldung.warn{border-left:4px solid var(--gelb);background:var(--gelb-bg)}.meldung.fehler{border-left:4px solid var(--rot);background:var(--rot-bg)}
+.fuss{margin-top:18px;font-size:12px;color:var(--tx3);line-height:1.6}
+details.quelle{margin-top:12px;font-size:12.5px;color:var(--tx2)}details.quelle input{width:100%;padding:7px;border:1px solid var(--rand2);border-radius:7px;background:var(--fl);color:var(--tx);margin:6px 0}
+.heli{position:relative;width:52px;height:52px}
+.heli .rumpf{position:absolute;inset:0;transition:transform .8s ease}
+.heli svg{width:52px;height:52px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.heli.klein{width:30px;height:30px}.heli.klein svg{width:30px;height:30px}
+.heli .name{position:absolute;top:48px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--fl);color:var(--tx);border:1px solid var(--rand2);box-shadow:var(--schatten)}
+.heli.klein .name{top:28px;font-weight:600;color:var(--tx2)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--fl);color:var(--tx)}
+.leaflet-popup-content{margin:10px 12px;font-size:12.5px;line-height:1.5}
+[data-theme="dark"] .leaflet-bar a{background:#222220;color:#f0efec;border-color:#3d3d39}
+[data-theme="dark"] .leaflet-control-attribution{background:rgba(26,26,25,.8);color:#8f8e86}[data-theme="dark"] .leaflet-control-attribution a{color:#6da7ec}
+[data-theme="dark"] .leaflet-tooltip{background:#222220;color:#f0efec;border-color:#3d3d39}
+@media(max-width:1000px){.haupt{grid-template-columns:1fr}#map{height:460px}.flotte{max-height:none}}
+@media(prefers-reduced-motion:reduce){.status.live::before{animation:none}}
+</style></head><body>
+<header class="kopf"><div class="marke"><div class="logo"><svg viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#fff"><ellipse cx="0" cy="-3" rx="5" ry="8"/><rect x="-1.1" y="3" width="2.2" height="14" rx="1"/><rect x="-5" y="15" width="10" height="2" rx="1"/></g><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"><line x1="-17" y1="-3" x2="17" y2="-3"/><line x1="0" y1="-20" x2="0" y2="14"/></g></svg></div><div><h1 id="title"></h1><span id="dept"></span></div></div>
+<div class="rechts"><div class="kopf-stand" id="kopfStand"></div><div class="seg" role="group" aria-label="Sprache"><button id="bDe">DE</button><button id="bIt">IT</button></div><div class="seg" role="group" aria-label="Darstellung"><button id="bHell"></button><button id="bDunkel"></button></div><span class="version">v0.2 · by A. Clara</span></div></header>
+<div class="wrap">
+<div class="hinweis" id="notice"></div>
+<div class="kpis">
+ <div class="kpi"><div class="lbl" id="kMon"></div><div class="val" id="vMon">–</div><div class="ctx" id="cMon"></div></div>
+ <div class="kpi"><div class="lbl"><i class="punkt" style="background:var(--ok)"></i><span id="kLive"></span></div><div class="val" id="vLive">–</div><div class="ctx" id="cLive"></div></div>
+ <div class="kpi"><div class="lbl" id="kAir"></div><div class="val" id="vAir">–</div><div class="ctx" id="cAir"></div></div>
+ <div class="kpi"><div class="lbl" id="kOther"></div><div class="val" id="vOther">–</div><div class="ctx" id="cOther"></div></div>
+ <div class="kpi"><div class="lbl" id="kStand"></div><div class="val" id="vStand">–</div><div class="ctx" id="cStand"></div></div>
+</div>
+<div class="haupt">
+ <section class="karte" style="overflow:hidden"><div class="kartenkopf"><h2 id="hMap"></h2>
+  <div class="seg" role="group" id="segZeit"><button data-h="1">1 h</button><button data-h="3">3 h</button><button data-h="12">12 h</button></div>
+  <label class="chip"><input type="checkbox" id="showOthers" checked><span id="lOthers"></span></label>
+  <div class="seg"><button id="fit"></button></div></div>
+  <div id="map" role="region" aria-label="Karte"></div>
+  <div class="kartenfuss"><span><i style="background:var(--s1)"></i><span id="lg1"></span></span><span><i style="background:var(--grau)"></i><span id="lg2"></span></span><span id="lg3"></span></div>
+ </section>
+ <aside><div class="flotte" id="fleet"></div>
+  <div class="neu" style="margin-top:10px"><button type="button" id="addToggle"></button><form id="addForm" hidden><label for="reg" id="lReg"></label><input id="reg" required placeholder="I-XXXX" maxlength="12"><label for="hex" id="lHex"></label><input id="hex" placeholder="300abc" maxlength="6"><div style="font-size:12px;color:var(--tx3)" id="formHint"></div><div style="display:flex;gap:8px"><button type="submit" class="knopf" id="save"></button><button type="button" class="knopf zweit" id="cancelAdd"></button></div></form></div>
+ </aside>
+</div>
+<div class="meldung" id="status" aria-live="polite"></div>
+<h2 class="sek" id="hOthers"></h2>
+<div class="karte" style="overflow-x:auto"><table class="weitere"><thead><tr><th id="tReg"></th><th id="tTyp"></th><th id="tCall"></th><th id="tAlt"></th><th id="tSpd"></th><th id="tDist"></th><th id="tCon"></th><th></th></tr></thead><tbody id="othersBody"></tbody></table></div>
+<details class="quelle"><summary id="hSet"></summary><label for="endpoint" id="lApi"></label><input id="endpoint"><button class="knopf" id="apply"></button><p id="apihint"></p></details>
+<p class="fuss" id="foot"></p>
+</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>(()=>{'use strict';
 const DEFAULT_DATA='https://raw.githubusercontent.com/acwildride/sar-me/flugrettung-daten/live.json';
-const FRESH_S=120, DATA_STALE_S=900, GAP_S=600, POLL_MS=300000;
+const FRESH_S=120,DATA_STALE_S=900,GAP_S=600,POLL_MS=300000,KH_MERAN=[46.6695,11.1497];
+const SUEDTIROL=[[46.22,10.38],[47.09,12.48]];
+const FARBEN=['--s1','--s2','--s3','--s4','--s5','--s6'];
 const $=id=>document.getElementById(id),safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const T={de:{dept:'ANÄSTHESIE & INTENSIVSTATION MERAN',title:'Flugrettung Südtirol',sub:'Transponder-Monitor · ADS-B · Flugparameter & Flugspur',
-notice:'<b>Hinweis:</b> „Kein Empfang“ bedeutet nicht „Transponder ausgeschaltet“ oder „nicht im Einsatz“. Niedrig fliegende Hubschrauber in Tälern werden oft nicht von Bodenempfängern erfasst. Nicht für Disposition, Navigation oder Einsatzentscheidungen verwenden.',
-mon:'Überwachte Maschinen',signals:'Aktuelle Signale',pos:'Mit aktueller Position',last:'Datenstand',map:'Flugkarte · Südtirol',refresh:'Jetzt abfragen',fit:'Alle anzeigen',others:'andere Hubschrauber',fleet:'Hubschrauberstatus',interval:'Zentral alle 5 Minuten',add:'+ Ersatzmaschine hinzufügen',reg:'Kennzeichen',hex:'ICAO24 (optional)',hint:'Ohne ICAO24 wird das Kennzeichen in den aktuell empfangenen Hubschraubern der Region gesucht. Ist die Maschine gerade nicht sichtbar, bitte ICAO24 eintragen. Gespeichert nur in diesem Browser.',save:'Hinzufügen',cancel:'Abbrechen',light:'☀ Hell',dark:'☾ Dunkel',base:'Basis',received:'Empfang',recvNoPos:'Empfang ohne Position',old:'Zuletzt gesehen',none:'Kein Empfang',contact:'Letzter Kontakt',nodata:'Nicht empfangen (Aufzeichnung seit 17.12.2026, Rückblick max. 7 Tage)',height:'Höhe',speed:'Geschw.',heading:'Kurs',climb:'Steig-/Sinkrate',ground:'Am Boden',track:'Flugspur (12 h)',route:'Ziel/Route',unavailable:'nicht verfügbar',lastpos:'Letzte Position',nopos:'Keine Position bekannt',remove:'Entfernen',points:'Punkte',yes:'Ja',no:'Nein',ago:'vor',checking:'Live-Daten werden geladen …',success:'Daten geladen',failed:'Live-Daten konnten nicht geladen werden',blocked:'Netzwerk oder Datenspeicher nicht erreichbar. Angezeigte Werte sind ggf. veraltet.',srcFail:'Der Datensammler konnte die Quelle zuletzt nicht abfragen',dataStale:'Achtung: Der zentrale Datensammler hat seit über 15 Minuten keine neuen Daten geliefert. Alle Angaben sind veraltet.',lookupFail:'Kennzeichen derzeit nicht im Empfang. Bitte ICAO24 manuell eintragen.',added:'Ersatzmaschine hinzugefügt',deleted:'Ersatzmaschine entfernt',duplicate:'Kennzeichen oder ICAO24 bereits vorhanden',invalid:'Ungültiges Kennzeichen oder ICAO24',stale:'Ältere Position',current:'Aktueller Empfang',legend1:'Aktuelle Position',legend2:'Ältere Position / Spur',legend3:'Stützpunkt, keine Flugposition',legend4:'Andere Hubschrauber',mapnote:'Positionen und Spuren stammen ausschließlich aus empfangenen ADS-B-/MLAT-Meldungen (zentral gespeichert, 12 Stunden). Bei Empfangslücken über 10 Minuten wird die Spur unterbrochen; die Linie ist keine verifizierte Flugroute.',checkId:'Kennung prüfen',mismatch:'Kennzeichen-Prüfung: Unter dieser ICAO24 meldet sich derzeit {g} ({t}), nicht {e}. Zuordnung bitte mit HELI/Betreiber prüfen.',hOthers:'Weitere Hubschrauber im Empfangsbereich',othersHint:'Nur zur Orientierung, z. B. Ersatz- oder Nachbarmaschinen',tReg:'Kennzeichen',tTyp:'Typ',tCall:'Rufzeichen',tAlt:'Höhe',tSpd:'Geschw.',tCon:'Kontakt',noOthers:'Derzeit keine weiteren Hubschrauber empfangen.',settings:'Datenquelle',api:'Adresse der Live-Daten (zentraler read-only Datensammler)',apply:'Übernehmen',apihint:'Die Live-Daten erzeugt ein Datensammler auf CLAUDE-SRV alle 5 Minuten aus EINER gemeinsamen Abfrage bei adsb.lol und legt sie im GitHub-Repository sar-me ab. Browser fragen nur diese Datei ab, nie direkt einen Drittanbieter. Keine API-Schlüssel im HTML.',
-foot:'Datenquelle: adsb.lol (Community-ADS-B-Netz, Lizenz ODbL 1.0) über zentralen Datensammler · Kartenmaterial: Esri, OpenStreetMap-Mitwirkende · Leaflet. Daten nicht garantiert vollständig. Ziel und Route werden nicht übertragen. „Empfang“ = Meldung höchstens 120 s vor dem Datenstand. Bei 5-Minuten-Takt können kurze Signale übersehen werden. Ersatzmaschinen, Sprache und Ansicht werden nur lokal im Browser gespeichert.',
-units:{m:' m',kmh:' km/h',mmin:' m/min'},rec:'Datensätze'},
-it:{dept:'ANESTESIA E TERAPIA INTENSIVA MERANO',title:'Elisoccorso Alto Adige',sub:'Monitor transponder · ADS-B · Parametri di volo e traccia',
-notice:'<b>Attenzione:</b> «Nessuna ricezione» non significa «transponder spento» o «fuori servizio». Gli elicotteri a bassa quota nelle valli spesso non vengono rilevati dai ricevitori a terra. Non utilizzare per la gestione degli interventi, la navigazione o decisioni operative.',
-mon:'Elicotteri monitorati',signals:'Segnali attuali',pos:'Con posizione attuale',last:'Aggiornamento dati',map:'Mappa di volo · Alto Adige',refresh:'Aggiorna ora',fit:'Mostra tutti',others:'altri elicotteri',fleet:'Stato elicotteri',interval:'Aggiornamento centrale ogni 5 minuti',add:'+ Aggiungi elicottero sostitutivo',reg:'Marche di registrazione',hex:'ICAO24 (facoltativo)',hint:'Senza ICAO24 la registrazione viene cercata tra gli elicotteri attualmente ricevuti nella regione. Se il velivolo non è visibile, inserire il codice ICAO24. Salvato solo in questo browser.',save:'Aggiungi',cancel:'Annulla',light:'☀ Chiaro',dark:'☾ Scuro',base:'Base',received:'Ricezione',recvNoPos:'Ricezione senza posizione',old:'Ultimo rilevamento',none:'Nessuna ricezione',contact:'Ultimo contatto',nodata:'Non ricevuto (registrazione dal 17/12/2026, max. 7 giorni)',height:'Quota',speed:'Velocità',heading:'Rotta',climb:'Salita/discesa',ground:'A terra',track:'Traccia (12 h)',route:'Destinazione/itinerario',unavailable:'non disponibile',lastpos:'Ultima posizione',nopos:'Nessuna posizione nota',remove:'Rimuovi',points:'punti',yes:'Sì',no:'No',ago:'',checking:'Caricamento dati live …',success:'Dati caricati',failed:'Impossibile caricare i dati live',blocked:'Rete o archivio dati non raggiungibile. I valori mostrati potrebbero essere obsoleti.',srcFail:'Il raccoglitore dati non è riuscito a interrogare la fonte',dataStale:'Attenzione: il raccoglitore centrale non fornisce nuovi dati da oltre 15 minuti. Tutte le informazioni sono obsolete.',lookupFail:'Registrazione al momento non ricevuta. Inserire manualmente il codice ICAO24.',added:'Elicottero sostitutivo aggiunto',deleted:'Elicottero sostitutivo rimosso',duplicate:'Registrazione o ICAO24 già presente',invalid:'Registrazione o ICAO24 non valido',stale:'Posizione precedente',current:'Ricezione attuale',legend1:'Posizione attuale',legend2:'Posizione / traccia precedente',legend3:'Base, non posizione di volo',legend4:'Altri elicotteri',mapnote:'Posizioni e tracce provengono esclusivamente da messaggi ADS-B/MLAT ricevuti (memorizzati centralmente, 12 ore). In caso di interruzioni di ricezione oltre 10 minuti la traccia viene interrotta; la linea non è un percorso di volo verificato.',checkId:'Verificare codice',mismatch:'Verifica registrazione: con questo ICAO24 trasmette attualmente {g} ({t}), non {e}. Verificare l’assegnazione con HELI/operatore.',hOthers:'Altri elicotteri nell’area di ricezione',othersHint:'Solo orientativo, ad es. velivoli sostitutivi o limitrofi',tReg:'Registrazione',tTyp:'Tipo',tCall:'Nominativo',tAlt:'Quota',tSpd:'Velocità',tCon:'Contatto',noOthers:'Al momento nessun altro elicottero ricevuto.',settings:'Fonte dati',api:'Indirizzo dei dati live (raccoglitore centrale di sola lettura)',apply:'Applica',apihint:'I dati live vengono generati ogni 5 minuti da un raccoglitore su CLAUDE-SRV con UNA sola interrogazione ad adsb.lol e salvati nel repository GitHub sar-me. I browser leggono solo questo file e mai direttamente un fornitore esterno. Nessuna chiave API nel file HTML.',
-foot:'Fonte: adsb.lol (rete ADS-B comunitaria, licenza ODbL 1.0) tramite raccoglitore centrale · Mappa: Esri, contributori OpenStreetMap · Leaflet. Dati non garantiti completi. Destinazione e itinerario non vengono trasmessi. «Ricezione» = messaggio al massimo 120 s prima dell’aggiornamento dati. Con intervalli di 5 minuti si possono perdere segnali brevi. Elicotteri sostitutivi, lingua e tema salvati solo localmente nel browser.',
-units:{m:' m',kmh:' km/h',mmin:' m/min'},rec:'record'}};
+const T={de:{dept:'Anästhesie & Intensivstation Meran',title:'Flugrettung Südtirol · Live-Radar',
+notice:'<b>Hinweis:</b> „Kein Empfang“ bedeutet nicht „Transponder aus“ oder „nicht im Einsatz“ – tief fliegende Hubschrauber in Tälern erreichen oft keinen Bodenempfänger. Die Route zeigt nur tatsächlich empfangene Positionen. Nicht für Disposition, Navigation oder Einsatzentscheidungen.',
+mon:'Überwachte Maschinen',monC:'Stamm + Ersatz',live:'Aktueller Empfang',liveC:'Meldung ≤ 2 min vor Datenstand',air:'In der Luft',airC:'mit aktueller Position',other:'Weitere Hubschrauber',otherC:'im Empfangsbereich',stand:'Datenstand',standC:'zentral alle 5 min',
+map:'Flugkarte Südtirol',others:'Weitere Hubschrauber',fit:'Alle zeigen',lg1:'Beobachtete Route (Farbe je Maschine, verblasst mit Alter, Pfeile = Flugrichtung)',lg2:'Weitere Hubschrauber',lg3:'Lücken über 10 min werden nicht verbunden',
+add:'+ Ersatzmaschine hinzufügen',reg:'Kennzeichen',hex:'ICAO24 (optional)',hint:'Ohne ICAO24 wird das Kennzeichen unter den empfangenen Hubschraubern gesucht. Nur in diesem Browser gespeichert; dauerhaft für alle über die zentrale Flottenliste.',save:'Hinzufügen',cancel:'Abbrechen',light:'Hell',dark:'Dunkel',
+sLive:'Empfang',sLiveNoPos:'Empfang ohne Position',sOld:'Zuletzt',sNone:'Kein Empfang',sCheck:'Kennung prüfen',
+alt:'Höhe',spd:'Geschw.',vs:'Steigen',sq:'Squawk',crs:'Kurs',ground:'am Boden',altP:'Höhenprofil',spdP:'Geschwindigkeit',
+base:'Basis',kh:'KH Meran',src:'Quelle',call:'Rufzeichen',type:'Typ',airtime:'beob. Flugzeit heute',last:'Letzte Position',nopos:'keine Position',
+none:'Seit Aufzeichnungsbeginn (17.12.2026) nicht empfangen.',remove:'Entfernen',
+srcA:'ADS-B',srcM:'MLAT',srcS:'Mode-S (ohne Position)',
+checking:'Live-Daten werden geladen …',success:'Live-Daten geladen',failed:'Live-Daten nicht erreichbar',blocked:'Angezeigte Werte sind ggf. veraltet.',srcFail:'Der Datensammler konnte die Quelle zuletzt nicht abfragen',dataStale:'Achtung: Seit über 15 Minuten keine neuen Daten vom zentralen Datensammler – alle Angaben veraltet.',
+lookupFail:'Kennzeichen derzeit nicht im Empfang – bitte ICAO24 eintragen.',added:'Ersatzmaschine hinzugefügt',deleted:'Ersatzmaschine entfernt',duplicate:'Bereits vorhanden',invalid:'Ungültiges Kennzeichen oder ICAO24',
+mismatch:'Unter dieser ICAO24 meldet sich {g} ({t}), nicht {e}. Zuordnung prüfen.',hOthers:'Weitere Hubschrauber im Empfangsbereich',tReg:'Kennzeichen',tTyp:'Typ',tCall:'Rufzeichen',tAlt:'Höhe',tSpd:'Geschw.',tDist:'Entf. KH Meran',tCon:'Kontakt',show:'Auf Karte ›',noOthers:'Derzeit keine weiteren Hubschrauber empfangen.',
+settings:'Datenquelle',api:'Adresse der Live-Daten',apply:'Übernehmen',apihint:'CLAUDE-SRV fragt alle 5 Minuten EINMAL zentral bei adsb.lol ab und legt das Ergebnis im GitHub-Repository sar-me ab; Browser lesen nur diese Datei. Keine Schlüssel im HTML.',
+foot:'Daten: adsb.lol (Community-ADS-B-Netz, ODbL 1.0) über zentralen Datensammler · Karte: Esri, OpenStreetMap-Mitwirkende · Leaflet. Daten nicht garantiert vollständig; Ziel und Route werden nicht übertragen, die eingezeichnete Route besteht nur aus empfangenen Positionen. Beobachtete Flugzeit = Summe der empfangenen Flugabschnitte, keine Einsatzzeit. Ersatzmaschinen und Ansicht nur lokal im Browser gespeichert.',
+ago:s=>'vor '+s,rec:'Datensätze'},
+it:{dept:'Anestesia e Terapia Intensiva Merano',title:'Elisoccorso Alto Adige · Radar live',
+notice:'<b>Attenzione:</b> «Nessuna ricezione» non significa «transponder spento» o «fuori servizio» – gli elicotteri a bassa quota nelle valli spesso non raggiungono alcun ricevitore. Il percorso mostra solo posizioni effettivamente ricevute. Non utilizzare per gestione interventi, navigazione o decisioni operative.',
+mon:'Elicotteri monitorati',monC:'flotta + sostitutivi',live:'Ricezione attuale',liveC:'messaggio ≤ 2 min prima dell’aggiornamento',air:'In volo',airC:'con posizione attuale',other:'Altri elicotteri',otherC:'nell’area di ricezione',stand:'Aggiornamento dati',standC:'centrale ogni 5 min',
+map:'Mappa di volo Alto Adige',others:'Altri elicotteri',fit:'Mostra tutti',lg1:'Percorso osservato (colore per velivolo, sfuma con l’età, frecce = direzione)',lg2:'Altri elicotteri',lg3:'Interruzioni oltre 10 min non vengono collegate',
+add:'+ Aggiungi elicottero sostitutivo',reg:'Marche',hex:'ICAO24 (facoltativo)',hint:'Senza ICAO24 la registrazione viene cercata tra gli elicotteri ricevuti. Salvato solo in questo browser; in modo permanente per tutti tramite l’elenco centrale.',save:'Aggiungi',cancel:'Annulla',light:'Chiaro',dark:'Scuro',
+sLive:'Ricezione',sLiveNoPos:'Ricezione senza posizione',sOld:'Ultimo',sNone:'Nessuna ricezione',sCheck:'Verificare codice',
+alt:'Quota',spd:'Velocità',vs:'Salita',sq:'Squawk',crs:'Rotta',ground:'a terra',altP:'Profilo quota',spdP:'Velocità',
+base:'Base',kh:'Osp. Merano',src:'Fonte',call:'Nominativo',type:'Tipo',airtime:'tempo volo oss. oggi',last:'Ultima posizione',nopos:'nessuna posizione',
+none:'Non ricevuto dall’inizio della registrazione (17/12/2026).',remove:'Rimuovi',
+srcA:'ADS-B',srcM:'MLAT',srcS:'Mode-S (senza posizione)',
+checking:'Caricamento dati live …',success:'Dati live caricati',failed:'Dati live non raggiungibili',blocked:'I valori mostrati potrebbero essere obsoleti.',srcFail:'Il raccoglitore non è riuscito a interrogare la fonte',dataStale:'Attenzione: nessun nuovo dato dal raccoglitore centrale da oltre 15 minuti – informazioni obsolete.',
+lookupFail:'Registrazione al momento non ricevuta – inserire ICAO24.',added:'Elicottero sostitutivo aggiunto',deleted:'Elicottero sostitutivo rimosso',duplicate:'Già presente',invalid:'Registrazione o ICAO24 non valido',
+mismatch:'Con questo ICAO24 trasmette {g} ({t}), non {e}. Verificare l’assegnazione.',hOthers:'Altri elicotteri nell’area di ricezione',tReg:'Marche',tTyp:'Tipo',tCall:'Nominativo',tAlt:'Quota',tSpd:'Velocità',tDist:'Dist. osp. Merano',tCon:'Contatto',show:'Sulla mappa ›',noOthers:'Al momento nessun altro elicottero ricevuto.',
+settings:'Fonte dati',api:'Indirizzo dei dati live',apply:'Applica',apihint:'CLAUDE-SRV interroga adsb.lol UNA volta ogni 5 minuti e salva il risultato nel repository GitHub sar-me; i browser leggono solo questo file. Nessuna chiave nel file HTML.',
+foot:'Dati: adsb.lol (rete ADS-B comunitaria, ODbL 1.0) tramite raccoglitore centrale · Mappa: Esri, contributori OpenStreetMap · Leaflet. Dati non garantiti completi; destinazione e itinerario non vengono trasmessi, il percorso disegnato consiste solo di posizioni ricevute. Tempo di volo osservato = somma dei tratti ricevuti, non durata dell’intervento. Sostitutivi e impostazioni salvati solo localmente.',
+ago:s=>s+' fa',rec:'record'}};
 const qs=new URLSearchParams(location.search);
-let lang=(qs.get('lang')||localStorage.getItem('heliLang'))==='it'?'it':'de',dark=localStorage.getItem('heliTheme')==='dark',extra=[];
-try{extra=JSON.parse(localStorage.getItem('heliExtras')||'[]').filter(a=>a&&/^[0-9a-f]{6}$/i.test(a.hex)&&/^[A-Z0-9-]{3,12}$/i.test(a.reg)).map(a=>({name:a.reg,reg:a.reg,hex:a.hex.toLowerCase(),base:'–',extra:true})).slice(0,30)}catch{}
-let endpoint=qs.get('daten')||localStorage.getItem('heliEndpoint')||DEFAULT_DATA,data=null,loadOk=false,fetching=false,map=null,layer=null,baseLayer=null;
-const t=k=>T[lang][k];
-const loc=()=>lang==='de'?'de-DE':'it-IT';
-const fmt=s=>s?new Date(s*1000).toLocaleString(loc(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
-const nf=(v,d=0)=>Number(v).toLocaleString(loc(),{maximumFractionDigits:d});
-const ageTxt=s=>{if(!Number.isFinite(s))return'–';s=Math.max(0,Math.round(s));const v=s<120?s+' s':s<7200?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':Math.round(s/86400)+' d';return lang==='de'?'vor '+v:v+' fa'};
-const fleet=()=>{const base=(data&&data.maschinen)||[],central=(data&&data.ersatz)||[];const seen=new Set();return base.concat(central.map(x=>({...x,central:true})),extra).filter(a=>{const h=a.hex.toLowerCase();if(seen.has(h))return false;seen.add(h);return true}).map(a=>({...a,hex:a.hex.toLowerCase()}))};
-function message(s,kind=''){$('status').textContent=s;$('status').className='status '+kind}
-function stateOf(a){if(!data)return{kind:'none'};const cur=(data.aktuell||[]).find(s=>s.hex===a.hex);const last=cur||(data.zuletzt||{})[a.hex];if(!last)return{kind:'none'};const ref=data.erzeugt;const contactAge=last.kontakt?ref-last.kontakt:Infinity;const fresh=!!cur&&contactAge<=FRESH_S;const posFresh=fresh&&last.lat!=null&&last.position_zeit&&ref-last.position_zeit<=FRESH_S;return{kind:fresh?(posFresh?'live':'livenopos'):'old',s:last,posFresh}}
-function vals(s){const alt=s.boden?t('ground'):Number.isFinite(s.hoehe_ft)?nf(s.hoehe_ft*0.3048)+' m ('+nf(s.hoehe_ft)+' ft)':'–';const spd=Number.isFinite(s.gs_kt)?nf(s.gs_kt*1.852)+' km/h':'–';const crs=Number.isFinite(s.kurs)?nf(s.kurs)+'°':'–';const clb=Number.isFinite(s.rate_ftmin)?nf(s.rate_ftmin*0.3048)+' m/min':'–';return{alt,spd,crs,clb}}
-function segments(points){const segs=[];let cur=[];for(const p of points||[]){if(cur.length&&p[0]-cur[cur.length-1][0]>GAP_S){if(cur.length>1)segs.push(cur);cur=[]}cur.push(p)}if(cur.length>1)segs.push(cur);return segs}
-function heliIcon(kurs,opacity,cls=''){return L.divIcon({className:'',html:`<div class="helicon ${cls}" style="opacity:${opacity}">🚁</div>`,iconSize:[28,30],iconAnchor:[14,15]})}
-function render(){
-  $('fleet').innerHTML='';if(layer)layer.clearLayers();
-  let live=0,pos=0;const list=fleet();const pruef=new Map(((data&&data.kennzeichen_pruefung)||[]).map(p=>[p.hex,p]));
-  if(baseLayer){baseLayer.clearLayers();((data&&data.maschinen)||[]).forEach(a=>L.circleMarker([a.lat,a.lon],{radius:5,color:'#6f858a',fillOpacity:.65,weight:1}).addTo(baseLayer).bindPopup(safe(a.name)+' · '+safe(a.base)))}
-  for(const a of list){
-    const pr=pruef.get(a.hex);const st=pr?{...stateOf(a),kind:'mismatch',posFresh:false}:stateOf(a),s=st.s;if(st.kind==='live'||st.kind==='livenopos')live++;if(st.posFresh)pos++;
-    const badge=st.kind==='live'?'🟢 '+t('received'):st.kind==='livenopos'?'🟢 '+t('recvNoPos'):st.kind==='old'?'🟡 '+t('old')+' '+ageTxt(data.erzeugt-s.kontakt):st.kind==='mismatch'?'⚠ '+t('checkId'):'○ '+t('none');
-    const card=document.createElement('article');card.className='card'+(st.kind==='none'?' off':st.kind==='old'||st.kind==='mismatch'?' stale':'');
-    const trk=(data&&data.spuren&&data.spuren[a.hex])||[];let body;
-    if(s){const v=vals(s);body=`${t('contact')}: ${fmt(s.kontakt)} (${ageTxt((Date.now()/1000)-s.kontakt)})<br><b>${t('height')}:</b> ${v.alt} · <b>${t('speed')}:</b> ${v.spd}<br><b>${t('heading')}:</b> ${v.crs} · <b>${t('climb')}:</b> ${v.clb}<br><b>Squawk:</b> ${safe(s.squawk||'–')}${s.rufzeichen?' · <b>Callsign:</b> '+safe(s.rufzeichen):''}${s.typ?' · '+safe(s.typ):''}<br><b>${t('track')}:</b> ${trk.length} ${t('points')} · <b>${t('route')}:</b> ${t('unavailable')}<br>${s.lat!=null?t('lastpos')+': '+s.lat.toFixed(4)+'°, '+s.lon.toFixed(4)+'° · '+fmt(s.position_zeit):t('nopos')}`}
-    else body=data?t('nodata'):'–';
-    card.innerHTML=`<div class="row"><h3>${safe(a.name)}</h3><span class="badge ${st.kind.startsWith('live')?'on':st.kind==='old'?'old':''}">${badge}</span></div><div class="tiny">${safe(a.reg)} · ICAO24 ${a.hex.toUpperCase()}${a.base&&a.base!=='–'?' · '+t('base')+' '+safe(a.base):''}</div><div class="meta">${body}</div>${pr?`<div class="warn">⚠ ${safe(t('mismatch').replace('{g}',pr.gemeldet).replace('{t}',pr.typ||'?').replace('{e}',pr.erwartet))}</div>`:''}`;
-    if(a.extra){const b=document.createElement('button');b.type='button';b.className='remove';b.textContent=t('remove');b.addEventListener('click',()=>{extra=extra.filter(x=>x.hex!==a.hex);localStorage.setItem('heliExtras',JSON.stringify(extra.map(({reg,hex})=>({reg,hex}))));render();message(t('deleted'),'ok')});card.appendChild(b)}
-    $('fleet').appendChild(card);
-    if(map&&s){
-      for(const seg of segments(trk))L.polyline(seg.map(p=>[p[1],p[2]]),{color:st.posFresh?'#087e83':'#c18b35',weight:3,opacity:.75,dashArray:st.posFresh?null:'6 7'}).addTo(layer);
-      if(s.lat!=null){const v=vals(s);L.marker([s.lat,s.lon],{icon:heliIcon(s.kurs,st.posFresh?1:.5),zIndexOffset:1000}).addTo(layer).bindPopup(`<b>${safe(a.name)} · ${safe(a.reg)}</b><br>${st.posFresh?t('current'):t('stale')}<br>${t('contact')}: ${fmt(s.position_zeit)}<br>${t('height')}: ${v.alt}<br>${t('speed')}: ${v.spd} · ${t('heading')}: ${v.crs}`)}
-    }
-  }
-  // other helicopters
-  const known=new Set(list.map(a=>a.hex));const others=((data&&data.aktuell)||[]).filter(s=>!known.has(s.hex));
-  $('othersBody').innerHTML=others.length?others.map(s=>{const v=vals(s);return`<tr><td>${safe(s.reg||s.hex.toUpperCase())}</td><td>${safe(s.typ||'–')}</td><td>${safe(s.rufzeichen||'–')}</td><td>${v.alt}</td><td>${v.spd}</td><td>${ageTxt(Date.now()/1000-s.kontakt)}</td></tr>`}).join(''):`<tr><td colspan="6">${data?t('noOthers'):'–'}</td></tr>`;
-  if(map&&$('showOthers').checked)for(const s of others){if(s.lat==null)continue;const v=vals(s);L.marker([s.lat,s.lon],{icon:heliIcon(s.kurs,.75,'other')}).addTo(layer).bindPopup(`<b>${safe(s.reg||s.hex.toUpperCase())}</b> ${safe(s.typ||'')}<br>${safe(s.rufzeichen||'')}<br>${t('height')}: ${v.alt}<br>${t('speed')}: ${v.spd}`);for(const seg of segments(data.spuren&&data.spuren[s.hex]))L.polyline(seg.map(p=>[p[1],p[2]]),{color:'#8a9ca0',weight:2,opacity:.6}).addTo(layer)}
-  $('countMon').textContent=list.length;$('countLive').textContent=loadOk?live:'–';$('countPos').textContent=loadOk?pos:'–';
-  $('lastCheck').textContent=data?new Date(data.erzeugt*1000).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'}):'–';
-  statusLine();
-}
-let lastErr=null;
-function statusLine(){if(fetching){message(t('checking'));return}if(!loadOk){message(t('failed')+(lastErr?': '+lastErr:'')+'. '+t('blocked'),'error');return}
-  const age=Date.now()/1000-data.erzeugt;if(age>DATA_STALE_S){message(t('dataStale')+' ('+ageTxt(age)+')','error');return}
-  if(!data.abfrage_ok){message(t('srcFail')+': '+(data.fehler||'?')+'. '+t('blocked'),'warn');return}
-  message(t('success')+' · '+fmt(data.erzeugt)+' · '+(data.aktuell||[]).length+' '+t('rec')+' · '+data.quelle,'ok')}
-function localize(){document.documentElement.lang=lang;document.body.classList.toggle('dark',dark);$('theme').textContent=t(dark?'light':'dark');$('lang').textContent=lang==='de'?'DE / IT':'IT / DE';
-  const m={dept:'dept',title:'title',sub:'sub',sMon:'mon',sSig:'signals',sPos:'pos',sLast:'last',hMap:'map',refresh:'refresh',fit:'fit',lOthers:'others',lg1:'legend1',lg2:'legend2',lg3:'legend3',lg4:'legend4',mapnote:'mapnote',hFleet:'fleet',interval:'interval',addToggle:'add',lReg:'reg',lHex:'hex',formHint:'hint',save:'save',cancelAdd:'cancel',hOthers:'hOthers',othersHint:'othersHint',tReg:'tReg',tTyp:'tTyp',tCall:'tCall',tAlt:'tAlt',tSpd:'tSpd',tCon:'tCon',hSet:'settings',lApi:'api',apply:'apply',apihint:'apihint',foot:'foot'};
-  for(const[id,k]of Object.entries(m))$(id).textContent=t(k);$('notice').innerHTML=t('notice');document.title=t('title')+' | Live-Radar v4.0';render()}
-async function refresh(){if(fetching)return;fetching=true;$('refresh').disabled=true;statusLine();
-  try{const u=new URL(endpoint,location.href);u.searchParams.set('t',Math.floor(Date.now()/60000));const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);let r;try{r=await fetch(u,{signal:ctl.signal,cache:'no-store',credentials:'omit'})}finally{clearTimeout(tm)}
-    if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!j||!Number.isFinite(j.erzeugt)||!Array.isArray(j.aktuell))throw Error('JSON');data=j;loadOk=true;lastErr=null}
-  catch(e){loadOk=false;lastErr=e.name==='AbortError'?'Timeout':e.message}
-  finally{fetching=false;$('refresh').disabled=false;render()}}
-if(window.L){map=L.map('map',{scrollWheelZoom:false}).setView([46.65,11.28],9);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Tiles © Esri; © OpenStreetMap contributors · ADS-B: adsb.lol (ODbL)'}).addTo(map);baseLayer=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map)}
+let lang=(qs.get('lang')||localStorage.getItem('heliLang'))==='it'?'it':'de';
+let dark=qs.get('theme')?qs.get('theme')==='dark':localStorage.getItem('heliTheme')==='dark';
+let stunden=+localStorage.getItem('heliHours')||3;if(![1,3,12].includes(stunden))stunden=3;
+let extra=[];try{extra=JSON.parse(localStorage.getItem('heliExtras')||'[]').filter(a=>a&&/^[0-9a-f]{6}$/i.test(a.hex)&&/^[A-Z0-9-]{3,12}$/i.test(a.reg)).map(a=>({name:a.reg,reg:a.reg,hex:a.hex.toLowerCase(),extra:true})).slice(0,30)}catch{}
+let endpoint=qs.get('daten')||localStorage.getItem('heliEndpoint')||DEFAULT_DATA,data=null,loadOk=false,fetching=false,lastErr=null,fokus=null,ersterFit=true;
+const t=k=>T[lang][k],loc=()=>lang==='de'?'de-DE':'it-IT';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const nf=(v,d=0)=>Number(v).toLocaleString(loc(),{maximumFractionDigits:d,minimumFractionDigits:d});
+const uhr=s=>s?new Date(s*1000).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'}):'–';
+const datum=s=>s?new Date(s*1000).toLocaleString(loc(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
+const alter=s=>{if(!Number.isFinite(s))return'–';s=Math.max(0,Math.round(s));return t('ago')(s<120?s+' s':s<7200?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':Math.round(s/86400)+' d')};
+const jetzt=()=>Date.now()/1000;
+const rad=x=>x*Math.PI/180;
+function dist(a,b){const R=6371,dl=rad(b[0]-a[0]),dn=rad(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function peil(a,b){const y=Math.sin(rad(b[1]-a[1]))*Math.cos(rad(b[0])),x=Math.cos(rad(a[0]))*Math.sin(rad(b[0]))-Math.sin(rad(a[0]))*Math.cos(rad(b[0]))*Math.cos(rad(b[1]-a[1]));return(Math.atan2(y,x)*180/Math.PI+360)%360}
+const himmel=g=>(lang==='de'?['N','NO','O','SO','S','SW','W','NW']:['N','NE','E','SE','S','SO','O','NO'])[Math.round(g/45)%8];
+function fleet(){const base=(data&&data.maschinen)||[],central=(data&&data.ersatz)||[];const seen=new Set();return base.concat(central,extra).filter(a=>{const h=a.hex.toLowerCase();if(seen.has(h))return false;seen.add(h);return true}).map((a,i)=>({...a,hex:a.hex.toLowerCase(),farbe:FARBEN[i%FARBEN.length]}))}
+function zustand(hex){if(!data)return{art:'aus'};const pr=(data.kennzeichen_pruefung||[]).find(p=>p.hex===hex);const cur=(data.aktuell||[]).find(s=>s.hex===hex);const s=cur||(data.zuletzt||{})[hex];if(pr)return{art:'warn',s,pr};if(!s)return{art:'aus'};const ref=data.erzeugt,frisch=!!cur&&ref-(s.kontakt||0)<=FRESH_S;const posFrisch=frisch&&s.lat!=null&&s.position_zeit&&ref-s.position_zeit<=FRESH_S;return{art:frisch?(posFrisch?'live':'livenopos'):'alt',s,posFrisch,frisch}}
+function spur(hex){const p=((data&&data.spuren&&data.spuren[hex])||[]);const grenze=(data?data.erzeugt:jetzt())-stunden*3600;return p.filter(x=>x[0]>=grenze)}
+function abschnitte(p){const out=[];let cur=[];for(const x of p){if(cur.length&&x[0]-cur[cur.length-1][0]>GAP_S){out.push(cur);cur=[]}cur.push(x)}if(cur.length)out.push(cur);return out}
+function flugzeit(hex){const p=(data&&data.spuren&&data.spuren[hex])||[];const heute=new Date();heute.setHours(0,0,0,0);const ab=heute/1000;let s=0;for(const seg of abschnitte(p.filter(x=>x[0]>=ab)))for(let i=1;i<seg.length;i++)if(seg[i][3]!=null||seg[i-1][3]!=null)s+=seg[i][0]-seg[i-1][0];return s}
+function werte(s){return{alt:s.boden?null:Number.isFinite(s.hoehe_ft)?s.hoehe_ft*0.3048:null,spd:Number.isFinite(s.gs_kt)?s.gs_kt*1.852:null,crs:Number.isFinite(s.kurs)?s.kurs:null,vs:Number.isFinite(s.rate_ftmin)?s.rate_ftmin*0.3048:null}}
+const quelleTxt=q=>q&&q.startsWith('adsb')?t('srcA'):q==='mlat'?t('srcM'):q==='mode_s'?t('srcS'):(q||'–');
+function kompass(kurs,farbe,aktiv){const k=Number.isFinite(kurs);let ticks='';for(let i=0;i<360;i+=30)ticks+=`<line x1="0" y1="-25" x2="0" y2="${i%90?-22:-20}" stroke="var(--rand2)" stroke-width="${i%90?1:1.6}" transform="rotate(${i})"/>`;
+ return`<svg class="kompass" viewBox="-29 -29 58 58" aria-label="${t('crs')} ${k?Math.round(kurs)+'°':'–'}"><circle r="26" fill="var(--fl2)" stroke="var(--rand)"/>${ticks}<text y="-12" text-anchor="middle" font-size="8" font-weight="700" fill="var(--tx3)">N</text>${k?`<g transform="rotate(${kurs})"><path d="M0,-21 L6,6 L0,2 L-6,6 Z" fill="${aktiv?farbe:'var(--grau)'}"/></g>`:'<circle r="3" fill="var(--grau)"/>'}<text y="21" text-anchor="middle" font-size="8.5" font-weight="650" fill="var(--tx2)">${k?Math.round(kurs)+'°':'–'}</text></svg>`}
+function sparkline(p,idx,farbe,faktor,einheit){const pts=idx===3?p:p.filter(x=>x[idx]!=null);if(pts.length<2)return`<svg viewBox="0 0 100 46" preserveAspectRatio="none"><line x1="0" y1="40" x2="100" y2="40" stroke="var(--grid)"/></svg><figcaption><span>–</span><span></span><span></span></figcaption>`;
+ const v=x=>x[idx]==null?0:x[idx]*faktor;const t0=pts[0][0],t1=pts[pts.length-1][0],vals=pts.map(v);const mx=Math.max(...vals,1),mn=Math.min(...vals,0);const X=x=>((x-t0)/Math.max(1,t1-t0))*100,Y=w=>40-(w-mn)/Math.max(1e-6,mx-mn)*34;
+ let d='',area='';for(const seg of abschnitte(pts)){const s=seg.map(x=>`${X(x[0]).toFixed(1)},${Y(v(x)).toFixed(1)}`);d+='M'+s.join(' L');area+=`M${X(seg[0][0]).toFixed(1)},40 L`+s.join(' L')+` L${X(seg[seg.length-1][0]).toFixed(1)},40 Z`}
+ return`<svg viewBox="0 0 100 46" preserveAspectRatio="none"><line x1="0" y1="40" x2="100" y2="40" stroke="var(--grid)"/><path d="${area}" fill="${farbe}" opacity=".14"/><path d="${d}" fill="none" stroke="${farbe}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><figcaption><span>${uhr(t0)}</span><span>max ${nf(mx)} ${einheit}</span><span>${uhr(t1)}</span></figcaption>`}
+function heliSvg(farbe,fliegt){return`<svg viewBox="-24 -24 48 48"><g transform="translate(0,1) scale(1.35)" stroke="#1d1d1b" stroke-width=".7" stroke-linejoin="round"><path d="M-1.2,4.5 L-1.2,14 L1.2,14 L1.2,4.5 Z" fill="${farbe}"/><rect x="-4.2" y="12.6" width="8.4" height="2" rx="1" fill="${farbe}"/><path d="M0,-9.5 C4.4,-9.5 5.2,-4 5,0 C4.8,4 3.2,6.5 0,6.5 C-3.2,6.5 -4.8,4 -5,0 C-5.2,-4 -4.4,-9.5 0,-9.5 Z" fill="${farbe}"/><path d="M0,-8.7 C2.9,-8.7 3.7,-5.6 3.5,-4 L-3.5,-4 C-3.7,-5.6 -2.9,-8.7 0,-8.7 Z" fill="#cfe6ff" stroke-width=".4"/></g>
+<g class="rotor">${fliegt?'<animateTransform attributeName="transform" type="rotate" from="0 0 -2" to="360 0 -2" dur="0.24s" repeatCount="indefinite"/>':''}<circle cx="0" cy="-2" r="21" fill="#fff" opacity="${fliegt?.16:.06}"/><g stroke="#1d1d1b" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"><line x1="0" y1="-2" x2="0" y2="-23"/><line x1="0" y1="-2" x2="21" y2="-2"/><line x1="0" y1="-2" x2="0" y2="19"/><line x1="0" y1="-2" x2="-21" y2="-2"/></g><circle cx="0" cy="-2" r="2.2" fill="#fff" stroke="#1d1d1b" stroke-width=".8"/></g></svg>`}
+function heliIcon(name,farbe,kurs,fliegt,deckkraft,klein){return L.divIcon({className:'',iconSize:klein?[30,30]:[52,52],iconAnchor:klein?[15,15]:[26,26],popupAnchor:[0,-18],
+ html:`<div class="heli ${fliegt?'fliegt':''} ${klein?'klein':''}" style="opacity:${deckkraft}"><div class="rumpf" style="transform:rotate(${Number.isFinite(kurs)?kurs:0}deg)">${heliSvg(farbe,fliegt)}</div><div class="name">${safe(name)}</div></div>`})}
+let map=null,routen=null,marker=null,basen=null,kachelHell=null,kachelDunkel=null,schatten=null,markerByHex=new Map();
+if(window.L){map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5}).fitBounds(SUEDTIROL);
+ kachelHell=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Tiles © Esri · © OpenStreetMap · ADS-B: adsb.lol (ODbL)'});
+ kachelDunkel=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles © Esri · © OpenStreetMap · ADS-B: adsb.lol (ODbL)'}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade_Dark/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,opacity:.45}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,pane:'shadowPane'})]);
+ basen=L.layerGroup().addTo(map);routen=L.layerGroup().addTo(map);marker=L.layerGroup().addTo(map);
+ map.on('click',()=>{if(fokus){fokus=null;render()}})}
+function kacheln(){if(!map)return;[kachelHell,kachelDunkel].forEach(l=>map.hasLayer(l)&&map.removeLayer(l));(dark?kachelDunkel:kachelHell).addTo(map)}
+function route(p,farbe,aktiv,hervor){const n=p.length;if(!n)return;const tEnd=p[n-1][0],tAnf=p[0][0];
+ for(const seg of abschnitte(p)){if(seg.length<2)continue;let lauf=0;
+  for(let i=1;i<seg.length;i++){const a=seg[i-1],b=seg[i];const frac=(b[0]-tAnf)/Math.max(1,tEnd-tAnf);
+   L.polyline([[a[1],a[2]],[b[1],b[2]]],{color:farbe,weight:hervor?5:3.5,opacity:(aktiv?.35:.2)+frac*(aktiv?.6:.35),lineCap:'round',interactive:false}).addTo(routen);
+   lauf+=dist([a[1],a[2]],[b[1],b[2]]);if(lauf>=4){lauf=0;const g=peil([a[1],a[2]],[b[1],b[2]]);
+    L.marker([(a[1]+b[1])/2,(a[2]+b[2])/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[12,12],iconAnchor:[6,6],html:`<svg width="12" height="12" viewBox="-6 -6 12 12" style="transform:rotate(${g}deg)"><path d="M0,-5 L4,3 L0,1 L-4,3 Z" fill="${farbe}" stroke="#fff" stroke-width=".8"/></svg>`})}).addTo(routen)}}}
+ const s0=p[0];L.circleMarker([s0[1],s0[2]],{radius:4,color:'#fff',weight:1.5,fillColor:farbe,fillOpacity:1}).bindTooltip(uhr(s0[0])).addTo(routen)}
+function zeichneKarte(list){if(!map)return;routen.clearLayers();marker.clearLayers();basen.clearLayers();markerByHex.clear();
+ const gesehen=new Set();
+ for(const a of (data&&data.maschinen)||[]){const k=a.lat+','+a.lon;if(gesehen.has(k))continue;gesehen.add(k);const namen=data.maschinen.filter(b=>b.lat+','+b.lon===k).map(b=>b.name).join(' / ');
+  L.circleMarker([a.lat,a.lon],{radius:4,color:css('--tx3'),weight:1.2,fillColor:css('--fl'),fillOpacity:1}).bindTooltip(`${safe(a.base)} – ${safe(namen)}`).addTo(basen)}
+ L.marker(KH_MERAN,{icon:L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:'<svg width="22" height="22" viewBox="0 0 22 22"><rect x="1" y="1" width="20" height="20" rx="5" fill="#d03b3b" stroke="#fff" stroke-width="1.5"/><path d="M9 5h4v4h4v4h-4v4H9v-4H5V9h4z" fill="#fff"/></svg>'})}).bindTooltip(t('kh')).addTo(basen);
+ for(const a of list){const z=zustand(a.hex);if(!z.s||z.art==='warn')continue;const farbe=css(a.farbe);route(spur(a.hex),farbe,z.posFrisch,fokus===a.hex);
+  if(z.s.lat!=null){const w=werte(z.s);const fliegt=z.posFrisch&&!z.s.boden&&(w.spd||0)>15;const m=L.marker([z.s.lat,z.s.lon],{icon:heliIcon(a.name,farbe,w.crs,fliegt,z.posFrisch?1:.55,false),zIndexOffset:1000}).addTo(marker);
+   m.bindPopup(popup(a.name+' · '+a.reg,z.s));m.on('click',()=>{fokus=a.hex;markiere()});markerByHex.set(a.hex,m)}}
+ const known=new Set(list.map(a=>a.hex));for(const s of (data&&data.aktuell)||[]){if(known.has(s.hex)||s.lat==null)continue;if(!$('showOthers').checked&&fokus!==s.hex)continue;const w=werte(s);const f=fokus===s.hex;const farbe=f?css('--akzent'):css('--grau');
+  route(spur(s.hex),farbe,f,f);const fliegt=!s.boden&&(w.spd||0)>15&&data.erzeugt-(s.position_zeit||0)<=FRESH_S;
+  const m=L.marker([s.lat,s.lon],{icon:heliIcon(s.reg||s.rufzeichen||s.hex.toUpperCase(),farbe,w.crs,fliegt,f?1:.8,true),zIndexOffset:f?1100:500}).addTo(marker);m.bindPopup(popup((s.reg||s.hex.toUpperCase())+(s.typ?' · '+s.typ:''),s));m.on('click',()=>{fokus=s.hex;markiere()});markerByHex.set(s.hex,m)}}
+function popup(titel,s){const w=werte(s);return`<b>${safe(titel)}</b><br>${s.rufzeichen?safe(s.rufzeichen)+' · ':''}${quelleTxt(s.quelle_art)}<br>${t('alt')}: ${w.alt==null?(s.boden?t('ground'):'–'):nf(w.alt)+' m'} · ${t('spd')}: ${w.spd==null?'–':nf(w.spd)+' km/h'}<br>${t('crs')}: ${w.crs==null?'–':Math.round(w.crs)+'° '+himmel(w.crs)} · ${t('vs')}: ${w.vs==null?'–':nf(w.vs)+' m/min'}<br>${t('kh')}: ${s.lat!=null?nf(dist(KH_MERAN,[s.lat,s.lon]),1)+' km':'–'}<br><span style="color:var(--tx3)">${datum(s.position_zeit||s.kontakt)} (${alter(jetzt()-(s.position_zeit||s.kontakt))})</span>`}
+function kachel(a){const z=zustand(a.hex),s=z.s,farbe=css(a.farbe);const el=document.createElement('article');el.className='fz'+(z.art==='aus'?' leer':'')+(fokus===a.hex?' fokus':'');el.style.setProperty('--farbe',farbe);el.tabIndex=0;el.dataset.hex=a.hex;
+ const st=z.art==='live'?`<span class="status live">${t('sLive')}</span>`:z.art==='livenopos'?`<span class="status live">${t('sLiveNoPos')}</span>`:z.art==='alt'?`<span class="status alt">${t('sOld')} ${alter(data.erzeugt-s.kontakt)}</span>`:z.art==='warn'?`<span class="status warn">⚠ ${t('sCheck')}</span>`:`<span class="status aus">${t('sNone')}</span>`;
+ let h=`<div class="fz-kopf"><div><h3>${safe(a.name)}</h3><div class="reg">${safe(a.reg)} · ${a.hex.toUpperCase()}${a.base?' · '+t('base')+' '+safe(a.base):''}</div></div>${st}</div>`;
+ if(z.art==='warn')h+=`<div class="warnung">⚠ ${safe(t('mismatch').replace('{g}',z.pr.gemeldet).replace('{t}',z.pr.typ||'?').replace('{e}',z.pr.erwartet))}</div>`;
+ else if(!s)h+=`<div class="zeile">${t('none')}</div>`;
+ else{const w=werte(s),aktiv=z.frisch,p=spur(a.hex),vsTxt=w.vs==null?'–':(w.vs>30?'▲ ':w.vs<-30?'▼ ':'')+nf(Math.abs(w.vs))+'<small>m/min</small>';
+  h+=`<div class="werte">${kompass(w.crs,farbe,aktiv)}<div class="wert"><div class="k">${t('alt')}</div><div class="v">${w.alt==null?(s.boden?t('ground'):'–'):nf(w.alt)+'<small>m</small>'}</div></div><div class="wert"><div class="k">${t('spd')}</div><div class="v">${w.spd==null?'–':nf(w.spd)+'<small>km/h</small>'}</div></div><div class="wert"><div class="k">${t('vs')}</div><div class="v">${vsTxt}</div></div>
+  <div class="wert"><div class="k">${t('crs')}</div><div class="v">${w.crs==null?'–':himmel(w.crs)}</div></div><div class="wert"><div class="k">${t('sq')}</div><div class="v" style="${['7700','7600','7500'].includes(s.squawk)?'color:var(--rot)':''}">${safe(s.squawk||'–')}</div></div><div class="wert"><div class="k">${t('kh')}</div><div class="v">${s.lat!=null?nf(dist(KH_MERAN,[s.lat,s.lon]),1)+'<small>km</small>':'–'}</div></div></div>`;
+  h+=`<div class="spark"><figure>${sparkline(p,3,farbe,0.3048,'m')}<figcaption style="justify-content:center">${t('altP')} (${stunden} h)</figcaption></figure><figure>${sparkline(p,4,farbe,1.852,'km/h')}<figcaption style="justify-content:center">${t('spdP')} (${stunden} h)</figcaption></figure></div>`;
+  const ft=flugzeit(a.hex),bd=a.lat!=null&&s.lat!=null?dist([a.lat,a.lon],[s.lat,s.lon]):null;
+  h+=`<div class="zeile"><span><b>${t('src')}:</b> ${quelleTxt(s.quelle_art)}</span>${s.rufzeichen?`<span><b>${t('call')}:</b> ${safe(s.rufzeichen)}</span>`:''}${s.typ?`<span><b>${t('type')}:</b> ${safe(s.typ)}</span>`:''}<span><b>${t('airtime')}:</b> ${ft?Math.round(ft/60)+' min':'–'}</span>${bd!=null?`<span><b>${t('base')}:</b> ${nf(bd,1)} km ${himmel(peil([a.lat,a.lon],[s.lat,s.lon]))}</span>`:''}<span><b>${t('last')}:</b> ${s.lat!=null?datum(s.position_zeit):t('nopos')}</span></div>`;
+  const ag=jetzt()-s.kontakt;h+=`<div class="empfang" title="${alter(ag)}"><i style="width:${Math.max(4,100-Math.min(100,ag/9))}%;background:${aktiv?'var(--ok)':'var(--gelb)'}"></i></div>`}
+ el.innerHTML=h;
+ if(a.extra){const b=document.createElement('button');b.type='button';b.className='entfernen';b.textContent=t('remove');b.addEventListener('click',ev=>{ev.stopPropagation();extra=extra.filter(x=>x.hex!==a.hex);speichereExtra();render();meldung(t('deleted'),'ok')});el.appendChild(b)}
+ el.addEventListener('click',()=>zeige(a.hex));el.addEventListener('keydown',e=>{if(e.key==='Enter')zeige(a.hex)});return el}
+function markiere(){document.querySelectorAll('.fz').forEach(e=>e.classList.toggle('fokus',e.dataset.hex===fokus));document.querySelectorAll('#othersBody tr').forEach(e=>e.classList.toggle('fokus',e.dataset.hex===fokus))}
+function zeige(hex){fokus=hex;render();const m=markerByHex.get(hex);if(map&&m){$('map').scrollIntoView({behavior:'smooth',block:'center'});map.flyTo(m.getLatLng(),Math.max(map.getZoom(),11),{duration:.8});setTimeout(()=>m.openPopup(),850)}}
+function render(karte=true){const list=fleet();$('fleet').innerHTML='';
+ const zs=list.map(a=>zustand(a.hex));const live=zs.filter(z=>z.art==='live'||z.art==='livenopos').length;const luft=zs.filter(z=>z.frisch&&z.s&&!z.s.boden&&(werte(z.s).spd||0)>15);
+ list.map((a,i)=>({a,z:zs[i]})).sort((x,y)=>rang(x.z)-rang(y.z)).forEach(({a})=>$('fleet').appendChild(kachel(a)));
+ const known=new Set(list.map(a=>a.hex));const others=((data&&data.aktuell)||[]).filter(s=>!known.has(s.hex));
+ $('othersBody').innerHTML=others.length?others.map(s=>{const w=werte(s);return`<tr data-hex="${s.hex}" class="${fokus===s.hex?'fokus':''}"><td><b>${safe(s.reg||s.hex.toUpperCase())}</b></td><td>${safe(s.typ||'–')}</td><td>${safe(s.rufzeichen||'–')}</td><td>${w.alt==null?(s.boden?t('ground'):'–'):nf(w.alt)+' m'}</td><td>${w.spd==null?'–':nf(w.spd)+' km/h'}</td><td>${s.lat!=null?nf(dist(KH_MERAN,[s.lat,s.lon]),1)+' km':'–'}</td><td>${alter(jetzt()-s.kontakt)}</td><td class="zeigen">${s.lat!=null?t('show'):''}</td></tr>`}).join(''):`<tr><td colspan="8" style="color:var(--tx3)">${data?t('noOthers'):'–'}</td></tr>`;
+ $('othersBody').querySelectorAll('tr[data-hex]').forEach(tr=>tr.addEventListener('click',()=>zeige(tr.dataset.hex)));
+ $('vMon').textContent=list.length;$('vLive').textContent=loadOk?live:'–';$('vAir').textContent=loadOk?luft.length:'–';$('cAir').textContent=loadOk?luft.filter(z=>z.posFrisch).length+' '+t('airC'):t('airC');$('vOther').textContent=loadOk?others.length:'–';
+ $('vStand').textContent=data?uhr(data.erzeugt):'–';$('cStand').textContent=data?alter(jetzt()-data.erzeugt)+' · '+t('standC'):t('standC');
+ $('kopfStand').innerHTML=data?`${t('stand')}: <b>${datum(data.erzeugt)}</b><br>${safe(data.quelle||'')}`:'';
+ if(karte)zeichneKarte(list);
+ if(ersterFit&&map&&data){ersterFit=false;map.fitBounds(SUEDTIROL)}
+ statusZeile()}
+const rang=z=>({live:0,livenopos:1,alt:2,warn:3,aus:4})[z.art];
+function meldung(s,k=''){$('status').textContent=s;$('status').className='meldung '+k}
+function statusZeile(){if(fetching)return meldung(t('checking'));if(!loadOk)return meldung(t('failed')+(lastErr?' ('+lastErr+')':'')+'. '+t('blocked'),'fehler');
+ const ag=jetzt()-data.erzeugt;if(ag>DATA_STALE_S)return meldung(t('dataStale')+' ('+alter(ag)+')','fehler');if(!data.abfrage_ok)return meldung(t('srcFail')+': '+(data.fehler||'?')+'. '+t('blocked'),'warn');
+ meldung(t('success')+' · '+datum(data.erzeugt)+' · '+(data.aktuell||[]).length+' '+t('rec')+' · '+data.quelle,'ok')}
+function localize(){document.documentElement.lang=lang;document.documentElement.dataset.theme=dark?'dark':'light';
+ const m={dept:'dept',title:'title',kMon:'mon',cMon:'monC',kLive:'live',cLive:'liveC',kAir:'air',kOther:'other',cOther:'otherC',kStand:'stand',hMap:'map',lOthers:'others',fit:'fit',lg1:'lg1',lg2:'lg2',lg3:'lg3',addToggle:'add',lReg:'reg',lHex:'hex',formHint:'hint',save:'save',cancelAdd:'cancel',hOthers:'hOthers',tReg:'tReg',tTyp:'tTyp',tCall:'tCall',tAlt:'tAlt',tSpd:'tSpd',tDist:'tDist',tCon:'tCon',hSet:'settings',lApi:'api',apply:'apply',apihint:'apihint',foot:'foot',bHell:'light',bDunkel:'dark'};
+ for(const[id,k]of Object.entries(m))$(id).textContent=t(k);$('notice').innerHTML=t('notice');document.title=t('title')+' v0.2';
+ $('bDe').classList.toggle('an',lang==='de');$('bIt').classList.toggle('an',lang==='it');$('bHell').classList.toggle('an',!dark);$('bDunkel').classList.toggle('an',dark);
+ document.querySelectorAll('#segZeit button').forEach(b=>b.classList.toggle('an',+b.dataset.h===stunden));kacheln();render()}
+async function refresh(){if(fetching)return;fetching=true;statusZeile();
+ try{const u=new URL(endpoint,location.href);u.searchParams.set('t',Math.floor(Date.now()/60000));const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);let r;try{r=await fetch(u,{signal:ctl.signal,cache:'no-store',credentials:'omit'})}finally{clearTimeout(tm)}
+  if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!j||!Number.isFinite(j.erzeugt)||!Array.isArray(j.aktuell))throw Error('JSON');data=j;loadOk=true;lastErr=null}
+ catch(e){loadOk=false;lastErr=e.name==='AbortError'?'Timeout':e.message}finally{fetching=false;render()}}
+const speichereExtra=()=>localStorage.setItem('heliExtras',JSON.stringify(extra.map(({reg,hex})=>({reg,hex}))));
 $('endpoint').value=endpoint;
-$('theme').addEventListener('click',()=>{dark=!dark;localStorage.setItem('heliTheme',dark?'dark':'light');localize()});
-$('lang').addEventListener('click',()=>{lang=lang==='de'?'it':'de';localStorage.setItem('heliLang',lang);localize()});
-$('refresh').addEventListener('click',refresh);$('showOthers').addEventListener('change',render);
-$('fit').addEventListener('click',()=>{if(!map)return;const pts=[];layer.eachLayer(l=>{if(l.getLatLng)pts.push(l.getLatLng())});if(pts.length)map.fitBounds(pts,{padding:[45,45],maxZoom:11});else map.setView([46.65,11.28],9)});
-$('apply').addEventListener('click',()=>{try{const v=$('endpoint').value.trim()||DEFAULT_DATA;const u=new URL(v,location.href);if(!['https:','http:'].includes(u.protocol))throw Error();endpoint=v;if(v===DEFAULT_DATA)localStorage.removeItem('heliEndpoint');else localStorage.setItem('heliEndpoint',v);refresh()}catch{message('Invalid URL','error')}});
-$('addToggle').addEventListener('click',()=>{$('addForm').hidden=!$('addForm').hidden});$('cancelAdd').addEventListener('click',()=>{$('addForm').hidden=true});
+$('bDe').onclick=()=>{lang='de';localStorage.setItem('heliLang',lang);localize()};$('bIt').onclick=()=>{lang='it';localStorage.setItem('heliLang',lang);localize()};
+$('bHell').onclick=()=>{dark=false;localStorage.setItem('heliTheme','light');localize()};$('bDunkel').onclick=()=>{dark=true;localStorage.setItem('heliTheme','dark');localize()};
+document.querySelectorAll('#segZeit button').forEach(b=>b.onclick=()=>{stunden=+b.dataset.h;localStorage.setItem('heliHours',stunden);localize()});
+$('showOthers').onchange=render;
+$('fit').onclick=()=>{if(!map)return;fokus=null;render();const pts=[];marker.eachLayer(l=>l.getLatLng&&pts.push(l.getLatLng()));routen.eachLayer(l=>l.getLatLngs&&pts.push(...l.getLatLngs()));if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:12});else map.fitBounds(SUEDTIROL)};
+$('apply').onclick=()=>{try{const v=$('endpoint').value.trim()||DEFAULT_DATA;new URL(v,location.href);endpoint=v;if(v===DEFAULT_DATA)localStorage.removeItem('heliEndpoint');else localStorage.setItem('heliEndpoint',v);refresh()}catch{meldung('Invalid URL','fehler')}};
+$('addToggle').onclick=()=>{$('addForm').hidden=!$('addForm').hidden};$('cancelAdd').onclick=()=>{$('addForm').hidden=true};
 $('addForm').addEventListener('submit',ev=>{ev.preventDefault();const reg=$('reg').value.trim().toUpperCase().replace(/\s/g,''),hexIn=$('hex').value.trim().toLowerCase();
-  if(!/^[A-Z0-9-]{3,12}$/.test(reg)||hexIn&&!/^[a-f0-9]{6}$/.test(hexIn)){message(t('invalid'),'error');return}
-  let hex=hexIn;if(!hex){const norm=x=>String(x||'').toUpperCase().replace(/-/g,'');const pool=((data&&data.aktuell)||[]).concat(Object.values((data&&data.zuletzt)||{}));const m=pool.find(s=>norm(s.reg)===norm(reg));hex=m&&m.hex;if(!hex){message(t('lookupFail'),'error');return}}
-  if(fleet().some(a=>a.reg.toUpperCase()===reg||a.hex===hex)){message(t('duplicate'),'error');return}if(extra.length>=30){message('Maximum 30','error');return}
-  extra.push({name:reg,reg,hex,base:'–',extra:true});localStorage.setItem('heliExtras',JSON.stringify(extra.map(({reg,hex})=>({reg,hex}))));$('reg').value='';$('hex').value='';$('addForm').hidden=true;render();message(t('added')+': '+reg+' ('+hex.toUpperCase()+')','ok')});
-localize();refresh();setInterval(refresh,POLL_MS);
+ if(!/^[A-Z0-9-]{3,12}$/.test(reg)||hexIn&&!/^[a-f0-9]{6}$/.test(hexIn))return meldung(t('invalid'),'fehler');
+ let hex=hexIn;if(!hex){const norm=x=>String(x||'').toUpperCase().replace(/-/g,'');const pool=((data&&data.aktuell)||[]).concat(Object.values((data&&data.zuletzt)||{}));const m=pool.find(s=>norm(s.reg)===norm(reg));hex=m&&m.hex;if(!hex)return meldung(t('lookupFail'),'fehler')}
+ if(fleet().some(a=>a.reg.toUpperCase()===reg||a.hex===hex))return meldung(t('duplicate'),'fehler');if(extra.length>=30)return meldung('Max. 30','fehler');
+ extra.push({name:reg,reg,hex,extra:true});speichereExtra();$('reg').value='';$('hex').value='';$('addForm').hidden=true;render();meldung(t('added')+': '+reg+' ('+hex.toUpperCase()+')','ok')});
+localize();refresh();setInterval(refresh,POLL_MS);setInterval(()=>{if(data)render(false)},60000);
 })();</script></body></html>
