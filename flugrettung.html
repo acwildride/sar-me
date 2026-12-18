@@ -57,7 +57,7 @@ button{font:inherit;color:inherit}
 .show{position:relative;aspect-ratio:16/7;min-height:260px;background:#0b0b0b;border-radius:12px;overflow:hidden;box-shadow:var(--schatten)}
 .show .folie{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .show .folie.an{opacity:1}
-.show img,.show video{width:100%;height:100%;object-fit:cover;display:block}
+.show img{width:100%;height:100%;object-fit:cover;display:block}
 .show .folie.an img{animation:kenburns 9s ease-out forwards}
 @keyframes kenburns{from{transform:scale(1.0)}to{transform:scale(1.07)}}
 .show .text{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}
@@ -104,6 +104,14 @@ table.weitere tbody tr{cursor:pointer}table.weitere tbody tr:hover{background:va
 .meldung{margin:12px 0 0;padding:9px 13px;border-radius:10px;font-size:13px;border:1px solid var(--rand);background:var(--fl)}
 .meldung.ok{border-left:4px solid var(--ok)}.meldung.warn{border-left:4px solid var(--gelb);background:var(--gelb-bg)}.meldung.fehler{border-left:4px solid var(--rot);background:var(--rot-bg)}
 .fuss{margin-top:18px;font-size:12px;color:var(--tx3);line-height:1.6}
+.flugwetter{padding:11px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:13px}.flugwetter h2{margin:0;font-size:14px}.flugwetter .fw{min-width:0}.flugwetter .fw span{color:var(--tx2);font-size:12px;margin-right:5px}.flugwetter .alt{color:var(--gelb);font-weight:650}
+.flugwetter details{flex-basis:100%;font-size:12px;color:var(--tx2)}.flugwetter summary{cursor:pointer}.flugwetter code{display:block;margin-top:5px;font-size:12px;white-space:normal;color:var(--tx)}.flugwetter small{color:var(--tx3)}
+.cam{width:17px;height:17px;border-radius:50%;background:#1d5fa8;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}.camhuelle{display:flex;align-items:center;justify-content:center}.cam.alt{background:#8a8f96}.cam svg{width:9px;height:9px;fill:#fff}
+.windp{display:flex;flex-direction:column;align-items:center;font:700 9px/1 "Segoe UI",system-ui,sans-serif;color:#222;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}.windp.alt{opacity:.45}.windp svg{width:15px;height:15px;overflow:visible}
+.campop .bild{aspect-ratio:16/9;margin:6px 0;border-radius:8px;overflow:hidden;background:#ddd}.campop .bild img{display:block;width:100%;height:100%;object-fit:contain}.campop .bild.breit{overflow-x:auto}.campop .bild.breit img{width:auto;max-width:none}
+details.galerie{margin-top:22px}details.galerie summary{cursor:pointer;color:var(--tx2)}details.galerie summary h2{display:inline;margin:0 0 0 4px}details.galerie .anzahl{font-size:12px;color:var(--tx3);margin-left:8px}details.galerie[open] summary{margin-bottom:10px}
+.fz.zu{opacity:.85;padding:8px 14px}.fz .mini{width:64px;height:40px;flex:none;border-radius:7px;background:var(--fl2) center/cover no-repeat}
+.klappen{border:0;background:none;color:var(--tx2);cursor:pointer;font-size:15px;line-height:1;padding:6px;margin-right:-6px;border-radius:6px}.klappen:hover{background:var(--fl2)}
 details.quelle{margin-top:12px;font-size:12.5px;color:var(--tx2)}details.quelle input{width:100%;padding:7px;border:1px solid var(--rand2);border-radius:7px;background:var(--fl);color:var(--tx);margin:6px 0}
 .heli{position:relative;width:52px;height:52px}
 .heli .rumpf{position:absolute;inset:0;transition:transform .8s ease}
@@ -120,9 +128,8 @@ details.quelle{margin-top:12px;font-size:12.5px;color:var(--tx2)}details.quelle 
 @media(prefers-reduced-motion:reduce){.status.live::before{animation:none}}
 </style></head><body>
 <header class="kopf"><div class="marke"><div class="logo"><svg viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#fff"><ellipse cx="0" cy="-3" rx="5" ry="8"/><rect x="-1.1" y="3" width="2.2" height="14" rx="1"/><rect x="-5" y="15" width="10" height="2" rx="1"/></g><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"><line x1="-17" y1="-3" x2="17" y2="-3"/><line x1="0" y1="-20" x2="0" y2="14"/></g></svg></div><div><h1 id="title"></h1><span id="dept"></span></div></div>
-<div class="rechts"><div class="kopf-stand" id="kopfStand"></div><div class="seg" role="group" aria-label="Sprache"><button id="bDe">DE</button><button id="bIt">IT</button></div><div class="seg" role="group" aria-label="Darstellung"><button id="bHell"></button><button id="bDunkel"></button></div><span class="version">v0.3 · by A. Clara</span></div></header>
+<div class="rechts"><div class="kopf-stand" id="kopfStand"></div><div class="seg" role="group" aria-label="Sprache"><button id="bDe">DE</button><button id="bIt">IT</button></div><div class="seg" role="group" aria-label="Darstellung"><button id="bHell"></button><button id="bDunkel"></button></div><span class="version">v0.5 · by A. Clara</span></div></header>
 <div class="wrap">
-<div class="hinweis" id="notice"></div>
 <div class="kpis">
  <div class="kpi"><div class="lbl" id="kMon"></div><div class="val" id="vMon">–</div><div class="ctx" id="cMon"></div></div>
  <div class="kpi"><div class="lbl"><i class="punkt" style="background:var(--ok)"></i><span id="kLive"></span></div><div class="val" id="vLive">–</div><div class="ctx" id="cLive"></div></div>
@@ -130,13 +137,16 @@ details.quelle{margin-top:12px;font-size:12.5px;color:var(--tx2)}details.quelle 
  <div class="kpi"><div class="lbl" id="kOther"></div><div class="val" id="vOther">–</div><div class="ctx" id="cOther"></div></div>
  <div class="kpi"><div class="lbl" id="kStand"></div><div class="val" id="vStand">–</div><div class="ctx" id="cStand"></div></div>
 </div>
+<section class="karte flugwetter" id="flugwetter" hidden></section>
 <div class="haupt">
  <section class="karte" style="overflow:hidden"><div class="kartenkopf"><h2 id="hMap"></h2>
   <div class="seg" role="group" id="segZeit"><button data-h="1">1 h</button><button data-h="3">3 h</button><button data-h="12">12 h</button></div>
   <label class="chip"><input type="checkbox" id="showOthers" checked><span id="lOthers"></span></label>
+  <label class="chip" id="chipCam" hidden><input type="checkbox" id="showCam"><span id="lCam"></span></label>
+  <label class="chip" id="chipWind" hidden><input type="checkbox" id="showWind"><span id="lWind"></span></label>
   <div class="seg"><button id="fit"></button></div></div>
   <div id="map" role="region" aria-label="Karte"></div>
-  <div class="kartenfuss"><span><i style="background:var(--s1)"></i><span id="lg1"></span></span><span><i style="background:var(--grau)"></i><span id="lg2"></span></span><span id="lg3"></span></div>
+  <div class="kartenfuss"><span><i style="background:var(--s1)"></i><span id="lg1"></span></span><span><i style="background:var(--grau)"></i><span id="lg2"></span></span><span id="lg3"></span><span id="lgW" hidden></span></div>
  </section>
  <aside><div class="flotte" id="fleet"></div>
   <div class="neu" style="margin-top:10px"><button type="button" id="addToggle"></button><form id="addForm" hidden><label for="reg" id="lReg"></label><input id="reg" required placeholder="I-XXXX" maxlength="12"><label for="hex" id="lHex"></label><input id="hex" placeholder="300abc" maxlength="6"><div style="font-size:12px;color:var(--tx3)" id="formHint"></div><div style="display:flex;gap:8px"><button type="submit" class="knopf" id="save"></button><button type="button" class="knopf zweit" id="cancelAdd"></button></div></form></div>
@@ -145,14 +155,15 @@ details.quelle{margin-top:12px;font-size:12.5px;color:var(--tx2)}details.quelle 
 <div class="meldung" id="status" aria-live="polite"></div>
 <h2 class="sek" id="hOthers"></h2>
 <div class="karte" style="overflow-x:auto"><table class="weitere"><thead><tr><th id="tReg"></th><th id="tTyp"></th><th id="tCall"></th><th id="tAlt"></th><th id="tSpd"></th><th id="tDist"></th><th id="tCon"></th><th></th></tr></thead><tbody id="othersBody"></tbody></table></div>
-<section id="galerieBox" hidden><h2 class="sek" id="hGal"></h2><div class="show" id="show" aria-roledescription="carousel"></div></section>
+<details class="galerie" id="galerieBox" hidden><summary><h2 class="sek" id="hGal"></h2><span class="anzahl" id="nGal"></span></summary><div class="show" id="show" aria-roledescription="carousel"></div></details>
+<div class="hinweis" id="notice" style="margin-top:22px"></div>
 <details class="quelle"><summary id="hSet"></summary><label for="endpoint" id="lApi"></label><input id="endpoint"><button class="knopf" id="apply"></button><p id="apihint"></p></details>
 <p class="fuss" id="foot"></p>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>(()=>{'use strict';
 const DEFAULT_DATA='https://raw.githubusercontent.com/acwildride/sar-me/flugrettung-daten/live.json';
-const FRESH_S=120,DATA_STALE_S=900,GAP_S=600,POLL_MS=300000,KH_MERAN=[46.6695,11.1497];
+const FRESH_S=120,DATA_STALE_S=900,GAP_S=600,ZU_S=5400,POLL_MS=300000,KH_MERAN=[46.6695,11.1497];
 const SUEDTIROL=[[46.22,10.38],[47.09,12.48]];
 const FOTO_BASE='https://acwildride.github.io/sar-me/';
 const FARBEN=['--s1','--s2','--s3','--s4','--s5','--s6'];
@@ -160,14 +171,14 @@ const $=id=>document.getElementById(id),safe=x=>String(x??'').replace(/[&<>"']/g
 const T={de:{dept:'Anästhesie & Intensivstation Meran',title:'Flugrettung Südtirol · Live-Radar',
 notice:'<b>Hinweis:</b> „Kein Empfang“ bedeutet nicht „Transponder aus“ oder „nicht im Einsatz“ – tief fliegende Hubschrauber in Tälern erreichen oft keinen Bodenempfänger. Die Route zeigt nur tatsächlich empfangene Positionen. Nicht für Disposition, Navigation oder Einsatzentscheidungen.',
 mon:'Überwachte Maschinen',monC:'Stamm + Ersatz',live:'Aktueller Empfang',liveC:'Meldung ≤ 2 min vor Datenstand',air:'In der Luft',airC:'mit aktueller Position',other:'Weitere Hubschrauber',otherC:'im Empfangsbereich',stand:'Datenstand',standC:'zentral alle 5 min',
-map:'Flugkarte Südtirol',others:'Weitere Hubschrauber',fit:'Alle zeigen',lg1:'Beobachtete Route (Farbe je Maschine, verblasst mit Alter, Pfeile = Flugrichtung)',lg2:'Weitere Hubschrauber',lg3:'Lücken über 10 min werden nicht verbunden',
+map:'Flugkarte Südtirol',cams:'Webcams',wind:'Wind',lgW:'Windpfeile zeigen, wohin der Wind weht; Zahl = Böen in km/h (orange ab 35, rot ab 60)',fw:'Flugwetter Bozen (LIPB)',fwZeit:'Meldung',sicht:'Sicht',wolken:'Wolken',tp:'Temp./Taupunkt',ueber:'über Platz',veraltet:'veraltet',roh:'Originalmeldung METAR/TAF',fwHin:'Nur zur Orientierung, kein Ersatz für die Flugwetterberatung. Quelle: NOAA aviationweather.gov.',boe:'Böen',still:'windstill',wechselnd:'wechselnd',camAlt:'kein aktuelles Bild',camNur:'Bild beim Betreiber ansehen',camStand:'Bild von',camLink:'Zur Kamera',wQuelle:'Quelle: Landeswetterdienst Südtirol',wAus:'aus',keineW:'keine Wolken unter 5.000 ft',others:'Weitere Hubschrauber',fit:'Alle zeigen',lg1:'Beobachtete Route (Farbe je Maschine, verblasst mit Alter, Pfeile = Flugrichtung)',lg2:'Weitere Hubschrauber',lg3:'Lücken über 10 min werden nicht verbunden',
 add:'+ Ersatzmaschine hinzufügen',reg:'Kennzeichen',hex:'ICAO24 (optional)',hint:'Ohne ICAO24 wird das Kennzeichen unter den empfangenen Hubschraubern gesucht. Nur in diesem Browser gespeichert; dauerhaft für alle über die zentrale Flottenliste.',save:'Hinzufügen',cancel:'Abbrechen',light:'Hell',dark:'Dunkel',
 sLive:'Empfang',sLiveNoPos:'Empfang ohne Position',sOld:'Zuletzt',sNone:'Kein Empfang',sCheck:'Kennung prüfen',
 alt:'Höhe',spd:'Geschw.',vs:'Steigen',sq:'Squawk',crs:'Kurs',ground:'am Boden',altP:'Höhenprofil',spdP:'Geschwindigkeit',
 base:'Basis',kh:'KH Meran',src:'Quelle',call:'Rufzeichen',type:'Typ',airtime:'beob. Flugzeit heute',last:'Letzte Position',nopos:'keine Position',
 none:'Seit Aufzeichnungsbeginn (17.12.2026) nicht empfangen.',remove:'Entfernen',
 srcA:'ADS-B',srcM:'MLAT',srcS:'Mode-S (ohne Position)',
-detail:'Ausgewählt · weiterer Hubschrauber',close:'Schließen',gal:'Flugrettung Südtirol in Bildern',prev:'Zurück',next:'Weiter',pause:'❚❚ Pause',play:'▶ Abspielen',checking:'Live-Daten werden geladen …',success:'Live-Daten geladen',failed:'Live-Daten nicht erreichbar',blocked:'Angezeigte Werte sind ggf. veraltet.',srcFail:'Der Datensammler konnte die Quelle zuletzt nicht abfragen',dataStale:'Achtung: Seit über 15 Minuten keine neuen Daten vom zentralen Datensammler – alle Angaben veraltet.',
+detail:'Ausgewählt · weiterer Hubschrauber',close:'Schließen',gal:'Flugrettung Südtirol in Bildern',fotos:'Fotos',auf:'Aufklappen',zu:'Einklappen',prev:'Zurück',next:'Weiter',pause:'❚❚ Pause',play:'▶ Abspielen',checking:'Live-Daten werden geladen …',success:'Live-Daten geladen',failed:'Live-Daten nicht erreichbar',blocked:'Angezeigte Werte sind ggf. veraltet.',srcFail:'Der Datensammler konnte die Quelle zuletzt nicht abfragen',dataStale:'Achtung: Seit über 15 Minuten keine neuen Daten vom zentralen Datensammler – alle Angaben veraltet.',
 lookupFail:'Kennzeichen derzeit nicht im Empfang – bitte ICAO24 eintragen.',added:'Ersatzmaschine hinzugefügt',deleted:'Ersatzmaschine entfernt',duplicate:'Bereits vorhanden',invalid:'Ungültiges Kennzeichen oder ICAO24',
 mismatch:'Unter dieser ICAO24 meldet sich {g} ({t}), nicht {e}. Zuordnung prüfen.',hOthers:'Weitere Hubschrauber im Empfangsbereich',tReg:'Kennzeichen',tTyp:'Typ',tCall:'Rufzeichen',tAlt:'Höhe',tSpd:'Geschw.',tDist:'Entf. KH Meran',tCon:'Kontakt',show:'Auf Karte ›',noOthers:'Derzeit keine weiteren Hubschrauber empfangen.',
 settings:'Datenquelle',api:'Adresse der Live-Daten',apply:'Übernehmen',apihint:'CLAUDE-SRV fragt alle 5 Minuten EINMAL zentral bei adsb.lol ab und legt das Ergebnis im GitHub-Repository sar-me ab; Browser lesen nur diese Datei. Keine Schlüssel im HTML.',
@@ -176,14 +187,14 @@ ago:s=>'vor '+s,rec:'Datensätze'},
 it:{dept:'Anestesia e Terapia Intensiva Merano',title:'Elisoccorso Alto Adige · Radar live',
 notice:'<b>Attenzione:</b> «Nessuna ricezione» non significa «transponder spento» o «fuori servizio» – gli elicotteri a bassa quota nelle valli spesso non raggiungono alcun ricevitore. Il percorso mostra solo posizioni effettivamente ricevute. Non utilizzare per gestione interventi, navigazione o decisioni operative.',
 mon:'Elicotteri monitorati',monC:'flotta + sostitutivi',live:'Ricezione attuale',liveC:'messaggio ≤ 2 min prima dell’aggiornamento',air:'In volo',airC:'con posizione attuale',other:'Altri elicotteri',otherC:'nell’area di ricezione',stand:'Aggiornamento dati',standC:'centrale ogni 5 min',
-map:'Mappa di volo Alto Adige',others:'Altri elicotteri',fit:'Mostra tutti',lg1:'Percorso osservato (colore per velivolo, sfuma con l’età, frecce = direzione)',lg2:'Altri elicotteri',lg3:'Interruzioni oltre 10 min non vengono collegate',
+map:'Mappa di volo Alto Adige',cams:'Webcam',wind:'Vento',lgW:'Le frecce indicano dove soffia il vento; numero = raffiche in km/h (arancio da 35, rosso da 60)',fw:'Meteo di volo Bolzano (LIPB)',fwZeit:'Bollettino',sicht:'Visibilità',wolken:'Nubi',tp:'Temp./rugiada',ueber:'sul campo',veraltet:'non attuale',roh:'Messaggio originale METAR/TAF',fwHin:'Solo orientativo, non sostituisce il briefing meteo aeronautico. Fonte: NOAA aviationweather.gov.',boe:'raffiche',still:'calma',wechselnd:'variabile',camAlt:'nessuna immagine attuale',camNur:'Vedi immagine dal gestore',camStand:'Immagine delle',camLink:'Vai alla webcam',wQuelle:'Fonte: Servizio meteo Alto Adige',wAus:'da',keineW:'nessuna nube sotto 5.000 ft',others:'Altri elicotteri',fit:'Mostra tutti',lg1:'Percorso osservato (colore per velivolo, sfuma con l’età, frecce = direzione)',lg2:'Altri elicotteri',lg3:'Interruzioni oltre 10 min non vengono collegate',
 add:'+ Aggiungi elicottero sostitutivo',reg:'Marche',hex:'ICAO24 (facoltativo)',hint:'Senza ICAO24 la registrazione viene cercata tra gli elicotteri ricevuti. Salvato solo in questo browser; in modo permanente per tutti tramite l’elenco centrale.',save:'Aggiungi',cancel:'Annulla',light:'Chiaro',dark:'Scuro',
 sLive:'Ricezione',sLiveNoPos:'Ricezione senza posizione',sOld:'Ultimo',sNone:'Nessuna ricezione',sCheck:'Verificare codice',
 alt:'Quota',spd:'Velocità',vs:'Salita',sq:'Squawk',crs:'Rotta',ground:'a terra',altP:'Profilo quota',spdP:'Velocità',
 base:'Base',kh:'Osp. Merano',src:'Fonte',call:'Nominativo',type:'Tipo',airtime:'tempo volo oss. oggi',last:'Ultima posizione',nopos:'nessuna posizione',
 none:'Non ricevuto dall’inizio della registrazione (17/12/2026).',remove:'Rimuovi',
 srcA:'ADS-B',srcM:'MLAT',srcS:'Mode-S (senza posizione)',
-detail:'Selezionato · altro elicottero',close:'Chiudi',gal:'Elisoccorso Alto Adige in immagini',prev:'Indietro',next:'Avanti',pause:'❚❚ Pausa',play:'▶ Riproduci',checking:'Caricamento dati live …',success:'Dati live caricati',failed:'Dati live non raggiungibili',blocked:'I valori mostrati potrebbero essere obsoleti.',srcFail:'Il raccoglitore non è riuscito a interrogare la fonte',dataStale:'Attenzione: nessun nuovo dato dal raccoglitore centrale da oltre 15 minuti – informazioni obsolete.',
+detail:'Selezionato · altro elicottero',close:'Chiudi',gal:'Elisoccorso Alto Adige in immagini',fotos:'foto',auf:'Espandi',zu:'Riduci',prev:'Indietro',next:'Avanti',pause:'❚❚ Pausa',play:'▶ Riproduci',checking:'Caricamento dati live …',success:'Dati live caricati',failed:'Dati live non raggiungibili',blocked:'I valori mostrati potrebbero essere obsoleti.',srcFail:'Il raccoglitore non è riuscito a interrogare la fonte',dataStale:'Attenzione: nessun nuovo dato dal raccoglitore centrale da oltre 15 minuti – informazioni obsolete.',
 lookupFail:'Registrazione al momento non ricevuta – inserire ICAO24.',added:'Elicottero sostitutivo aggiunto',deleted:'Elicottero sostitutivo rimosso',duplicate:'Già presente',invalid:'Registrazione o ICAO24 non valido',
 mismatch:'Con questo ICAO24 trasmette {g} ({t}), non {e}. Verificare l’assegnazione.',hOthers:'Altri elicotteri nell’area di ricezione',tReg:'Marche',tTyp:'Tipo',tCall:'Nominativo',tAlt:'Quota',tSpd:'Velocità',tDist:'Dist. osp. Merano',tCon:'Contatto',show:'Sulla mappa ›',noOthers:'Al momento nessun altro elicottero ricevuto.',
 settings:'Fonte dati',api:'Indirizzo dei dati live',apply:'Applica',apihint:'CLAUDE-SRV interroga adsb.lol UNA volta ogni 5 minuti e salva il risultato nel repository GitHub sar-me; i browser leggono solo questo file. Nessuna chiave nel file HTML.',
@@ -249,12 +260,14 @@ function zeichneKarte(list){if(!map)return;routen.clearLayers();marker.clearLaye
   route(spur(s.hex),farbe,f,f);const fliegt=!s.boden&&(w.spd||0)>15&&data.erzeugt-(s.position_zeit||0)<=FRESH_S;
   const m=L.marker([s.lat,s.lon],{icon:heliIcon(s.reg||s.rufzeichen||s.hex.toUpperCase(),farbe,w.crs,fliegt,f?1:.8,true),zIndexOffset:f?1100:500}).addTo(marker);m.bindPopup(popup((s.reg||s.hex.toUpperCase())+(s.typ?' · '+s.typ:''),s));m.on('click',()=>{fokus=s.hex;markiere()});markerByHex.set(s.hex,m)}}
 function popup(titel,s){const w=werte(s);return`<b>${safe(titel)}</b><br>${s.rufzeichen?safe(s.rufzeichen)+' · ':''}${quelleTxt(s.quelle_art)}<br>${t('alt')}: ${w.alt==null?(s.boden?t('ground'):'–'):nf(w.alt)+' m'} · ${t('spd')}: ${w.spd==null?'–':nf(w.spd)+' km/h'}<br>${t('crs')}: ${w.crs==null?'–':Math.round(w.crs)+'° '+himmel(w.crs)} · ${t('vs')}: ${w.vs==null?'–':nf(w.vs)+' m/min'}<br>${t('kh')}: ${s.lat!=null?nf(dist(KH_MERAN,[s.lat,s.lon]),1)+' km':'–'}<br><span style="color:var(--tx3)">${datum(s.position_zeit||s.kontakt)} (${alter(jetzt()-(s.position_zeit||s.kontakt))})</span>`}
-function kachel(a){const z=zustand(a.hex),s=z.s,farbe=css(a.farbe);const el=document.createElement('article');el.className='fz'+(z.art==='aus'?' leer':'')+(fokus===a.hex?' fokus':'');el.style.setProperty('--farbe',farbe);el.tabIndex=0;el.dataset.hex=a.hex;
+const offen=new Set(); // von Hand aufgeklappte Kacheln
+const stumm=z=>z.art==='aus'?!!data:z.art==='alt'&&data.erzeugt-(z.s.kontakt||0)>ZU_S; // laenger als 1,5 h kein Signal
+function kachel(a){const z=zustand(a.hex),s=z.s,farbe=css(a.farbe),klappbar=!a.detail&&stumm(z);if(!klappbar)offen.delete(a.hex);const zu=klappbar&&!offen.has(a.hex);const el=document.createElement('article');el.className='fz'+(zu?' zu':z.art==='aus'?' leer':'')+(fokus===a.hex?' fokus':'');el.style.setProperty('--farbe',farbe);el.tabIndex=0;el.dataset.hex=a.hex;
  const st=z.art==='live'?`<span class="status live">${t('sLive')}</span>`:z.art==='livenopos'?`<span class="status live">${t('sLiveNoPos')}</span>`:z.art==='alt'?`<span class="status alt">${t('sOld')} ${alter(data.erzeugt-s.kontakt)}</span>`:z.art==='warn'?`<span class="status warn">⚠ ${t('sCheck')}</span>`:`<span class="status aus">${t('sNone')}</span>`;
  const fotos=(a.fotos||[]).filter(Boolean);let h='';if(a.detail)h+=`<div class="detailtitel">${t('detail')}</div>`;
- if(fotos.length){const i=(Math.floor(Date.now()/POLL_MS)+[...a.hex].reduce((x,c)=>x+c.charCodeAt(0),0))%fotos.length;const f=fotos[i];const url=typeof f==='string'?f:f.datei;const cr=typeof f==='string'?'':(f.credit||'');h+=`<div class="foto" role="img" aria-label="${safe(a.name)}" style="background-image:url('${safe(/^https?:/.test(url)?url:FOTO_BASE+url)}')">${cr?`<span class="credit">© ${safe(cr)}</span>`:''}${fotos.length>1?`<span class="bildnr">${i+1}/${fotos.length}</span>`:''}</div>`}
- h+=`<div class="fz-kopf"><div><h3>${safe(a.name)}</h3><div class="reg">${safe(a.reg)} · ${a.hex.toUpperCase()}${a.base?' · '+t('base')+' '+safe(a.base):''}</div></div>${st}${a.detail?`<button class="schliessen" type="button" aria-label="${t('close')}" title="${t('close')}">×</button>`:''}</div>`;
- if(z.art==='warn')h+=`<div class="warnung">⚠ ${safe(t('mismatch').replace('{g}',z.pr.gemeldet).replace('{t}',z.pr.typ||'?').replace('{e}',z.pr.erwartet))}</div>`;
+ let mini='';if(fotos.length){const i=(Math.floor(Date.now()/POLL_MS)+[...a.hex].reduce((x,c)=>x+c.charCodeAt(0),0))%fotos.length;const f=fotos[i];const url=typeof f==='string'?f:f.datei;const cr=typeof f==='string'?'':(f.credit||'');if(zu)mini=`<div class="mini" role="img" aria-label="${safe(a.name)}" style="background-image:url('${safe(/^https?:/.test(url)?url:FOTO_BASE+url)}')"></div>`;else h+=`<div class="foto" role="img" aria-label="${safe(a.name)}" style="background-image:url('${safe(/^https?:/.test(url)?url:FOTO_BASE+url)}')">${cr?`<span class="credit">© ${safe(cr)}</span>`:''}${fotos.length>1?`<span class="bildnr">${i+1}/${fotos.length}</span>`:''}</div>`}
+ h+=`<div class="fz-kopf">${mini}<div><h3>${safe(a.name)}</h3><div class="reg">${safe(a.reg)} · ${a.hex.toUpperCase()}${a.base?' · '+t('base')+' '+safe(a.base):''}</div></div>${st}${a.detail?`<button class="schliessen" type="button" aria-label="${t('close')}" title="${t('close')}">×</button>`:''}${klappbar?`<button class="klappen" type="button" aria-expanded="${!zu}" aria-label="${t(zu?'auf':'zu')}" title="${t(zu?'auf':'zu')}">${zu?'▸':'▾'}</button>`:''}</div>`;
+ if(zu);else if(z.art==='warn')h+=`<div class="warnung">⚠ ${safe(t('mismatch').replace('{g}',z.pr.gemeldet).replace('{t}',z.pr.typ||'?').replace('{e}',z.pr.erwartet))}</div>`;
  else if(!s)h+=`<div class="zeile">${t('none')}</div>`;
  else{const w=werte(s),aktiv=z.frisch,p=spur(a.hex),vsTxt=w.vs==null?'–':(w.vs>30?'▲ ':w.vs<-30?'▼ ':'')+nf(Math.abs(w.vs))+'<small>m/min</small>';
   h+=`<div class="werte">${kompass(w.crs,farbe,aktiv)}<div class="wert"><div class="k">${t('alt')}</div><div class="v">${w.alt==null?(s.boden?t('ground'):'–'):nf(w.alt)+'<small>m</small>'}</div></div><div class="wert"><div class="k">${t('spd')}</div><div class="v">${w.spd==null?'–':nf(w.spd)+'<small>km/h</small>'}</div></div><div class="wert"><div class="k">${t('vs')}</div><div class="v">${vsTxt}</div></div>
@@ -264,11 +277,12 @@ function kachel(a){const z=zustand(a.hex),s=z.s,farbe=css(a.farbe);const el=docu
   h+=`<div class="zeile"><span><b>${t('src')}:</b> ${quelleTxt(s.quelle_art)}</span>${s.rufzeichen?`<span><b>${t('call')}:</b> ${safe(s.rufzeichen)}</span>`:''}${s.typ?`<span><b>${t('type')}:</b> ${safe(s.typ)}</span>`:''}<span><b>${t('airtime')}:</b> ${ft?Math.round(ft/60)+' min':'–'}</span>${bd!=null?`<span><b>${t('base')}:</b> ${nf(bd,1)} km ${himmel(peil([a.lat,a.lon],[s.lat,s.lon]))}</span>`:''}<span><b>${t('last')}:</b> ${s.lat!=null?datum(s.position_zeit):t('nopos')}</span></div>`;
   const ag=jetzt()-s.kontakt;h+=`<div class="empfang" title="${alter(ag)}"><i style="width:${Math.max(4,100-Math.min(100,ag/9))}%;background:${aktiv?'var(--ok)':'var(--gelb)'}"></i></div>`}
  el.innerHTML=h;
+ const kl=el.querySelector('.klappen');if(kl){kl.addEventListener('click',ev=>{ev.stopPropagation();zu?offen.add(a.hex):offen.delete(a.hex);render(false)});kl.addEventListener('keydown',ev=>ev.stopPropagation())}
  if(a.detail){el.classList.add('detail');el.querySelector('.schliessen').addEventListener('click',ev=>{ev.stopPropagation();fokus=null;render()})}
  if(a.extra){const b=document.createElement('button');b.type='button';b.className='entfernen';b.textContent=t('remove');b.addEventListener('click',ev=>{ev.stopPropagation();extra=extra.filter(x=>x.hex!==a.hex);speichereExtra();render();meldung(t('deleted'),'ok')});el.appendChild(b)}
  el.addEventListener('click',()=>zeige(a.hex));el.addEventListener('keydown',e=>{if(e.key==='Enter')zeige(a.hex)});return el}
 function markiere(){document.querySelectorAll('.fz').forEach(e=>e.classList.toggle('fokus',e.dataset.hex===fokus));document.querySelectorAll('#othersBody tr').forEach(e=>e.classList.toggle('fokus',e.dataset.hex===fokus))}
-function zeige(hex){fokus=hex;render();const m=markerByHex.get(hex);if(map&&m){$('map').scrollIntoView({behavior:'smooth',block:'center'});map.flyTo(m.getLatLng(),Math.max(map.getZoom(),11),{duration:.8});setTimeout(()=>m.openPopup(),850)}}
+function zeige(hex){fokus=hex;offen.add(hex);render();const m=markerByHex.get(hex);if(map&&m){$('map').scrollIntoView({behavior:'smooth',block:'center'});map.flyTo(m.getLatLng(),Math.max(map.getZoom(),11),{duration:.8});setTimeout(()=>m.openPopup(),850)}}
 function render(karte=true){const list=fleet();$('fleet').innerHTML='';
  const zs=list.map(a=>zustand(a.hex));const live=zs.filter(z=>z.art==='live'||z.art==='livenopos').length;const luft=zs.filter(z=>z.frisch&&z.s&&!z.s.boden&&(werte(z.s).spd||0)>15);
  list.map((a,i)=>({a,z:zs[i]})).sort((x,y)=>rang(x.z)-rang(y.z)).forEach(({a})=>$('fleet').appendChild(kachel(a)));
@@ -288,12 +302,12 @@ function statusZeile(){if(fetching)return meldung(t('checking'));if(!loadOk)retu
  const ag=jetzt()-data.erzeugt;if(ag>DATA_STALE_S)return meldung(t('dataStale')+' ('+alter(ag)+')','fehler');if(!data.abfrage_ok)return meldung(t('srcFail')+': '+(data.fehler||'?')+'. '+t('blocked'),'warn');
  meldung(t('success')+' · '+datum(data.erzeugt)+' · '+(data.aktuell||[]).length+' '+t('rec')+' · '+data.quelle,'ok')}
 function localize(){document.documentElement.lang=lang;document.documentElement.dataset.theme=dark?'dark':'light';
- const m={dept:'dept',title:'title',kMon:'mon',cMon:'monC',kLive:'live',cLive:'liveC',kAir:'air',kOther:'other',cOther:'otherC',kStand:'stand',hMap:'map',lOthers:'others',fit:'fit',lg1:'lg1',lg2:'lg2',lg3:'lg3',addToggle:'add',lReg:'reg',lHex:'hex',formHint:'hint',save:'save',cancelAdd:'cancel',hOthers:'hOthers',tReg:'tReg',tTyp:'tTyp',tCall:'tCall',tAlt:'tAlt',tSpd:'tSpd',tDist:'tDist',tCon:'tCon',hSet:'settings',lApi:'api',apply:'apply',apihint:'apihint',foot:'foot',bHell:'light',bDunkel:'dark'};
- for(const[id,k]of Object.entries(m))$(id).textContent=t(k);$('notice').innerHTML=t('notice');document.title=t('title')+' v0.3';
+ const m={dept:'dept',title:'title',kMon:'mon',cMon:'monC',kLive:'live',cLive:'liveC',kAir:'air',kOther:'other',cOther:'otherC',kStand:'stand',hMap:'map',lOthers:'others',lCam:'cams',lgW:'lgW',lWind:'wind',fit:'fit',lg1:'lg1',lg2:'lg2',lg3:'lg3',addToggle:'add',lReg:'reg',lHex:'hex',formHint:'hint',save:'save',cancelAdd:'cancel',hOthers:'hOthers',tReg:'tReg',tTyp:'tTyp',tCall:'tCall',tAlt:'tAlt',tSpd:'tSpd',tDist:'tDist',tCon:'tCon',hSet:'settings',lApi:'api',apply:'apply',apihint:'apihint',foot:'foot',bHell:'light',bDunkel:'dark'};
+ for(const[id,k]of Object.entries(m))$(id).textContent=t(k);$('notice').innerHTML=t('notice');document.title=t('title')+' v0.5';
  $('bDe').classList.toggle('an',lang==='de');$('bIt').classList.toggle('an',lang==='it');$('bHell').classList.toggle('an',!dark);$('bDunkel').classList.toggle('an',dark);
  document.querySelectorAll('#segZeit button').forEach(b=>b.classList.toggle('an',+b.dataset.h===stunden));kacheln();render()}
 async function refresh(){if(fetching)return;fetching=true;statusZeile();
- try{const u=new URL(endpoint,location.href);u.searchParams.set('t',Math.floor(Date.now()/60000));const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);let r;try{r=await fetch(u,{signal:ctl.signal,cache:'no-store',credentials:'omit'})}finally{clearTimeout(tm)}
+ try{const u=new URL(endpoint,location.href);u.searchParams.set('t',Math.floor(Date.now()/60000));const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);let r;try{r=await fetch(u,{signal:ctl.signal,cache:'no-store',credentials:'same-origin'})}finally{clearTimeout(tm)}
   if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!j||!Number.isFinite(j.erzeugt)||!Array.isArray(j.aktuell))throw Error('JSON');data=j;loadOk=true;lastErr=null}
  catch(e){loadOk=false;lastErr=e.name==='AbortError'?'Timeout':e.message}finally{fetching=false;render()}}
 const speichereExtra=()=>localStorage.setItem('heliExtras',JSON.stringify(extra.map(({reg,hex})=>({reg,hex}))));
@@ -301,7 +315,7 @@ $('endpoint').value=endpoint;
 $('bDe').onclick=()=>{lang='de';localStorage.setItem('heliLang',lang);localize()};$('bIt').onclick=()=>{lang='it';localStorage.setItem('heliLang',lang);localize()};
 $('bHell').onclick=()=>{dark=false;localStorage.setItem('heliTheme','light');localize()};$('bDunkel').onclick=()=>{dark=true;localStorage.setItem('heliTheme','dark');localize()};
 document.querySelectorAll('#segZeit button').forEach(b=>b.onclick=()=>{stunden=+b.dataset.h;localStorage.setItem('heliHours',stunden);localize()});
-$('showOthers').onchange=render;
+$('showOthers').onchange=render;for(const[id,k]of[['showCam','heliCam'],['showWind','heliWind']]){$(id).checked=localStorage.getItem(k)!=='0';$(id).onchange=()=>{localStorage.setItem(k,$(id).checked?'1':'0');wetterKarte()}}
 $('fit').onclick=()=>{if(!map)return;fokus=null;render();const pts=[];marker.eachLayer(l=>l.getLatLng&&pts.push(l.getLatLng()));routen.eachLayer(l=>l.getLatLngs&&pts.push(...l.getLatLngs()));if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:12});else map.fitBounds(SUEDTIROL)};
 $('apply').onclick=()=>{try{const v=$('endpoint').value.trim()||DEFAULT_DATA;new URL(v,location.href);endpoint=v;if(v===DEFAULT_DATA)localStorage.removeItem('heliEndpoint');else localStorage.setItem('heliEndpoint',v);refresh()}catch{meldung('Invalid URL','fehler')}};
 $('addToggle').onclick=()=>{$('addForm').hidden=!$('addForm').hidden};$('cancelAdd').onclick=()=>{$('addForm').hidden=true};
@@ -311,17 +325,50 @@ $('addForm').addEventListener('submit',ev=>{ev.preventDefault();const reg=$('reg
  if(fleet().some(a=>a.reg.toUpperCase()===reg||a.hex===hex))return meldung(t('duplicate'),'fehler');if(extra.length>=30)return meldung('Max. 30','fehler');
  extra.push({name:reg,reg,hex,extra:true});speichereExtra();$('reg').value='';$('hex').value='';$('addForm').hidden=true;render();meldung(t('added')+': '+reg+' ('+hex.toUpperCase()+')','ok')});
 let gal={liste:[],i:0,timer:null,pause:false,sig:''};
-function galerie(){const raw=((data&&data.galerie)||[]).filter(g=>g&&g.datei);const sig=JSON.stringify(raw)+lang;if(sig===gal.sig)return;gal.sig=sig;
- $('galerieBox').hidden=!raw.length;$('hGal').textContent=t('gal');if(!raw.length)return;
+function galerie(){const raw=((data&&data.galerie)||[]).filter(g=>g&&g.datei&&!/\.(mp4|webm|mov|m4v)$/i.test(g.datei));const sig=JSON.stringify(raw)+lang;if(sig===gal.sig)return;gal.sig=sig;
+ $('galerieBox').hidden=!raw.length;$('hGal').textContent=t('gal');$('nGal').textContent=raw.length+' '+t('fotos');if(!raw.length)return;
  gal.liste=raw.slice().sort(()=>Math.random()-.5);gal.i=0;const url=f=>/^https?:/.test(f)?f:FOTO_BASE+f;const box=$('show');
- box.innerHTML=gal.liste.map((g,i)=>{const titel=lang==='it'&&g.titel_it?g.titel_it:(g.titel||'');const med=/\.(mp4|webm)$/i.test(g.datei)?`<video muted playsinline preload="none" src="${safe(url(g.datei))}"></video>`:`<img loading="lazy" alt="${safe(titel)}" src="${safe(url(g.datei))}">`;return`<div class="folie" data-i="${i}">${med}${titel||g.credit?`<div class="text">${titel?`<b>${safe(titel)}</b>`:''}${g.credit?`<span>© ${safe(g.credit)}</span>`:''}</div>`:''}</div>`}).join('')+
+ box.innerHTML=gal.liste.map((g,i)=>{const titel=lang==='it'&&g.titel_it?g.titel_it:(g.titel||'');const med=`<img loading="lazy" alt="${safe(titel)}" src="${safe(url(g.datei))}">`;return`<div class="folie" data-i="${i}">${med}${titel||g.credit?`<div class="text">${titel?`<b>${safe(titel)}</b>`:''}${g.credit?`<span>© ${safe(g.credit)}</span>`:''}</div>`:''}</div>`}).join('')+
  (gal.liste.length>1?`<button class="nav zurueck" aria-label="${t('prev')}">‹</button><button class="nav vor" aria-label="${t('next')}">›</button><button class="pause"></button><div class="punkte">${gal.liste.length<=20?gal.liste.map((_,i)=>`<button aria-label="${i+1}" data-i="${i}"></button>`).join(''):''}</div>`:'');
  if(gal.liste.length>1){box.querySelector('.zurueck').onclick=()=>folie(gal.i-1,true);box.querySelector('.vor').onclick=()=>folie(gal.i+1,true);box.querySelectorAll('.punkte button').forEach(b=>b.onclick=()=>folie(+b.dataset.i,true));box.querySelector('.pause').onclick=()=>{gal.pause=!gal.pause;folie(gal.i)}}
  folie(0)}
 function folie(n,hand){const box=$('show'),fs=box.querySelectorAll('.folie');if(!fs.length)return;gal.i=(n+fs.length)%fs.length;clearTimeout(gal.timer);
- fs.forEach((f,i)=>{const an=i===gal.i;f.classList.toggle('an',an);const v=f.querySelector('video');if(v){if(an){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}});
+ fs.forEach((f,i)=>f.classList.toggle('an',i===gal.i));
  box.querySelectorAll('.punkte button').forEach((b,i)=>b.classList.toggle('an',i===gal.i));const pb=box.querySelector('.pause');if(pb)pb.textContent=gal.pause?t('play'):t('pause');
- if(gal.pause||fs.length<2)return;const v=fs[gal.i].querySelector('video');if(v){v.onended=()=>folie(gal.i+1);gal.timer=setTimeout(()=>folie(gal.i+1),60000)}else gal.timer=setTimeout(()=>folie(gal.i+1),8000)}
+ if(gal.pause||fs.length<2||!$('galerieBox').open)return;gal.timer=setTimeout(()=>folie(gal.i+1),8000)}
+$('galerieBox').addEventListener('toggle',()=>folie(gal.i)); // Diashow laeuft nur aufgeklappt
 const altRender=render;render=function(k){altRender(k);galerie()};
+// ---- Flugwetter: METAR/TAF, Windstationen, Webcams (wetter.json vom Sammler) ----
+const WETTER_URL=qs.get('wetter')||'https://raw.githubusercontent.com/acwildride/sar-me/flugrettung-daten/wetter.json';
+let wetter=null,camLage=null,windLage=null;
+if(map){windLage=L.layerGroup().addTo(map);camLage=L.layerGroup().addTo(map)}
+const WX={de:{DZ:'Nieselregen',RA:'Regen',SN:'Schnee',SG:'Schneegriesel',PL:'Eiskörner',GR:'Hagel',GS:'Graupel',RASN:'Schneeregen',SNRA:'Schneeregen',BR:'feuchter Dunst',FG:'Nebel',HZ:'trockener Dunst',TS:'Gewitter',TSRA:'Gewitter mit Regen',SHRA:'Regenschauer',SHSN:'Schneeschauer',FZRA:'gefrierender Regen',FZDZ:'gefrierender Niesel',FZFG:'gefrierender Nebel',MIFG:'Bodennebel',BCFG:'Nebelschwaden',VCSH:'Schauer in der Nähe',VCTS:'Gewitter in der Nähe'},it:{DZ:'pioviggine',RA:'pioggia',SN:'neve',SG:'neve granulosa',PL:'gelicidio',GR:'grandine',GS:'neve tonda',RASN:'pioggia e neve',SNRA:'pioggia e neve',BR:'foschia',FG:'nebbia',HZ:'caligine',TS:'temporale',TSRA:'temporale con pioggia',SHRA:'rovesci di pioggia',SHSN:'rovesci di neve',FZRA:'pioggia congelante',FZDZ:'pioviggine congelante',FZFG:'nebbia congelante',MIFG:'nebbia bassa',BCFG:'banchi di nebbia',VCSH:'rovesci in vicinanza',VCTS:'temporale in vicinanza'}};
+const WOLKE={de:{FEW:'gering',SCT:'aufgelockert',BKN:'stark bewölkt',OVC:'bedeckt',VV:'Himmel nicht erkennbar'},it:{FEW:'poche',SCT:'sparse',BKN:'molto nuvoloso',OVC:'coperto',VV:'cielo invisibile'}};
+function wxText(w){return w.split(' ').map(x=>{const m=x.match(/^([+-]?)(.*)$/),n=WX[lang][m[2]]||m[2];return n+(m[1]==='+'?(lang==='it'?' (forte)':' (stark)'):m[1]==='-'?(lang==='it'?' (debole)':' (leicht)'):'')}).join(', ')}
+function wetterKachel(){const m=wetter&&wetter.metar,box=$('flugwetter');box.hidden=!m;if(!m)return;const alt=jetzt()-m.zeit>5400,off=box.querySelector('details')?.open;
+ const r=' '+m.roh.split(' RMK')[0]+' ',cavok=/ CAVOK /.test(r),sv=r.match(/KT (?:\d{3}V\d{3} )?(\d{4})(?:NDV)? /);const sicht=cavok||sv&&sv[1]==='9999'?'≥ 10 km':sv?(+sv[1]>=5000?nf(+sv[1]/1000)+' km':nf(+sv[1])+' m'):'–';
+ const wk=cavok?t('keineW'):(m.wolken||[]).filter(c=>c.ft!=null).map(c=>`${WOLKE[lang][c.art]||c.art} ${nf(Math.round(c.ft*.3048/10)*10)} m`).join(' · ');
+ const kmh=x=>nf(x*1.852),wd=!m.wind_kt?t('still'):`${m.wind_aus==='VRB'?t('wechselnd'):t('wAus')+' '+himmel(+m.wind_aus)+' ('+m.wind_aus+'°)'} ${kmh(m.wind_kt)} km/h${m.boe_kt?', '+t('boe')+' '+kmh(m.boe_kt)+' km/h':''}`;
+ const fw=(k,v)=>v?`<div class="fw"><span>${k}</span><b>${safe(v)}</b></div>`:'';
+ box.innerHTML=`<h2>${t('fw')}</h2><div class="fw${alt?' alt':''}">${t('fwZeit')} ${uhr(m.zeit)}${alt?' · '+t('veraltet'):''}</div>`+fw(t('wind'),wd)+fw(t('sicht'),sicht)+fw('',m.wetter&&wxText(m.wetter))+fw(t('wolken')+' '+t('ueber'),wk)+fw(t('tp'),m.temp!=null?`${nf(m.temp)} / ${nf(m.taupunkt)} °C`:'')+fw('QNH',m.qnh?nf(m.qnh).replace(/[.,\s]/g,'')+' hPa':'')+
+  `<details${off?' open':''}><summary>${t('roh')}</summary><code>${safe(m.roh)}</code>${m.taf?`<code>${safe(m.taf)}</code>`:''}</details><small>${t('fwHin')}</small>`}
+function wetterKarte(){if(!camLage)return;const W=wetter||{};$('chipCam').hidden=!(W.webcams||[]).length;$('chipWind').hidden=!(W.wind||[]).length;camLage.clearLayers();windLage.clearLayers();
+ const nahCam=w=>$('showCam').checked&&(W.webcams||[]).some(c=>Math.abs(c.lat-w.lat)<.05&&Math.abs(c.lon-w.lon)<.07); // Pfeil neben die Kamera ruecken
+ $('lgW').hidden=!$('showWind').checked||!(W.wind||[]).length;
+ if($('showWind').checked)for(const w of W.wind||[]){const ag=jetzt()-w.zeit;if(ag>10800)continue;const b=Math.max(w.boe||0,w.kmh||0),f=b>=60?'#c62828':b>=35?'#d98200':'#2b6f8f',ruhig=w.kmh<2||w.aus==null;
+  const sym=ruhig?`<circle r="4.5" fill="#fff" stroke="${f}" stroke-width="2.5"/>`:`<g transform="rotate(${w.aus+180})"><path d="M0,-11 L6.5,-1.5 L2,-1.5 L2,10 L-2,10 L-2,-1.5 L-6.5,-1.5 Z" fill="${f}" stroke="#fff" stroke-width="1.2"/></g>`;
+  L.marker([w.lat,w.lon],{zIndexOffset:-500,title:w.name,icon:L.divIcon({className:'',iconSize:[24,25],iconAnchor:[nahCam(w)?-6:12,8],html:`<div class="windp${ag>3600?' alt':''}"><svg viewBox="-12 -12 24 24">${sym}</svg>${nf(b)}</div>`})}).addTo(windLage)
+   .bindPopup(`<b>${safe(w.name)}</b> · ${nf(w.hoehe)} m<br>${t('wind')}: ${ruhig?t('still'):t('wAus')+' '+himmel(w.aus)+' '+nf(w.kmh)+' km/h'}<br>${t('boe')}: ${w.boe==null?'–':nf(w.boe)+' km/h'}${w.temp==null?'':`<br>${nf(w.temp,1)} °C`}<br><span style="color:#777">${datum(w.zeit)} (${alter(ag)})<br>${t('wQuelle')}</span>`)}
+ if($('showCam').checked)for(const c of W.webcams||[]){const frisch=c.ok&&c.stand&&jetzt()-c.stand<7200,name=lang==='it'&&c.name_it?c.name_it:c.name;
+  const m=L.marker([c.lat,c.lon],{zIndexOffset:-200,title:name,alt:'Webcam '+name,icon:L.divIcon({className:'camhuelle',iconSize:[24,24],html:`<div class="cam${frisch?'':' alt'}"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3zM12 17.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z" fill-rule="evenodd"/></svg></div>`})}).addTo(camLage);
+  const inhalt=()=>{const d=document.createElement('div');d.className='campop';d.innerHTML=`<b>${safe(name)}</b>${c.hoehe?' · '+nf(c.hoehe)+' m':''}${c.bild&&c.ok?'<div class="bild"></div>':'<br>'}${frisch?'':`<div>⚠ ${t('camAlt')}</div>`}<a href="${safe(c.seite)}" target="_blank" rel="noopener noreferrer">${t(c.bild?'camLink':'camNur')} ↗</a> <span style="color:#777">© ${safe(c.betreiber)}</span><div class="cz" style="color:#777"></div>`;
+   if(c.stand)d.querySelector('.cz').textContent=t('camStand')+' '+datum(c.stand)+' ('+alter(jetzt()-c.stand)+')';
+   if(c.bild&&c.ok){const im=new Image();im.referrerPolicy='no-referrer';im.alt=name;im.onload=()=>{if(im.naturalWidth>im.naturalHeight*3)d.querySelector('.bild').classList.add('breit')};im.onerror=()=>{d.querySelector('.bild').remove();d.querySelector('.cz').textContent=t('camAlt')};im.src=c.bild+(c.bild.includes('?')?'&':'?')+'_='+Math.floor(Date.now()/300000);d.querySelector('.bild').appendChild(im)}
+   return d};
+  m.on('popupopen',e=>e.popup.setContent(inhalt())).bindPopup('',{minWidth:Math.min(380,$('map').clientWidth-70),maxWidth:Math.min(380,$('map').clientWidth-70)})}}
+const popupOffen=()=>{let o=false;for(const l of[camLage,windLage])l&&l.eachLayer(m=>{if(m.isPopupOpen())o=true});return o};
+async function wetterLaden(){try{const r=await fetch(WETTER_URL+(WETTER_URL.includes('?')?'&':'?')+'t='+Math.floor(Date.now()/60000),{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw 0;wetter=await r.json()}catch{}wetterKachel();if(!popupOffen())wetterKarte()}
+const altLocalize=localize;localize=function(){altLocalize();wetterKachel();wetterKarte()};
+wetterLaden();setInterval(wetterLaden,POLL_MS);
 localize();refresh();setInterval(refresh,POLL_MS);setInterval(()=>{if(data)render(false)},60000);
 })();</script></body></html>
