@@ -1,0 +1,1168 @@
+<!doctype html><html lang="it"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elisoccorso Alto Adige</title>
+<script>/* alte Links mit ?lang=it */if(document.documentElement.lang!=='it'&&new URLSearchParams(location.search).get('lang')==='it')location.replace('flugrettung-it.html');</script>
+<style>:root {
+  --bg: #f5f6f8; --karte: #ffffff; --text: #1d2330; --leise: #6b7280; --linie: #e3e6eb;
+  --akzent: #2f6fde; --gut: #1a8a4a; --schlecht: #c0392b; --btc: #f2a900;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171c; --karte: #1d2128; --text: #e7e9ee; --leise: #9aa1ad; --linie: #2c313a; --akzent: #6ea0ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--akzent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { background: var(--karte); border-bottom: 1px solid var(--linie); }
+header .innen { display: flex; align-items: center; gap: 1rem; max-width: 1200px; margin: 0 auto; padding: .8rem 1.2rem; }
+header .marke { font-weight: 700; color: var(--text); }
+header nav { display: flex; gap: .3rem .8rem; flex-wrap: wrap; flex: 1; font-size: .95rem; }
+header nav a { color: var(--leise); }
+header nav a.aktiv { color: var(--text); font-weight: 600; }
+header form { margin: 0; }
+/* Menügruppe mit Unterlinks (Crypto, 18.12.2026): klappt bei Maus und Tastatur auf; auf dem Handy führt der Link zur Übersichtsseite */
+header nav .gruppe { position: relative; display: inline-block; }
+header nav .gruppe .unter { display: none; position: absolute; left: -.7rem; top: 100%; z-index: 30; min-width: 13rem; padding: .35rem 0;
+  background: var(--karte); border: 1px solid var(--linie); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+header nav .gruppe:hover .unter, header nav .gruppe:focus-within .unter { display: block; }
+header nav .gruppe .unter a { display: block; padding: .4rem .9rem; white-space: nowrap; }
+header nav .gruppe .unter a:hover { background: var(--linie); color: var(--text); }
+.gruppennav { flex-wrap: wrap; }
+button, .knopf { background: var(--akzent); color: #fff; border: 0; border-radius: 6px; padding: .5rem 1rem; font: inherit; cursor: pointer; }
+button.leise { background: transparent; color: var(--leise); padding: .3rem .5rem; }
+main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+h2 { font-size: 1.1rem; margin: 1.5rem 0 .6rem; }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.kachel { display: block; background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; padding: 1.1rem; color: var(--text); transition: border-color .15s; }
+.kachel:hover { border-color: var(--akzent); text-decoration: none; }
+.kachel .icon { font-size: 1.6rem; }
+.kachel .name { font-weight: 600; margin: .4rem 0 .2rem; }
+.kachel .text { color: var(--leise); font-size: .9rem; }
+.kachel .status { margin-top: .7rem; font-size: .85rem; color: var(--leise); }
+.box { background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; padding: 1.1rem; }
+.leer { color: var(--leise); font-style: italic; }
+.kennzahlen { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.kennzahl .label { color: var(--leise); font-size: .85rem; }
+.kennzahl .wert { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.plus { color: var(--gut); } .minus { color: var(--schlecht); }
+.reiter { display: flex; gap: .5rem; margin-bottom: .8rem; }
+.reiter a { padding: .25rem .7rem; border-radius: 999px; border: 1px solid var(--linie); color: var(--leise); }
+.reiter a.aktiv { background: var(--akzent); color: #fff; border-color: var(--akzent); }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--linie); font-size: .92rem; }
+th { color: var(--leise); font-weight: 500; }
+.hinweis { color: var(--leise); font-size: .82rem; margin-top: 1rem; }
+.anmelden { max-width: 360px; margin: 10vh auto; }
+.anmelden label { display: block; font-size: .9rem; margin: .8rem 0 .3rem; }
+.anmelden input { width: 100%; padding: .55rem; border: 1px solid var(--linie); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+.anmelden button { width: 100%; margin-top: 1.2rem; }
+.fehler { color: var(--schlecht); font-size: .9rem; }
+
+/* --- Dashboards (War Room, Haushalt) --- */
+:root { --warn: #d9480f; }
+.kicker { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--leise); margin: 0 0 .2rem; }
+.lede { color: var(--leise); margin: -.4rem 0 1rem; max-width: 70rem; }
+.lede b { color: var(--text); font-variant-numeric: tabular-nums; }
+.sprung { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.2rem; position: sticky; top: 0; background: var(--bg); padding: .5rem 0; z-index: 5; }
+.sprung a { padding: .2rem .7rem; border: 1px solid var(--linie); border-radius: 999px; color: var(--leise); font-size: .88rem; }
+.sprung a:hover { border-color: var(--akzent); color: var(--text); text-decoration: none; }
+section { scroll-margin-top: 3.2rem; }
+h3 { font-size: 1rem; margin: 0 0 .3rem; }
+.notiz { color: var(--leise); font-size: .83rem; margin: 0 0 .7rem; }
+.lab { font-size: .72rem; color: var(--leise); text-transform: uppercase; letter-spacing: .06em; margin: .7rem 0 .15rem; }
+.leise { color: var(--leise); } .klein { font-size: .82rem; }
+.warn { color: var(--warn); }
+.warnung { background: rgba(217,72,15,.08); border: 1px solid rgba(217,72,15,.3); border-radius: 8px; padding: .6rem .9rem; font-size: .9rem; }
+.bias { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: 1.2rem; align-items: center; border-left: 5px solid var(--linie); }
+.bias.minus { border-left-color: var(--schlecht); } .bias.plus { border-left-color: var(--gut); } .bias.warn { border-left-color: var(--warn); }
+.biaswort { font-family: Georgia, serif; font-size: 2.4rem; margin: .2rem 0; line-height: 1; }
+@media (max-width: 640px) { .bias { grid-template-columns: 1fr; } }
+.kennzahl .sub { font-size: .78rem; color: var(--leise); margin-top: .2rem; }
+.kennzahl .quelle { font-size: .72rem; color: var(--leise); margin-top: .35rem; }
+.kennzahl .quelle a { color: inherit; }
+.kennzahl .wert .u { font-size: .85rem; color: var(--leise); margin-left: .2rem; font-weight: 400; }
+.raster2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.raster2 .breit { grid-column: 1 / -1; }
+.chart { position: relative; height: 300px; }
+.chart.hoch { height: 420px; }
+.karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.rolle { border-top: 3px solid var(--linie); }
+.rolle.minus { border-top-color: var(--schlecht); } .rolle.plus { border-top-color: var(--gut); } .rolle.warn { border-top-color: var(--warn); }
+.rolle p { margin: 0; line-height: 1.45; }
+.rt { display: flex; justify-content: space-between; gap: .5rem; font-weight: 600; margin-bottom: .2rem !important; }
+.tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.verdict { border: 2px solid var(--text); margin: 1rem 0; }
+.verdict p { font-size: 1.08rem; line-height: 1.5; }
+.tabelle-scroll { overflow-x: auto; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.unternav { display: flex; gap: .5rem; margin: 0 0 1rem; }
+.unternav a { padding: .35rem .9rem; border-radius: 8px; border: 1px solid var(--linie); color: var(--text); }
+.unternav a.aktiv { background: var(--akzent); color: #fff; border-color: var(--akzent); }
+.einsicht { background: var(--bg); border-radius: 8px; padding: .7rem .9rem; font-size: .92rem; margin-top: .8rem; }
+.bias.minus, .bias.plus, .bias.warn, .rolle.minus, .rolle.plus, .rolle.warn { color: var(--text); }
+
+/* --- Server-Status (App status) --- */
+.punkt { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .5rem; vertical-align: middle; background: var(--leise); }
+.punkt.ok { background: var(--gut); } .punkt.warnung { background: #e8b04c; padding: 0; border: 0; } .punkt.fehler { background: var(--schlecht); }
+.status-kopf { display: flex; align-items: center; gap: 1rem; background: var(--karte); border: 1px solid var(--linie); border-left: 5px solid var(--gut); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.status-kopf > div { flex: 1; }
+.status-kopf .punkt { width: 1.2rem; height: 1.2rem; }
+.status-kopf.ampel-warnung { border-left-color: #e8b04c; } .status-kopf.ampel-fehler { border-left-color: var(--schlecht); }
+.status-gruppe { margin-bottom: 1rem; } .status-gruppe h2 { margin-top: 0; }
+.status-gruppe td:first-child { white-space: nowrap; width: 40%; }
+tr.zeile-fehler td { color: var(--schlecht); font-weight: 600; }
+.status-unten { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.status-unten h2 { margin-top: 0; }
+.verlauf-punkte { display: flex; flex-wrap: wrap; gap: .25rem; }
+.verlauf-punkte .punkt { margin: 0; }
+
+/* Staatsfinanzen: Länderleiste unter der Unternavigation (11.12.2026) */
+.laenderleiste { flex-wrap: wrap; gap: .35rem; font-size: .85rem; }
+.laenderleiste a { padding: .2rem .55rem; }
+
+/* Tagesüberblick (App ueberblick, Startseite) – 11.12.2026 */
+.ueberblick-text { margin-bottom: 1rem; border-left: 5px solid var(--akzent); }
+.ueberblick-text p { line-height: 1.5; }
+.ueberblick-titel { margin: .2rem 0 .5rem; font-size: 1.2rem; }
+.ueberblick-punkte { margin: .5rem 0 0; padding-left: 1.1rem; line-height: 1.5; }
+.ueberblick-punkte li { margin: .25rem 0; }
+.ueberblick-punkte .punkt { width: .55rem; height: .55rem; margin-right: .3rem; }
+.punkt.plus { background: var(--gut); } .punkt.minus { background: var(--schlecht); } .punkt.warn { background: #e8b04c; }
+.ueberblick-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.ueberblick-bereich { border-top: 3px solid var(--linie); padding: .9rem 1rem; }
+.ueberblick-bereich.tendenz-plus { border-top-color: var(--gut); } .ueberblick-bereich.tendenz-minus { border-top-color: var(--schlecht); }
+.ueberblick-bereich.tendenz-warn { border-top-color: #e8b04c; }
+.ueberblick-bereich .rt a { color: var(--text); }
+.uk { display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: baseline; justify-content: space-between; font-size: .9rem; padding: .18rem 0; border-bottom: 1px dashed var(--linie); }
+.uk:last-of-type { border-bottom: 0; }
+.uk b { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.uk .klein { flex-basis: 100%; text-align: right; }
+/* ausklappbare Teile der Startseite (Kurzfassung, „Mehr“ je Kachel) – 13.12.2026 */
+details.klapp > summary { cursor: pointer; line-height: 1.5; }
+details.klapp > summary:hover { color: var(--akzent); }
+details.klapp > summary:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+details.klapp[open] > summary { margin-bottom: .5rem; }
+.ueberblick-raster:has(details.mehr[open]) { align-items: start; }   /* Nachbarkacheln nicht mitstrecken */
+details.mehr { margin-top: .5rem; font-size: .88rem; }
+details.mehr ul { margin: .4rem 0 0; padding-left: 1.1rem; line-height: 1.45; overflow-wrap: anywhere; }
+
+/* „i“-Knopf mit Erklärung (core/erklaerung.py, Tag {% info %}) – 11.12.2026 */
+details.info { float: right; position: relative; margin: -.2rem -.3rem .2rem .6rem; z-index: 6; }
+details.info.inline { float: none; display: inline-block; vertical-align: middle; margin: 0 0 0 .4rem; }
+details.info > summary { list-style: none; cursor: pointer; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  border: 1px solid var(--linie); color: var(--leise); font: italic 600 .8rem/1.25rem Georgia, serif; text-align: center; user-select: none; text-transform: none; letter-spacing: normal; }
+details.info > summary::-webkit-details-marker { display: none; }
+details.info > summary:hover, details.info[open] > summary { border-color: var(--akzent); color: var(--akzent); }
+details.info > summary:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.info-text { position: absolute; right: 0; top: 1.7rem; width: min(25rem, calc(100vw - 2rem)); background: var(--karte); color: var(--text);
+  border: 1px solid var(--linie); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: .3rem 1rem .8rem;
+  font-size: .86rem; font-weight: 400; line-height: 1.45; max-height: 70vh; overflow-y: auto; text-align: left; text-transform: none; letter-spacing: normal; font-style: normal; }
+details.info.inline .info-text, .info-text.links { right: auto; left: 0; }
+.info-text.rechts { left: auto !important; right: 0; }
+.info-text p { margin: .2rem 0; }
+.info-text ul { margin: .2rem 0; padding-left: 1.1rem; }
+.info-text .info-kopf { font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--akzent); font-weight: 600; margin-top: .7rem; }
+@media print { details.info { display: none; } }
+
+details.info[open] { z-index: 60; }
+
+/* --- Zeitraum-Umschalter (static/js/zeitverlauf.js) --- */
+.zeitraum { display: flex; flex-wrap: wrap; gap: .3rem; margin: .2rem 0 .5rem; }
+.zeitraum button { font: inherit; font-size: .78rem; padding: .25rem .65rem; border: 1px solid var(--linie); border-radius: 999px; background: none; color: var(--leise); cursor: pointer; }
+.zeitraum button:hover { border-color: var(--akzent); color: var(--text); }
+.zeitraum button[aria-pressed="true"] { border-color: var(--akzent); color: var(--akzent); font-weight: 600; }
+.zeitraum button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+@media (pointer: coarse) { .zeitraum button { padding: .5rem .9rem; } details.info > summary { width: 1.7rem; height: 1.7rem; line-height: 1.6rem; } }
+
+/* --- 30-Tage-Mini-Kurven (core/sparkline.py) --- */
+.spark { display: block; width: 100%; height: auto; margin: .25rem 0 .3rem; color: var(--akzent); }
+
+#stoerungen, #aktivitaet, #quellen, #auffaellig, #aktivitaet > .box { margin-bottom: 1rem; }
+/* --- Wächter: Status je Quelle und Tag (13.12.2026) --- */
+.feld { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 3px; background: var(--linie); color: #fff; font: 700 .75rem/1.1rem sans-serif; text-align: center; vertical-align: middle; }
+.feld.ok { background: var(--gut); } .feld.teil { background: #e8b04c; color: #222; } .feld.fehler { background: var(--schlecht); }
+.status-tage th.num { font-size: .68rem; font-weight: 400; } .status-tage td { padding-top: .25rem; padding-bottom: .25rem; }
+
+/* --- Claude Magic (App analyse, 13.12.2026) --- */
+.magic { margin-bottom: 1rem; } .magic p, .magic li { line-height: 1.55; } .magic li { margin: .3rem 0; }
+.balken { display: inline-block; width: 4rem; height: .5rem; border-radius: 4px; background: var(--linie); overflow: hidden; vertical-align: middle; } .balken span { display: block; height: 100%; background: var(--akzent); }
+
+/* Skripte & Aufgaben auf /status/ (seit 16.12.2026) */
+.skripte { margin-top: 1.2rem; }
+.skripte h3 { margin: 1.4rem 0 .5rem; font-size: 1rem; }
+.skripte-knopf { margin: .3rem 0 .6rem; }
+.skripte-scroll { overflow-x: auto; }
+.skripte-tabelle th { text-align: left; font-size: .8rem; color: var(--leise); font-weight: 600; padding: .3rem .4rem; border-bottom: 1px solid var(--linie); }
+.skripte-tabelle td { vertical-align: top; padding: .4rem; font-size: .88rem; border-bottom: 1px solid var(--linie); }
+.skripte-tabelle td code { font-size: .75rem; overflow-wrap: anywhere; }
+.skripte-tabelle tr.log-zeile td { padding-top: 0; border-bottom: 1px solid var(--linie); }
+.skripte-tabelle tr:has(+ tr.log-zeile) td { border-bottom: 0; }
+.thema-block tr.log-zeile td { padding-top: 0; }
+.thema-block tr:has(+ tr.log-zeile) td { border-bottom: 0; }
+.log-klapp > summary { font-size: .8rem; color: var(--leise); }
+.log-kasten { max-height: 24rem; overflow: auto; margin: .3rem 0 0; padding: .6rem; font-size: .75rem; line-height: 1.35;
+  background: var(--bg); border: 1px solid var(--linie); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.warn-text { color: #b7791f; }
+.kein-log { display: inline-block; margin-top: .2rem; padding: 0 .35rem; font-size: .72rem; border-radius: .3rem;
+  border: 1px solid var(--linie); color: var(--leise); }
+.logs-tabelle .log-klapp > summary { font-size: .88rem; color: inherit; }
+.logs-tabelle .log-kasten { width: min(85vw, 60rem); }
+/* Themengruppen auf Wächter und Status (17.12.2026, core/themen.py) */
+.themen-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; margin: .6rem 0; }
+.thema-kachel { display: flex; gap: .6rem; align-items: flex-start; padding: .6rem .75rem; border: 1px solid var(--linie); border-left: 4px solid var(--gut); border-radius: 8px; color: var(--text); background: var(--karte); }
+.thema-kachel:hover { border-color: var(--akzent); text-decoration: none; }
+.thema-kachel.ampel-warnung, .thema-block.ampel-warnung { border-left-color: #e8b04c; }
+.thema-kachel.ampel-fehler, .thema-block.ampel-fehler { border-left-color: var(--schlecht); }
+.thema-kachel .klein .punkt { width: .55rem; height: .55rem; margin-right: .3rem; }
+.thema-symbol { font-size: 1.25rem; line-height: 1.3; min-width: 1.6rem; text-align: center; }
+.thema-block { margin-bottom: .8rem; border-left: 4px solid var(--gut); scroll-margin-top: 4rem; } /* Platz fuer die angeheftete .sprung-Leiste */
+.thema-block > summary { cursor: pointer; font-size: 1.05rem; line-height: 1.6; list-style-position: outside; }
+.thema-block > summary .klein { margin-left: .6rem; }
+.thema-block > summary .punkt { width: .55rem; height: .55rem; margin-right: .3rem; }
+.thema-block[open] > summary { margin-bottom: .4rem; }
+.thema-block h3 { margin: .9rem 0 .4rem; font-size: .95rem; }
+.thema-unterzeile th { text-align: left; font-size: .85rem; color: var(--leise); padding-top: .8rem; }
+/* Privat › Dienstplan (19.12.2026, privat/dienstplan.py) */
+.dp-box { margin-bottom: 1rem; }
+.dp-kopf { display: flex; align-items: center; gap: 1rem; }
+.dp-kopf h3 { margin: 0; min-width: 9rem; text-align: center; }
+.dp-kopf a { padding: .3rem .6rem; }
+.dp-kalender { table-layout: fixed; min-width: 640px; width: 100%; }
+.dp-kalender td, .dp-kalender th { text-align: left; vertical-align: top; border: 1px solid var(--linie); padding: .3rem; }
+.dp-kalender td { height: 4.6rem; white-space: normal; }
+.dp-kalender .we { background: var(--bg); }
+.dp-kalender .aussen .tag { opacity: .35; }
+.dp-kalender .heute { outline: 2px solid var(--akzent); outline-offset: -2px; }
+.dp-kalender .tag { font-size: .8rem; color: var(--leise); }
+.dp-dienst { border-left: 4px solid var(--linie); padding-left: .35rem; margin-top: .25rem; font-size: .85rem; line-height: 1.25; }
+.dp-punkt { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .3rem; }
+.dp-form { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; margin: .5rem 0 1rem; }
+.dp-form label { display: grid; gap: .2rem; font-size: .85rem; color: var(--leise); }
+.dp-form input, .dp-form select { font: inherit; padding: .4rem .5rem; background: var(--bg); color: var(--text); border: 1px solid var(--linie); border-radius: 6px; color-scheme: light dark; }
+.dp-ok { color: var(--gut); font-weight: 600; }
+.dp-kopf { flex-wrap: wrap; }
+.dp-fehler { color: var(--schlecht); font-weight: 600; }
+
+/* Flugrettung (neu gestaltet 20.12.2026): dunkle Flächen für die bewegten Grafiken wie Mobilität und Satelliten, sonst die Stile des Hubs. */
+.fr-abschnitt { margin-top: 2.2rem; scroll-margin-top: 5.5rem; }
+.fr-abschnitt > h2 { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.fr-abschnitt > h2 small { font-size: .82rem; font-weight: 400; color: var(--leise); }
+.sprung { z-index: 20; }
+.fr-all { position: relative; background: radial-gradient(ellipse at 20% -20%, #173a5a 0%, #0b1524 50%, #060a12 100%); color: #e8eef7; border: 1px solid #1e3350; border-radius: 14px; padding: 1rem; overflow: hidden; }
+.fr-all:has(details.info[open]) { overflow: visible; }
+.fr-all h3 { color: #fff; margin: 0 0 .5rem; }
+.fr-all .hinweis { color: #9fb0c9; font-size: .84rem; line-height: 1.5; margin: .7rem 0 0; }
+.fr-all a { color: #7fd4ff; }
+.fr-all details.info > summary { background: rgba(255,255,255,.08); color: #d5e0ef; border-color: #36517a; }
+.fr-all details.info .info-text { color: var(--text); }
+.fr-all details.info .info-text a { color: var(--akzent); }
+.fr-all canvas { display: block; width: 100%; }
+.fr-zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; }
+.fr-kopf { display: flex; flex-wrap: wrap; gap: .6rem 2rem; align-items: flex-end; margin-bottom: .6rem; }
+.fr-kopf .gross { font-size: 2.2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; color: #ff9f1c; }
+.fr-kopf .gross.blau { color: #22d3ee; } .fr-kopf .gross.weiss { color: #fff; }
+.fr-kopf .unter { color: #9fb0c9; font-size: .84rem; }
+.fr-steuer { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.fr-steuer input { flex: 1 1 10rem; accent-color: #ff9f1c; min-width: 0; }
+.fr-steuer b { font-variant-numeric: tabular-nums; min-width: 6.5rem; color: #fff; font-size: .9rem; }
+.fr-knopf { background: #ff9f1c; color: #14171c; border: 0; border-radius: 999px; padding: .45rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.fr-gruppe { display: inline-flex; flex-wrap: wrap; border: 1px solid #36517a; border-radius: 16px; overflow: hidden; }
+.fr-gruppe button, .fr-gruppe a { background: none; border: 0; border-radius: 0; color: #9fb0c9; font: inherit; font-size: .84rem; padding: .32rem .85rem; cursor: pointer; }
+.fr-gruppe .an { background: #ff9f1c; color: #14171c; font-weight: 600; }
+.fr-gruppe a:hover { text-decoration: none; }
+.fr-gruppe.hell { border-color: var(--linie); margin: 0 0 .9rem; } .fr-gruppe.hell button, .fr-gruppe.hell a { color: var(--leise); } .fr-gruppe.hell .an { color: #14171c; }
+.fr-gruppe small { opacity: .7; }
+.fr-legende { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .82rem; color: #9fb0c9; margin-top: .7rem; }
+.fr-legende i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
+.fr-legende i.rund { border-radius: 50%; } .fr-legende i.ring { border-radius: 50%; border: 2px solid #e8eef7; background: none; }
+
+/* Luftraum */
+.fr-luftbox { padding: 0; }
+.fr-luftbox details.info { position: absolute; top: .9rem; right: .9rem; float: none; margin: 0; z-index: 3; }
+.fr-ueber { position: absolute; left: 1.2rem; top: 1rem; max-width: 24rem; pointer-events: none; text-shadow: 0 1px 8px #000; z-index: 2; }
+.fr-ueber b { display: block; font-size: 1.5rem; line-height: 1.2; } .fr-ueber span { color: #b6c4d9; font-size: .86rem; }
+#fr-luft, #fr-spuren { height: 560px; cursor: crosshair; }
+.fr-schild { position: absolute; pointer-events: none; background: rgba(6,10,18,.94); border: 1px solid #ff9f1c; border-radius: 8px; padding: .45rem .7rem; max-width: 260px; font-size: .82rem; z-index: 4; }
+.fr-schild b, .fr-schild span { display: block; } .fr-schild span { color: #b6c4d9; white-space: pre-line; }
+.fr-unterzeile { padding: .6rem 1rem 1rem; }
+
+/* Flotte */
+.fr-flotte { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
+.fr-heli { background: linear-gradient(180deg, #101f33, #0a1220); color: #e8eef7; border: 1px solid #1e3350; border-top: 3px solid var(--farbe); border-radius: 14px; overflow: hidden; animation: fr-ein .6s both; transition: transform .2s, box-shadow .2s; }
+.fr-heli:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+.fr-heli .foto { position: relative; height: 150px; background: #17293f center/cover no-repeat; }
+.fr-heli.aus .foto, .fr-heli.alt .foto { filter: saturate(.55) brightness(.85); }
+.fr-heli .nachweis { position: absolute; left: .5rem; bottom: .35rem; font-size: .68rem; color: #fff; text-shadow: 0 1px 2px #000; }
+.fr-heli .zustand { position: absolute; right: .5rem; top: .5rem; font-size: .76rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; background: rgba(6,10,18,.82); color: #b6c4d9; }
+.fr-heli.live .zustand { color: #2bd97c; } .fr-heli.alt .zustand { color: #ffd43b; } .fr-heli.warn .zustand { color: #ff7a85; }
+.fr-heli .zustand i { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #2bd97c; margin-right: .4rem; animation: fr-puls 1.6s infinite; }
+.fr-heli .innen { padding: .7rem .9rem .8rem; }
+.fr-heli h3 { margin: 0; color: #fff; } .fr-heli .reg { font-size: .78rem; color: #9fb0c9; }
+.fr-heli canvas.fr-profil { width: 100%; height: 54px; margin: .5rem 0 .2rem; }
+.fr-heli .werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem .6rem; margin-top: .3rem; }
+.fr-heli .werte span { display: block; font-size: .66rem; letter-spacing: .05em; text-transform: uppercase; color: #8496b0; }
+.fr-heli .werte b { font-variant-numeric: tabular-nums; font-size: .98rem; }
+.fr-heli .fuss { margin-top: .6rem; font-size: .76rem; color: #8496b0; } .fr-heli .fuss a { color: #7fd4ff; }
+@keyframes fr-puls { 0% { box-shadow: 0 0 0 0 rgba(43,217,124,.6); } 70% { box-shadow: 0 0 0 7px rgba(43,217,124,0); } 100% { box-shadow: 0 0 0 0 rgba(43,217,124,0); } }
+@keyframes fr-ein { from { opacity: 0; transform: translateY(14px); } }
+
+/* Karte der Radar-Seite */
+.fr-rahmenbox { padding: .8rem; background: #0b1524; }
+.fr-rahmen { width: 100%; border: 0; display: block; min-height: 900px; background: #0b1524; color-scheme: dark; }
+
+/* Flugwetter */
+#fr-wolken { height: 330px; } #fr-rose { width: 170px; height: 170px; flex: none; }
+.fr-wetter { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: center; }
+.fr-wetter dl { flex: 1 1 14rem; margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .3rem .9rem; font-size: .9rem; }
+.fr-wetter dt { color: #9fb0c9; } .fr-wetter dd { margin: 0; font-weight: 600; }
+.fr-roh { margin-top: .8rem; font-size: .84rem; color: #9fb0c9; } .fr-roh code { display: block; margin-top: .4rem; color: #e8eef7; white-space: normal; font-size: .8rem; }
+#fr-wind { height: 640px; }
+
+/* Webcams */
+.fr-cams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .8rem; margin-bottom: .6rem; }
+.fr-cam { display: block; border-radius: 12px; overflow: hidden; background: #0b1524; border: 1px solid #1e3350; color: #e8eef7; transition: transform .2s, border-color .2s; }
+.fr-cam[hidden] { display: none; }
+.fr-cam:hover { transform: translateY(-3px); border-color: #ff9f1c; text-decoration: none; }
+.fr-cam .bild { display: flex; align-items: center; justify-content: center; aspect-ratio: 16/9; background: linear-gradient(110deg, #101f33 30%, #1b3350 50%, #101f33 70%); background-size: 200% 100%; animation: fr-laden 1.6s linear infinite; overflow: hidden; }
+.fr-cam .bild.da, .fr-cam .bild.leer { animation: none; background: #101f33; }
+.fr-cam .bild img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 6s ease-out; }
+.fr-cam:hover .bild img { transform: scale(1.08); }
+.fr-cam .bild em { font-size: .78rem; color: #8496b0; }
+.fr-cam.alt .bild img { filter: grayscale(1) brightness(.7); }
+.fr-cam .text { display: block; padding: .45rem .7rem .55rem; } .fr-cam b { display: block; font-size: .9rem; } .fr-cam small { color: #9fb0c9; font-size: .74rem; }
+@keyframes fr-laden { to { background-position: -200% 0; } }
+
+/* Krankenhäuser */
+.fr-haeuser { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: .8rem; }
+.fr-haus { background: rgba(255,255,255,.05); border: 1px solid #1e3350; border-left: 4px solid #ff505a; border-radius: 12px; padding: .7rem .85rem; animation: fr-ein .5s both; animation-delay: calc(var(--n) * 60ms); }
+.fr-haus.nachbar { border-left-color: #4b5d7a; }
+.fr-haus .kopf b { font-size: 1.05rem; } .fr-haus .kopf span { display: block; font-size: .76rem; color: #9fb0c9; }
+.fr-haus .betten { display: grid; grid-template-columns: auto 1fr; gap: .3rem .6rem; align-items: center; margin: .6rem 0; font-size: .76rem; color: #9fb0c9; }
+.fr-haus .betten b { color: #fff; font-size: .9rem; }
+.fr-haus .betten div { display: flex; flex-wrap: wrap; gap: 3px; min-height: 12px; }
+.fr-haus .betten div i { width: 10px; height: 12px; border-radius: 2px; background: #ff505a; box-shadow: 0 0 6px rgba(255,80,90,.6); animation: fr-bett .4s both; animation-delay: calc(var(--i) * 45ms + .3s); }
+.fr-haus .betten div[data-art="imcu"] i { background: #ff9f1c; box-shadow: 0 0 6px rgba(255,159,28,.5); }
+@keyframes fr-bett { from { opacity: 0; transform: scale(.2); } }
+.fr-haus .naca div { display: grid; grid-template-columns: 4.6rem 1fr 3.6rem; gap: .5rem; align-items: center; font-size: .76rem; margin: .22rem 0; color: #9fb0c9; }
+.fr-haus .naca i { height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+.fr-haus .naca u { display: block; height: 100%; width: calc(var(--bis) / 6 * 100%); border-radius: 4px; background: linear-gradient(90deg, #2bd97c, #ffd43b 55%, #ff505a); background-size: calc(600% / var(--bis)) 100%; animation: fr-balken 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.fr-haus .naca b { color: #e8eef7; text-align: right; font-weight: 600; }
+@keyframes fr-balken { from { width: 0; } }
+.fr-haus details { margin-top: .5rem; font-size: .8rem; color: #b6c4d9; } .fr-haus details ul { margin: .3rem 0 0; padding: 0; list-style: none; line-height: 1.55; }
+.fr-haus details small { color: #8496b0; }
+.fach { display: inline-block; min-width: 1.3em; color: #e8eef7; } .fach.v { color: #2bd97c; } .fach.t { color: #ffd43b; } .fach.z { color: #9fb0c9; }
+
+/* Flüge, Träger */
+#fr-tage { height: 260px; } #fr-uhr { height: 330px; } #fr-traeger { height: 340px; } #fr-streu { height: 360px; }
+.fd-tab { overflow-x: auto; } .fd-tab table { width: 100%; border-collapse: collapse; }
+.fd-tab th, .fd-tab td { padding: 7px 10px; text-align: right; white-space: nowrap; } .fd-tab th.l, .fd-tab td.l { text-align: left; }
+.fd-wahl { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+.fr-wahl { margin: 0 0 1rem; }
+
+/* Bilder */
+.fr-schau { position: relative; aspect-ratio: 16/8; min-height: 260px; background: #060a12; border-radius: 14px; overflow: hidden; border: 1px solid #1e3350; }
+.fr-schau .folie { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.fr-schau .folie.an { opacity: 1; }
+.fr-schau img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fr-schau .folie.an img { animation: fr-kenburns 9s ease-out forwards; }
+@keyframes fr-kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.fr-schau .nav { position: absolute; top: 50%; transform: translateY(-50%); border: 0; background: rgba(0,0,0,.4); color: #fff; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; padding: 0; }
+.fr-schau .nav:hover { background: rgba(0,0,0,.65); } .fr-schau .zurueck { left: 12px; } .fr-schau .vor { right: 12px; }
+.fr-schau .pause { position: absolute; right: 12px; top: 12px; border: 0; background: rgba(0,0,0,.4); color: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 12px; }
+.fr-schau .zaehler { position: absolute; left: 14px; bottom: 10px; color: #fff; font-size: .8rem; text-shadow: 0 1px 3px #000; }
+
+@media (max-width: 760px) {
+  .sprung { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .sprung a { white-space: nowrap; flex: none; }
+  .fr-abschnitt { scroll-margin-top: 3.2rem; } .kennzahlen { grid-template-columns: 1fr 1fr; }
+  #fr-luft, #fr-spuren { height: 430px; } .fr-ueber b { font-size: 1.2rem; } .fr-ueber { max-width: 70%; } .fr-ueber span { display: none; }
+  #fr-wind { height: 600px; } .fr-kopf .gross { font-size: 1.7rem; } .fr-rahmenbox { padding: .4rem; }
+  .fr-schau { aspect-ratio: 4/3; }
+}
+@media (prefers-reduced-motion: reduce) { .fr-all *, .fr-heli, .fr-heli *, .fr-cam .bild, .fr-schau * { animation: none !important; transition: none !important; } }
+
+
+body{margin:0}.seite{max-width:1180px;margin:0 auto;padding:1.2rem 1.2rem 3rem}
+.sprache{float:right;display:flex;gap:.4rem;font-size:.85rem}.sprache a,.sprache b{padding:.2rem .6rem;border:1px solid #1e3350;border-radius:999px}.sprache b{background:#ff9f1c;color:#14171c;border-color:#ff9f1c}
+.laden{padding:4rem 0;text-align:center;color:#9fb0c9}[hidden]{display:none!important}
+</style></head><body><main class="seite">
+<div class="sprache"><a href="flugrettung.html">DE</a><b>IT</b></div>
+<p class="kicker">Live</p><h1>🚁 Elisoccorso Alto Adige</h1>
+<p class="lede">Dove vengono ricevuti Pelikan e Aiut Alpin, com’è il meteo di volo e cosa mostrano le webcam.<b id="fr-stand"></b></p>
+<nav class="sprung"><a href="#luftraum">Spazio aereo</a><a href="#flotte">Flotta</a><a href="#karte">Mappa</a><a href="#flugwetter">Meteo di volo</a><a href="#wind">Vento</a><a href="#webcams">Webcam</a><a href="#traeger">Enti gestori</a><a href="#bilder">Immagini</a><a href="#quellen">Fonti</a></nav>
+<div id="fr-inhalt"><p class="laden">Caricamento dei dati live …</p></div>
+<section id="quellen" class="fr-abschnitt"><h2>Fonti</h2><div class="box"><ul class="klein" style="margin:0;padding-left:1.2rem;line-height:1.7">
+<li><a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (rete ADS-B di volontari, ODbL 1.0): posizioni, ogni 5 minuti.</li>
+<li><a href="https://aviationweather.gov" target="_blank" rel="noopener">NOAA aviationweather.gov</a>: METAR e TAF di Bolzano. Servizio meteorologico provinciale: vento. Ogni 10 minuti.</li>
+<li>Webcam: foto-webcam.eu, feratel, Panomax e singoli gestori, immagini direttamente dal gestore.</li>
+<li>Enti gestori: registro RUNTS e siti delle associazioni. Mappe: Esri, OpenStreetMap, Natural Earth.</li></ul>
+<p class="hinweis" style="margin:.7rem 0 0">Non utilizzare per la centrale operativa, la navigazione o decisioni d’intervento. Elisoccorso Alto Adige v1.1 · <a href="flugrettung-v0.9.html?lang=it">Versione precedente v0.9</a></p></div></section>
+</main>
+<template id="i-luftraum"><details class="info"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>ADS-B: gli elicotteri trasmettono la propria posizione, i ricevitori a terra ascoltano. La riproduzione accelerata mostra le ultime 12 ore.</p><p class="info-kopf">Conseguenze</p><p>Mostra dove sono stati ricevuti gli elicotteri di soccorso. Non utilizzare per la centrale operativa, la navigazione o decisioni d’intervento.</p><p class="info-kopf">Interpretazione</p><p>Le linee colorate sono di Pelikan e Aiut Alpin, quelle grigie di altri elicotteri. Ogni punto è un segnale reale, collegato da linee rette. Il fascio rotante è decorativo. Nel fondovalle un elicottero spesso non raggiunge alcun ricevitore. «Nessuna ricezione» non significa «non in servizio».</p><p class="info-kopf">Origine</p><p>adsb.lol, rete di ricevitori volontari (ODbL 1.0), una lettura ogni 5 minuti. Confini: Natural Earth. Ospedali e basi: OpenStreetMap.</p></div></details></template><template id="i-k-Signal"><details class="info inline"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>L’ultimo segnale dell’elicottero è al massimo 2 minuti più vecchio dei dati.</p><p class="info-kopf">Conseguenze</p><p>Senza segnale l’elicottero è per lo più a terra o in zona d’ombra.</p><p class="info-kopf">Interpretazione</p><p>Nel fondovalle un elicottero spesso non raggiunge alcun ricevitore. «Nessuna ricezione» non significa «non in servizio».</p><p class="info-kopf">Origine</p><p>adsb.lol, rete di ricevitori volontari (ODbL 1.0), una lettura ogni 5 minuti.</p></div></details></template><template id="i-k-Luft"><details class="info inline"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>Segnale presente, nessuna indicazione di essere a terra e velocità oltre 15 km/h.</p><p class="info-kopf">Conseguenze</p><p>Questi elicotteri sono stati appena ricevuti in volo.</p><p class="info-kopf">Interpretazione</p><p>Il numero può essere troppo basso. Nel fondovalle un elicottero spesso non raggiunge alcun ricevitore. «Nessuna ricezione» non significa «non in servizio».</p><p class="info-kopf">Origine</p><p>adsb.lol, rete di ricevitori volontari (ODbL 1.0), una lettura ogni 5 minuti.</p></div></details></template><template id="i-k-Weitere"><details class="info inline"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>Tutti gli altri elicotteri nel raggio di 80 miglia nautiche (circa 150 km).</p><p class="info-kopf">Conseguenze</p><p>Mostra voli di soccorso, polizia, militari e di lavoro delle zone vicine.</p><p class="info-kopf">Interpretazione</p><p>Può comparire anche qualche aereo.</p><p class="info-kopf">Origine</p><p>adsb.lol, rete di ricevitori volontari (ODbL 1.0), una lettura ogni 5 minuti.</p></div></details></template><template id="i-k-Datenstand"><details class="info inline"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>Ora dell’ultima lettura.</p><p class="info-kopf">Conseguenze</p><p>Oltre 15 minuti: tutte le indicazioni sono superate.</p><p class="info-kopf">Interpretazione</p><p>Verde: recente. Giallo: la fonte non ha risposto all’ultima lettura. Rosso: oltre 15 minuti.</p><p class="info-kopf">Origine</p><p>adsb.lol, rete di ricevitori volontari (ODbL 1.0), una lettura ogni 5 minuti.</p></div></details></template><template id="i-flotte"><details class="info inline"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>Titolari: Pelikan 1–3 (HELI) e Aiut Alpin 1 e 2. Riserva: I-PEBZ sostituisce in tutte le basi Pelikan.</p><p class="info-kopf">Conseguenze</p><p>Mostra quando ogni elicottero è stato ricevuto l’ultima volta.</p><p class="info-kopf">Interpretazione</p><p>Verde pulsante: segnale. Giallo: visto in precedenza. Grigio: non ricevuto negli ultimi 7 giorni. «Punti 12 h» conta le posizioni ricevute.</p><p class="info-kopf">Origine</p><p>adsb.lol, rete di ricevitori volontari (ODbL 1.0), una lettura ogni 5 minuti.</p></div></details></template><template id="i-karte"><details class="info inline"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>La mappa dettagliata con rotte, webcam, vento, ospedali, tutti gli elicotteri e gli enti gestori.</p><p class="info-kopf">Conseguenze</p><p>Qui si trovano i dettagli.</p><p class="info-kopf">Interpretazione</p><p>Cliccare su un elicottero, un ospedale o una webcam. DE/IT in alto a destra. Non utilizzare per la centrale operativa, la navigazione o decisioni d’intervento.</p><p class="info-kopf">Origine</p><p>adsb.lol, rete di ricevitori volontari (ODbL 1.0), una lettura ogni 5 minuti. Mappe: Esri, OpenStreetMap.</p></div></details></template><template id="i-wolken"><details class="info"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>Base delle nubi: altezza della parte inferiore sopra l’aeroporto. Poche nubi 1–2 ottavi, sparse 3–4, molto nuvoloso 5–7, coperto 8.</p><p class="info-kopf">Conseguenze</p><p>Strati bassi e compatti chiudono passi e valli al volo a vista.</p><p class="info-kopf">Interpretazione</p><p>Le fasce sono all’altezza segnalata. Nubi in movimento e pioggia sono decorative, la montagna serve solo da scala.</p><p class="info-kopf">Origine</p><p>METAR di Bolzano, NOAA aviationweather.gov, ogni 10 minuti.</p></div></details></template><template id="i-flugwetter"><details class="info"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>METAR: bollettino meteo di un aeroporto. TAF: previsione. QNH: pressione al livello del mare. Punto di rugiada: temperatura alla quale l’aria diventa abbastanza umida per la nebbia.</p><p class="info-kopf">Conseguenze</p><p>Se temperatura e punto di rugiada sono vicini, c’è rischio di nebbia o nubi basse.</p><p class="info-kopf">Interpretazione</p><p>Vale solo per l’aeroporto di Bolzano. Non sostituisce il briefing meteorologico aeronautico.</p><p class="info-kopf">Origine</p><p>NOAA aviationweather.gov, aeroporto di Bolzano (LIPB), ogni 10 minuti.</p></div></details></template><template id="i-wind"><details class="info"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>Raffica: breve picco di vento, spesso molto superiore al vento medio.</p><p class="info-kopf">Conseguenze</p><p>Forti raffiche in quota rendono difficili gli avvicinamenti in montagna.</p><p class="info-kopf">Interpretazione</p><p>In alto le stazioni più elevate. Arancione da 35 km/h, rosso da 60 km/h: solo indicativo, non limiti operativi.</p><p class="info-kopf">Origine</p><p>Servizio meteorologico provinciale, ogni 10 minuti. Mancano le stazioni senza valori nelle ultime 3 ore.</p></div></details></template><template id="i-webcams"><details class="info inline"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>Immagini attuali di webcam in Alto Adige e nelle zone vicine.</p><p class="info-kopf">Conseguenze</p><p>Mostra nebbia, base delle nubi e nevicate.</p><p class="info-kopf">Interpretazione</p><p>L’ora è quella dell’ultima immagine verificata. Riquadri grigi: nessuna immagine recente.</p><p class="info-kopf">Origine</p><p>Il browser carica le immagini direttamente dal gestore (foto-webcam.eu, feratel, Panomax e altri).</p></div></details></template><template id="i-traeger"><details class="info"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>HELI: associazione che gestisce Pelikan 1–3. Aiut Alpin Dolomites: associazione dei soccorsi alpini dell’area dolomitica.</p><p class="info-kopf">Conseguenze</p><p>Mostra quanto costa l’elisoccorso in un anno.</p><p class="info-kopf">Interpretazione</p><p>Parte intensa della barra: contratti pubblici. Parte attenuata: altri proventi, come donazioni e soci sostenitori.</p><p class="info-kopf">Origine</p><p>Bilanci 2021–2025 dal registro statale RUNTS, al 18.12.2026.</p></div></details></template><template id="i-bilder"><details class="info inline"><summary aria-label="Erklärung">i</summary><div class="info-text" role="note"><p class="info-kopf">In breve</p><p>Foto dell’elisoccorso dell’Alto Adige.</p><p class="info-kopf">Conseguenze</p><p>Solo da guardare.</p><p class="info-kopf">Interpretazione</p><p>Cambia ogni 8 secondi. Pausa con il pulsante.</p><p class="info-kopf">Origine</p><p>Foto proprie, ridotte.</p></div></details></template>
+<script type="application/json" id="fr-namen">{"Pelikan Ersatz": "Pelikan riserva", "Meran": "Merano", "Bozen": "Bolzano", "Schlanders": "Silandro", "Brixen": "Bressanone", "Bruneck": "Brunico", "Innichen": "San Candido", "Sterzing": "Vipiteno", "Laas": "Lasa", "Südtirol": "Alto Adige", "Nordtirol": "Tirolo del Nord", "Schnals Grawand": "Senales Grawand", "Sulden Schöntaufspitze": "Solda Schöntaufspitze", "Graun Elferspitze": "Curon Elferspitze", "Pfelders Rauhjoch": "Plan Rauhjoch", "Rittner Horn": "Corno del Renon", "Gantkofel": "Macaion", "Seiser Alm Zallinger": "Alpe di Siusi Zallinger", "Abtei Piz Pisciadù": "Badia Piz Pisciadù", "Rein i.T. Tristenboden": "Riva di Tures Tristenboden", "Prettau Lengspitze": "Predoi Lengspitze", "Toblach Hochebenkofel": "Dobbiaco Hochebenkofel", "Karerpass": "Passo Costalunga", "Proveis Samerberg": "Proves Samerberg", "St. Valentin a.d. Haide": "San Valentino alla Muta", "Laas Eyrs": "Lasa Oris", "Brixen - Vahrn": "Bressanone - Varna"}</script>
+<script type="application/json" id="fr-traegerdaten">{"jahre": [2021, 2022, 2023, 2024, 2025], "vereine": [{"id": "heli", "name": "HELI – Flugrettung Südtirol EO", "ertrag": [12075612, 13354527, 15223541, 14795166, 14692619], "davon": [10620336, 11398989, 14483091, 14744612, 14669474], "kosten": [12075504, 13354501, 15222941, 14794675, 14690543], "erg": [0, 0, 0, 0, 0], "ek": [5500, 15001, 15001, 15001, 15001], "bank": [1340162, 247091, 1109479, 2488821, 580775], "bil": [3001315, 2560749, 2951526, 2650344, 2272121]}, {"id": "aad", "name": "Aiut Alpin Dolomites ODV", "ertrag": [2448148, 4057822, 4607398, 4266576, 4568772], "davon": [1926526, 3168537, 4055991, 3522429, 3610529], "kosten": [2446840, 3460687, 4356644, 4248841, 4546502], "erg": [1308, 597135, 250754, 17735, 22270], "ek": [5295857, 7356713, 7328159, 7345894, 7368263], "bank": [2491034, 4543830, 3315884, 5783094, 5499534], "bil": [6226956, 7684499, 8108963, 9311153, 8765726]}]}</script>
+<script type="application/json" id="fr-kartendaten">{"suedtirol":[[11.4769,46.3639],[11.4796,46.3561],[11.4621,46.35],[11.4545,46.3347],[11.4191,46.3254],[11.4043,46.325],[11.3963,46.3097],[11.3853,46.3027],[11.3595,46.2996],[11.3589,46.2961],[11.3736,46.293],[11.385,46.2859],[11.3868,46.2801],[11.3947,46.2738],[11.3976,46.2648],[11.3773,46.262],[11.3588,46.2657],[11.3562,46.2764],[11.3419,46.2818],[11.3363,46.2896],[11.3403,46.2979],[11.3381,46.2987],[11.3232,46.2926],[11.3109,46.2813],[11.3159,46.2733],[11.3056,46.2588],[11.2943,46.2609],[11.2851,46.258],[11.2396,46.2284],[11.2064,46.2198],[11.1827,46.2264],[11.1742,46.235],[11.1836,46.2513],[11.1882,46.2528],[11.1899,46.25],[11.1963,46.2498],[11.2024,46.2556],[11.1715,46.2605],[11.1598,46.2681],[11.15,46.2798],[11.1388,46.2833],[11.1437,46.2884],[11.1628,46.2914],[11.1785,46.3068],[11.1905,46.3275],[11.1974,46.3321],[11.2036,46.3424],[11.1916,46.3599],[11.1937,46.365],[11.2056,46.3672],[11.2009,46.3734],[11.2147,46.4032],[11.2073,46.4166],[11.2118,46.4209],[11.2056,46.426],[11.2165,46.4377],[11.2178,46.4419],[11.2124,46.4554],[11.2183,46.4563],[11.2204,46.462],[11.2171,46.4743],[11.2122,46.4774],[11.2108,46.4911],[11.187,46.5088],[11.1786,46.4988],[11.1491,46.4856],[11.1307,46.4821],[11.1138,46.4954],[11.0894,46.5018],[11.0816,46.5313],[11.0549,46.5163],[11.0346,46.5138],[11.049,46.507],[11.0619,46.4867],[11.0745,46.4526],[11.0749,46.4423],[11.0546,46.4495],[11.0421,46.4467],[11.0311,46.4596],[11.0059,46.4768],[10.9886,46.4835],[10.9763,46.484],[10.9638,46.4802],[10.9566,46.4704],[10.9372,46.4671],[10.9322,46.4536],[10.9156,46.4453],[10.8922,46.4447],[10.8849,46.4501],[10.8613,46.4361],[10.8004,46.443],[10.765,46.486],[10.76,46.4864],[10.7433,46.4842],[10.7169,46.463],[10.6955,46.458],[10.6833,46.4504],[10.6648,46.4515],[10.6381,46.4455],[10.6285,46.4466],[10.6218,46.448],[10.6005,46.4687],[10.5761,46.4743],[10.555,46.489],[10.497,46.4974],[10.4761,46.4955],[10.4582,46.5104],[10.4532,46.532],[10.4621,46.5412],[10.4725,46.5437],[10.4743,46.5642],[10.4841,46.5783],[10.486,46.6016],[10.4923,46.6151],[10.4872,46.6156],[10.4463,46.641],[10.4096,46.635],[10.4016,46.637],[10.4,46.6458],[10.3931,46.655],[10.3922,46.6704],[10.3858,46.6809],[10.3876,46.6874],[10.4025,46.7042],[10.4156,46.709],[10.4173,46.7194],[10.402,46.7344],[10.4348,46.7522],[10.4421,46.7529],[10.442,46.7699],[10.4251,46.7889],[10.4295,46.7958],[10.4488,46.8023],[10.4559,46.8135],[10.4697,46.8546],[10.4733,46.8566],[10.4789,46.8589],[10.5,46.8476],[10.5255,46.8463],[10.5526,46.8498],[10.5563,46.8469],[10.5502,46.84],[10.5536,46.8396],[10.5705,46.8424],[10.6006,46.8578],[10.6558,46.8685],[10.6674,46.8757],[10.6969,46.8627],[10.6945,46.8522],[10.7111,46.8469],[10.726,46.8375],[10.7563,46.8314],[10.7634,46.8233],[10.7458,46.8044],[10.7261,46.7977],[10.7305,46.7879],[10.7594,46.7858],[10.7864,46.7964],[10.8159,46.7753],[10.8257,46.7739],[10.8321,46.7805],[10.8403,46.7816],[10.852,46.7744],[10.8659,46.7726],[10.8717,46.7655],[10.8832,46.7631],[10.918,46.7748],[10.9531,46.7747],[10.9936,46.7671],[11.0088,46.7703],[11.0136,46.7721],[11.0221,46.7652],[11.0424,46.7996],[11.0419,46.8034],[11.0827,46.8213],[11.0814,46.8278],[11.0721,46.8404],[11.0725,46.8496],[11.0747,46.8577],[11.0884,46.8778],[11.1003,46.8901],[11.0959,46.9119],[11.1078,46.916],[11.11,46.9249],[11.12,46.9305],[11.1406,46.9283],[11.1652,46.9407],[11.1683,46.9447],[11.1632,46.9511],[11.1653,46.9653],[11.1761,46.9625],[11.1904,46.97],[11.2025,46.9684],[11.2047,46.965],[11.2414,46.9696],[11.2585,46.9776],[11.3114,46.9871],[11.3193,46.9924],[11.3352,46.9866],[11.3583,46.9904],[11.3842,46.9704],[11.4058,46.9652],[11.4367,46.9744],[11.4529,46.9921],[11.4671,46.9944],[11.4711,47.0037],[11.4793,47.0109],[11.4987,47.0096],[11.5096,47.0048],[11.532,46.992],[11.5381,46.9841],[11.5753,46.9949],[11.5811,46.9974],[11.5808,47.0015],[11.5889,47.0047],[11.6244,47.0122],[11.6352,47.0036],[11.6633,46.993],[11.7106,46.993],[11.7296,46.972],[11.7472,46.9689],[11.7659,46.9752],[11.7813,46.9915],[11.8136,46.9898],[11.8315,46.9924],[11.8669,47.0112],[11.8875,47.0162],[11.9317,47.0375],[11.9444,47.035],[11.9589,47.0424],[11.9708,47.0437],[11.9789,47.0498],[12.0211,47.047],[12.03,47.05],[12.0353,47.0579],[12.0425,47.061],[12.0729,47.0598],[12.0971,47.0775],[12.1201,47.0738],[12.1355,47.0797],[12.161,47.0816],[12.1872,47.0916],[12.224,47.0832],[12.2398,47.0698],[12.2378,47.0656],[12.2168,47.0578],[12.2158,47.0445],[12.2049,47.0272],[12.1673,47.0207],[12.1472,47.0243],[12.121,47.0067],[12.1379,46.98],[12.1315,46.9629],[12.1408,46.956],[12.1574,46.9507],[12.1682,46.9379],[12.1674,46.9328],[12.1441,46.914],[12.16,46.9084],[12.1889,46.9063],[12.1975,46.8986],[12.2004,46.8885],[12.2162,46.8739],[12.2219,46.8799],[12.2317,46.8804],[12.2362,46.8885],[12.2406,46.8904],[12.2745,46.8832],[12.2773,46.8803],[12.2756,46.8729],[12.2904,46.8617],[12.291,46.8523],[12.2956,46.8459],[12.3067,46.8404],[12.3048,46.8329],[12.2832,46.8146],[12.2919,46.8035],[12.2882,46.796],[12.2805,46.7914],[12.2838,46.7829],[12.311,46.7845],[12.3574,46.7747],[12.3684,46.743],[12.3837,46.7166],[12.4428,46.6882],[12.4745,46.6866],[12.4776,46.6798],[12.4375,46.6689],[12.404,46.643],[12.3798,46.6429],[12.3784,46.6367],[12.3898,46.6275],[12.3852,46.6228],[12.3594,46.6197],[12.3414,46.63],[12.3159,46.63],[12.3151,46.6238],[12.3055,46.6192],[12.2861,46.6179],[12.2727,46.6209],[12.2602,46.6287],[12.2322,46.614],[12.2124,46.609],[12.2045,46.6002],[12.1922,46.5946],[12.1944,46.6195],[12.1865,46.6208],[12.1713,46.6341],[12.1631,46.6362],[12.1464,46.6342],[12.0755,46.6744],[12.0683,46.6751],[12.0671,46.654],[12.0714,46.6416],[12.0657,46.627],[12.0466,46.6081],[12.0498,46.5938],[12.0467,46.5847],[12.0342,46.5768],[12.0279,46.5653],[11.9984,46.5329],[11.9876,46.5453],[11.9678,46.5446],[11.9495,46.5392],[11.9455,46.5294],[11.9339,46.5279],[11.9119,46.533],[11.888,46.5228],[11.8514,46.5178],[11.8283,46.5089],[11.8253,46.5128],[11.8255,46.5218],[11.8112,46.5328],[11.8008,46.5277],[11.793,46.5213],[11.7906,46.515],[11.7816,46.5107],[11.7436,46.505],[11.7198,46.5102],[11.7158,46.5138],[11.7023,46.5073],[11.6648,46.4975],[11.6469,46.4984],[11.6391,46.5018],[11.6328,46.4993],[11.6334,46.4953],[11.6503,46.4831],[11.6446,46.4728],[11.6408,46.4752],[11.6269,46.472],[11.626,46.4609],[11.6178,46.4441],[11.6198,46.4294],[11.6017,46.3994],[11.6017,46.3898],[11.5926,46.3836],[11.5637,46.3809],[11.5587,46.3676],[11.5572,46.3509],[11.5525,46.3472],[11.5435,46.3478],[11.5239,46.3561],[11.4769,46.3639]],"laender":{"AT":[[[9.53,47.27],[9.63,47.47],[9.52,47.52],[9.75,47.58],[10.2,47.36],[10.18,47.28],[10.37,47.37],[10.44,47.55],[10.87,47.52],[11.04,47.39],[11.72,47.58],[12.19,47.62],[12.21,47.72],[12.48,47.64],[12.69,47.67],[13.01,47.48],[13.05,47.66],[12.9,47.72],[12.95,47.89],[12.76,48.08],[12.81,48.16],[13.37,48.36],[13.49,48.58],[13.72,48.54],[13.81,48.77],[14.05,48.6],[14.69,48.6],[14.79,48.75],[14.92,48.77],[14.99,49.0],[15.83,48.86],[16.06,48.75],[16.54,48.8],[16.88,48.7],[16.95,48.59],[16.87,48.39],[17.15,48.01],[17.03,47.84],[17.07,47.71],[16.79,47.68],[16.59,47.75],[16.42,47.67],[16.68,47.54],[16.44,47.4],[16.45,47.01],[16.04,46.84],[15.96,46.68],[14.89,46.61],[14.55,46.4],[12.48,46.67],[12.15,46.94],[12.17,47.08],[11.78,46.99],[11.24,46.98],[10.93,46.77],[10.45,46.86],[10.35,46.98],[10.13,46.85],[9.58,47.06],[9.53,47.27]]],"IT":[[[7.02,45.93],[7.13,45.88],[7.54,45.98],[7.79,45.92],[8.13,46.16],[8.1,46.27],[8.42,46.45],[8.46,46.25],[8.82,46.08],[8.78,46.0],[9.02,45.85],[9.0,46.01],[9.25,46.29],[9.3,46.5],[9.43,46.48],[9.53,46.31],[9.94,46.36],[10.08,46.23],[10.15,46.25],[10.04,46.48],[10.09,46.6],[10.43,46.55],[10.45,46.86],[10.99,46.78],[11.24,46.98],[11.78,46.99],[12.17,47.08],[12.15,46.94],[12.39,46.7],[13.7,46.52],[13.38,46.26],[13.63,46.18],[13.49,45.99],[13.6,45.98],[13.58,45.81],[13.87,45.61],[13.72,45.59],[13.78,45.63],[13.63,45.77],[13.47,45.71],[13.21,45.77],[13.03,45.64],[12.27,45.45],[12.23,45.24],[12.52,44.97],[12.38,44.8],[12.28,44.83],[12.3,44.43],[12.4,44.22],[12.69,43.99],[13.56,43.57],[14.01,42.69],[14.54,42.24],[15.17,41.93],[16.16,41.9],[16.15,41.76],[15.91,41.62],[15.9,41.51],[17.95,40.66],[18.33,40.37],[18.49,40.1],[18.34,39.82],[18.08,39.94],[17.87,40.28],[17.4,40.34],[17.18,40.5],[16.93,40.46],[16.67,40.14],[16.52,39.75],[16.6,39.64],[17.11,39.38],[17.17,39.0],[16.62,38.8],[16.55,38.41],[16.28,38.25],[16.06,37.94],[15.72,37.94],[15.64,38.18],[15.82,38.3],[15.93,38.67],[16.2,38.76],[16.21,38.94],[16.11,39.02],[16.02,39.35],[15.69,39.99],[15.29,40.07],[14.95,40.24],[14.95,40.47],[14.77,40.67],[14.34,40.6],[14.46,40.73],[14.31,40.81],[14.04,40.81],[13.73,41.24],[13.09,41.24],[12.63,41.47],[11.81,42.08],[11.64,42.29],[11.3,42.42],[11.1,42.42],[11.18,42.46],[11.17,42.54],[10.71,42.94],[10.51,42.97],[10.52,43.2],[10.32,43.51],[10.25,43.85],[10.05,44.02],[9.29,44.32],[8.77,44.42],[8.55,44.35],[8.0,43.88],[7.49,43.77],[7.48,43.86],[7.68,44.08],[7.64,44.16],[7.32,44.14],[6.9,44.34],[6.84,44.51],[7.03,44.72],[6.99,44.83],[6.74,44.92],[6.63,45.07],[6.69,45.14],[7.08,45.24],[7.15,45.38],[6.79,45.74],[7.02,45.93]]],"CH":[[[9.52,47.52],[9.63,47.47],[9.49,47.06],[9.85,47.01],[10.13,46.85],[10.35,46.98],[10.45,46.9],[10.43,46.55],[10.09,46.6],[10.04,46.48],[10.13,46.24],[9.94,46.36],[9.53,46.31],[9.43,46.48],[9.3,46.5],[9.25,46.29],[9.0,46.01],[9.05,45.88],[8.95,45.83],[8.78,46.0],[8.82,46.08],[8.46,46.25],[8.44,46.43],[8.37,46.45],[8.1,46.27],[8.13,46.16],[7.85,45.95],[7.54,45.98],[7.13,45.88],[6.77,46.17],[6.82,46.28],[6.76,46.42],[6.43,46.43],[6.23,46.33],[6.27,46.25],[6.2,46.19],[5.97,46.15],[6.1,46.28],[6.06,46.43],[6.16,46.61],[6.41,46.76],[6.46,46.95],[6.95,47.27],[7.0,47.34],[6.9,47.39],[6.97,47.45],[7.34,47.43],[7.62,47.59],[8.45,47.6],[8.57,47.65],[8.4,47.69],[8.57,47.78],[8.88,47.66],[9.18,47.67],[9.52,47.52]]],"DE":[[[9.52,47.52],[9.18,47.67],[8.88,47.66],[8.57,47.78],[8.4,47.69],[8.57,47.64],[8.43,47.59],[7.57,47.61],[7.62,48.16],[7.84,48.64],[8.14,48.89],[8.13,48.97],[7.45,49.15],[6.74,49.16],[6.53,49.39],[6.34,49.45],[6.49,49.8],[6.26,49.87],[6.11,50.09],[6.18,50.23],[6.36,50.32],[6.34,50.45],[6.18,50.52],[6.24,50.6],[5.99,50.75],[6.05,50.9],[5.86,51.03],[6.13,51.15],[6.08,51.22],[6.2,51.45],[5.95,51.8],[6.74,51.91],[6.8,51.98],[6.72,52.08],[7.02,52.27],[7.0,52.42],[6.69,52.53],[6.75,52.63],[7.01,52.63],[7.18,52.97],[7.2,53.28],[7.05,53.38],[7.21,53.65],[8.01,53.69],[8.17,53.54],[8.11,53.47],[8.25,53.45],[8.33,53.61],[8.49,53.51],[8.5,53.39],[8.53,53.78],[8.62,53.88],[9.21,53.86],[9.59,53.6],[9.78,53.55],[9.31,53.86],[8.98,53.93],[8.9,54.0],[8.91,54.26],[8.64,54.29],[8.65,54.4],[8.95,54.47],[8.96,54.54],[8.68,54.79],[8.67,54.9],[9.25,54.81],[9.74,54.83],[10.02,54.67],[10.03,54.58],[9.87,54.47],[10.14,54.49],[10.21,54.41],[10.36,54.44],[10.73,54.32],[11.01,54.38],[11.06,54.28],[10.81,54.08],[10.85,54.01],[11.4,53.94],[11.8,54.15],[12.11,54.17],[12.58,54.47],[13.03,54.41],[13.45,54.14],[13.72,54.15],[13.87,53.85],[14.26,53.73],[14.41,53.2],[14.13,52.88],[14.62,52.53],[14.55,52.36],[14.75,52.08],[14.6,51.83],[14.72,51.66],[14.72,51.52],[14.91,51.46],[15.02,51.25],[14.77,50.82],[14.61,50.86],[14.55,50.99],[14.32,51.04],[14.26,51.0],[14.37,50.9],[13.56,50.7],[12.94,50.41],[12.55,50.39],[12.28,50.18],[12.09,50.3],[12.21,50.1],[12.51,49.9],[12.39,49.74],[12.68,49.41],[13.81,48.77],[13.72,48.54],[13.49,48.58],[13.37,48.36],[12.76,48.11],[12.95,47.89],[12.9,47.72],[13.05,47.66],[13.01,47.48],[12.69,47.67],[12.48,47.64],[12.21,47.72],[12.19,47.62],[11.72,47.58],[11.04,47.39],[10.87,47.52],[10.44,47.55],[10.37,47.37],[10.18,47.28],[10.2,47.36],[9.97,47.51],[9.75,47.58],[9.52,47.52]]],"LI":[],"SI":[[[16.52,46.5],[16.32,46.53],[16.23,46.37],[15.64,46.2],[15.65,45.86],[15.28,45.73],[15.35,45.66],[15.28,45.58],[15.34,45.47],[15.24,45.44],[14.79,45.48],[14.57,45.66],[14.37,45.48],[13.99,45.51],[13.88,45.43],[13.62,45.48],[13.58,45.52],[13.87,45.61],[13.66,45.79],[13.57,45.83],[13.6,45.98],[13.48,46.01],[13.63,46.18],[13.38,46.26],[13.7,46.52],[14.55,46.4],[14.89,46.61],[15.96,46.68],[15.98,46.8],[16.09,46.86],[16.28,46.86],[16.52,46.5]]]}}</script>
+<script type="text/plain" id="fr-grafik">// Bewegte Grafiken der Seiten /flugrettung/ und /flugrettung/fluege/ (seit 20.12.2026). Keine fremden Bibliotheken.
+// Ehrlichkeit: gezeichnet werden nur empfangene Positionen und gemeldete Werte. Radarstrahl, ziehende Wolken, Regen und
+// wandernde Lichtpunkte sind Zierde und auf der Seite so beschriftet.
+(function () {
+  'use strict';
+  const ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const de = (x, n) => Number(x).toLocaleString('it-IT', { maximumFractionDigits: n || 0, minimumFractionDigits: n || 0 });
+  const $ = (id) => document.getElementById(id);
+  const block = $('fr-daten');
+  const D = block ? JSON.parse(block.textContent) : {};
+  const SCHRIFT = '"Segoe UI", system-ui, sans-serif';
+  const GRAU = '#9fb0c9', ORANGE = '#ff9f1c', BLAU = '#22d3ee', ROT = '#ff505a', FREMD = '#8fa3bf';
+  const LUECKE_S = 600;
+  const uhrzeit = (s) => new Date(s * 1000).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+  const tagzeit = (s) => new Date(s * 1000).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+  function leinwand(c) {
+    const f = Math.min(window.devicePixelRatio || 1, 2), r = c.getBoundingClientRect();
+    const b = Math.max(120, Math.round(r.width)), h = Math.max(40, Math.round(r.height));
+    if (c.width !== Math.round(b * f) || c.height !== Math.round(h * f)) { c.width = Math.round(b * f); c.height = Math.round(h * f); }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(f, 0, 0, f, 0, 0);
+    return { ctx, b, h };
+  }
+  function schleife(c, zeichnen) {                       // zeichnen(dt) je Bild, nur solange sichtbar
+    let sichtbar = false, letzt = 0, laeuft = false;
+    const bild = (t) => {
+      if (!sichtbar || document.hidden) { laeuft = false; return; }
+      const dt = letzt ? Math.min(.1, (t - letzt) / 1000) : 0;
+      letzt = t; zeichnen(dt);
+      if (ruhig) { laeuft = false; return; }
+      requestAnimationFrame(bild);
+    };
+    const an = () => { if (!laeuft && sichtbar && !document.hidden) { laeuft = true; letzt = 0; requestAnimationFrame(bild); } };
+    new IntersectionObserver((e) => { sichtbar = e[e.length - 1].isIntersecting; an(); }, { threshold: .05 }).observe(c);
+    document.addEventListener('visibilitychange', an);
+    window.addEventListener('resize', () => { if (!laeuft) zeichnen(0); });
+    return () => { if (laeuft) return; if (sichtbar) { if (ruhig) zeichnen(0); else an(); } };
+  }
+  // Einmalige Einblendung 0 → 1, sobald die Grafik sichtbar wird
+  function wachsen(c, zeichnen, dauer) {
+    let p = ruhig ? 1 : 0;
+    const neu = schleife(c, (dt) => { p = Math.min(1, p + dt / (dauer || 1.4)); zeichnen(1 - Math.pow(1 - p, 3)); });
+    return neu;
+  }
+  function zufall(s) { return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function abschnitte(p) {
+    const aus = []; let akt = [];
+    for (const x of p) { if (akt.length && x[0] - akt[akt.length - 1][0] > LUECKE_S) { aus.push(akt); akt = []; } akt.push(x); }
+    if (akt.length) aus.push(akt);
+    return aus;
+  }
+  function text(ctx, s, x, y, farbe, groesse, ausrichtung, fett) {
+    ctx.font = (fett ? '600 ' : '') + (groesse || 12) + 'px ' + SCHRIFT; ctx.fillStyle = farbe || GRAU; ctx.textAlign = ausrichtung || 'left'; ctx.fillText(s, x, y);
+  }
+  function heli(ctx, x, y, kurs, farbe, groesse, dreht, uhr, deckkraft) {
+    ctx.save(); ctx.translate(x, y); ctx.globalAlpha = deckkraft == null ? 1 : deckkraft;
+    ctx.save(); ctx.rotate((kurs || 0) * Math.PI / 180); ctx.scale(groesse, groesse);
+    ctx.fillStyle = farbe; ctx.strokeStyle = '#060a12'; ctx.lineWidth = .6;
+    ctx.beginPath(); ctx.rect(-.9, 3, 1.8, 9); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(-3, 11, 6, 1.6); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, 4, 6.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(207,230,255,.9)'; ctx.beginPath(); ctx.ellipse(0, -3, 2.6, 2.4, 0, Math.PI, 0); ctx.fill();
+    ctx.restore();
+    ctx.scale(groesse, groesse);
+    ctx.fillStyle = 'rgba(255,255,255,' + (dreht ? .13 : .05) + ')'; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.rotate(dreht ? uhr * 22 : .5); ctx.strokeStyle = 'rgba(232,238,247,.9)'; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-13, 0); ctx.lineTo(13, 0); ctx.moveTo(0, -13); ctx.lineTo(0, 13); ctx.stroke();
+    ctx.restore();
+  }
+
+  // ------------------------------------------------------------------ Karte (Luftraum und Flugspuren)
+  const AUSSCHNITT = { land: [10.25, 46.12, 12.6, 47.15], weit: [8.9, 45.35, 13.75, 48.05] };
+  const MITTE = [46.66, 11.43], KOS = Math.cos(46.6 * Math.PI / 180);
+  let KARTE = null;
+  const skript = document.currentScript;
+  const karteLaden = fetch(skript.dataset.karte).then((r) => r.json()).then((k) => { KARTE = k; }).catch(() => {});
+
+  function karte(c, o) {
+    const schild = $('fr-schild'), kasten = c.closest('.fr-all');
+    let sicht = AUSSCHNITT.land.slice(), ziel = AUSSCHNITT.land, uhr = 0, maus = null, T = o.ende, spielt = false;
+    const ansicht = (b, h) => {
+      const bu = (sicht[2] - sicht[0]) * KOS, hu = sicht[3] - sicht[1], m = Math.min(b / bu, h / hu);
+      const x0 = (b - bu * m) / 2, y0 = (h - hu * m) / 2;
+      return { X: (lon) => x0 + (lon - sicht[0]) * KOS * m, Y: (lat) => y0 + (sicht[3] - lat) * m, m };
+    };
+    function pfad(ctx, P, ring) {
+      ctx.beginPath();
+      ring.forEach((p, i) => { const x = P.X(p[0]), y = P.Y(p[1]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+      ctx.closePath();
+    }
+    function ortBei(spur, t) {                            // Lage auf der Spur zur Zeit t, nur innerhalb eines zusammenhängenden Abschnitts
+      const p = spur.p;
+      for (let i = 1; i < p.length; i++) {
+        if (t >= p[i - 1][0] && t <= p[i][0] && p[i][0] - p[i - 1][0] <= LUECKE_S) {
+          const a = p[i - 1], b = p[i], f = (t - a[0]) / Math.max(1, b[0] - a[0]);
+          return { lat: a[1] + (b[1] - a[1]) * f, lon: a[2] + (b[2] - a[2]) * f, kurs: Math.atan2((b[2] - a[2]) * KOS, b[1] - a[1]) * 180 / Math.PI, m: b[3], kmh: b[4] };
+        }
+      }
+      return null;
+    }
+    function zeichnen(dt) {
+      const { ctx, b, h } = leinwand(c);
+      uhr += dt;
+      for (let i = 0; i < 4; i++) sicht[i] += (ziel[i] - sicht[i]) * Math.min(1, dt * 4 + (ruhig ? 1 : 0));
+      if (spielt) { T += dt * (o.ende - o.anfang) / 22; if (T >= o.ende) { T = o.ende; spielt = false; if (o.knopf) o.knopf.textContent = '▶ 12 ore accelerate'; } if (o.regler) o.regler.value = Math.round((T - o.anfang) / (o.ende - o.anfang) * 1000); }
+      if (o.zeit) o.zeit.textContent = T >= o.ende - 30 ? 'adesso · ' + uhrzeit(o.ende) : tagzeit(T);
+      const P = ansicht(b, h), jetzt = T >= o.ende - 30, treffer = [];
+      ctx.clearRect(0, 0, b, h);
+      // Länder und Südtirol
+      if (KARTE) {
+        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(110,140,180,.35)'; ctx.fillStyle = 'rgba(20,40,66,.35)';
+        Object.values(KARTE.laender).forEach((ringe) => ringe.forEach((r) => { pfad(ctx, P, r); ctx.fill(); ctx.stroke(); }));
+        pfad(ctx, P, KARTE.suedtirol);
+        const g = ctx.createLinearGradient(0, P.Y(47.1), 0, P.Y(46.2)); g.addColorStop(0, 'rgba(40,96,150,.55)'); g.addColorStop(1, 'rgba(18,48,80,.55)');
+        ctx.fillStyle = g; ctx.shadowColor = 'rgba(80,170,255,.5)'; ctx.shadowBlur = 18; ctx.fill(); ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(140,200,255,.8)'; ctx.lineWidth = 1.4; ctx.stroke();
+      }
+      // Entfernungsringe und Strahl (Zierde)
+      const mx = P.X(MITTE[1]), my = P.Y(MITTE[0]), kmPx = P.m / 111.2;
+      ctx.setLineDash([3, 6]); ctx.strokeStyle = 'rgba(140,170,210,.22)'; ctx.lineWidth = 1;
+      [50, 100, 150].forEach((km) => { ctx.beginPath(); ctx.arc(mx, my, km * kmPx, 0, Math.PI * 2); ctx.stroke(); text(ctx, km + ' km', mx + 4, my - km * kmPx - 4, 'rgba(160,185,220,.5)', 10); });
+      ctx.setLineDash([]);
+      if (o.strahl && !ruhig) {
+        const w = uhr * .7, r = 160 * kmPx;
+        for (let i = 0; i < 24; i++) { ctx.beginPath(); ctx.moveTo(mx, my); ctx.arc(mx, my, r, w - i * .03 - .03, w - i * .03); ctx.closePath(); ctx.fillStyle = 'rgba(43,217,124,' + (.11 * (1 - i / 24)) + ')'; ctx.fill(); }
+      }
+      // Basen und Krankenhäuser
+      (o.basen || []).forEach((s) => {
+        const x = P.X(s.lon), y = P.Y(s.lat);
+        ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.strokeStyle = '#e8eef7'; ctx.lineWidth = 2; ctx.stroke();
+        text(ctx, s.ort, x + 9, y - 6, 'rgba(232,238,247,.8)', 11);
+        treffer.push({ x, y, titel: 'Base: ' + s.ort, zeile: (s.namen || []).join(' / ') });
+      });
+      (o.kh || []).forEach((s) => {
+        const x = P.X(s.lon), y = P.Y(s.lat);
+        ctx.fillStyle = ROT; ctx.beginPath(); ctx.roundRect(x - 5, y - 5, 10, 10, 2.5); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillRect(x - 1, y - 3.5, 2, 7); ctx.fillRect(x - 3.5, y - 1, 7, 2);
+        treffer.push({ x, y, titel: 'Ospedale: ' + s.ort, zeile: '' });
+      });
+      // Spuren bis zur gewählten Zeit
+      o.spuren.forEach((s, nr) => {
+        const farbe = s.farbe || o.farben[s.name] || FREMD, eigen = !!(s.farbe || o.farben[s.name]);
+        abschnitte(s.p).forEach((seg) => {
+          for (let i = 0; i < seg.length; i++) {
+            const a = seg[i];
+            if (a[0] > T) break;
+            const x = P.X(a[2]), y = P.Y(a[1]), alter = (T - a[0]) / (o.ende - o.anfang);
+            const stark = (eigen ? .95 : .55) * Math.max(.18, 1 - alter * (o.verblassen ? 1.1 : 0));
+            if (i) {
+              const v = seg[i - 1];
+              ctx.beginPath(); ctx.moveTo(P.X(v[2]), P.Y(v[1])); ctx.lineTo(x, y);
+              ctx.strokeStyle = farbe; ctx.globalAlpha = stark; ctx.lineWidth = eigen ? 2.6 : 1.5; ctx.lineCap = 'round';
+              ctx.shadowColor = farbe; ctx.shadowBlur = eigen ? 8 : 0; ctx.stroke(); ctx.shadowBlur = 0;
+            }
+            ctx.globalAlpha = stark; ctx.fillStyle = farbe; ctx.beginPath(); ctx.arc(x, y, eigen ? 2.6 : 1.8, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+            treffer.push({ x, y, r: 9, titel: s.name, zeile: tagzeit(a[0]) + (a[3] != null ? '\n' + de(a[3]) + ' m' : '') + (a[4] != null ? ' · ' + de(a[4]) + ' km/h' : '') });
+          }
+          if (o.lichtpunkt && seg.length > 1 && !ruhig) {      // Zierde: Licht läuft die Spur entlang
+            const f = ((uhr * .25 + nr * .37) % 1) * (seg.length - 1), i = Math.floor(f), a = seg[i], e = seg[Math.min(seg.length - 1, i + 1)], t = f - i;
+            ctx.beginPath(); ctx.arc(P.X(a[2] + (e[2] - a[2]) * t), P.Y(a[1] + (e[1] - a[1]) * t), 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff'; ctx.shadowColor = farbe; ctx.shadowBlur = 14; ctx.fill(); ctx.shadowBlur = 0;
+          }
+        });
+      });
+      // Hubschrauber: jetzt die gemeldete Lage, im Zeitraffer die Lage auf der empfangenen Spur
+      const zeige = (name, lage, farbe, gross, dreht, deck, zusatz) => {
+        if (!lage || lage.lat == null) return;
+        const x = P.X(lage.lon), y = P.Y(lage.lat);
+        if (x < -30 || y < -30 || x > b + 30 || y > h + 30) return;
+        if (dreht && !ruhig) { const r = 14 + (uhr * 18) % 22; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.strokeStyle = farbe; ctx.globalAlpha = Math.max(0, 1 - (r - 14) / 22) * .7; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; }
+        heli(ctx, x, y, lage.kurs, farbe, gross ? 1.25 : .8, dreht, uhr, deck);
+        // Namen stehen nie übereinander: mehrere Maschinen am selben Platz werden untereinander beschriftet
+        const belegt = treffer.schilder || (treffer.schilder = []); let ty = y + (gross ? 30 : 21);
+        ctx.font = (gross ? '600 12px ' : '10px ') + SCHRIFT; const halb = ctx.measureText(name).width / 2 + 4;
+        while (belegt.some((s) => Math.abs(s.y - ty) < 13 && Math.abs(s.x - x) < s.halb + halb)) ty += 13;
+        belegt.push({ x, y: ty, halb });
+        ctx.globalAlpha = Math.max(deck, .75); text(ctx, name, x, ty, gross ? '#fff' : 'rgba(200,214,235,.9)', gross ? 12 : 10, 'center', gross); ctx.globalAlpha = 1;
+        treffer.push({ x, y, r: 18, vor: true, titel: name, zeile: zusatz + (lage.m != null ? '\n' + de(lage.m) + ' m' : lage.boden ? '\na terra' : '') + (lage.kmh != null ? ' · ' + de(lage.kmh) + ' km/h' : '') });
+      };
+      if (jetzt) {
+        (o.andere || []).forEach((s) => zeige(s.reg, s, FREMD, false, !s.boden && (s.kmh || 0) > 15, .9, [s.typ, s.ruf].filter(Boolean).join(' · ') || 'weiterer Hubschrauber'));
+        (o.maschinen || []).forEach((m) => { if (m.art === 'live' || m.art === 'alt') zeige(m.name, m.lage, m.farbe, true, m.luft, m.art === 'live' ? 1 : .45, m.reg + (m.art === 'live' ? ' · Signal' : ' · zuletzt ' + m.zuletzt)); });
+      } else {
+        o.spuren.forEach((s) => { const l = ortBei(s, T); if (l) zeige(s.name, l, s.farbe || FREMD, !!s.farbe, true, 1, 'empfangen um ' + uhrzeit(T)); });
+      }
+      // Schild an der Maus
+      if (schild) {
+        let best = null, weit = 1e9;
+        if (maus) treffer.forEach((t) => { const d = Math.hypot(t.x - maus.x, t.y - maus.y) - (t.vor ? 6 : 0); if (d < (t.r || 12) && d < weit) { weit = d; best = t; } });
+        if (best) {
+          ctx.beginPath(); ctx.arc(best.x, best.y, 7, 0, Math.PI * 2); ctx.strokeStyle = ORANGE; ctx.lineWidth = 2; ctx.stroke();
+          schild.hidden = false; schild.querySelector('b').textContent = best.titel; schild.querySelector('span').textContent = best.zeile;
+          const kr = kasten.getBoundingClientRect(), cr = c.getBoundingClientRect();
+          schild.style.left = Math.min(kr.width - 270, Math.max(6, best.x + cr.left - kr.left + 14)) + 'px'; schild.style.top = (best.y + cr.top - kr.top + 14) + 'px';
+        } else schild.hidden = true;
+      }
+    }
+    const neu = schleife(c, zeichnen);
+    karteLaden.then(() => { zeichnen(0); neu(); });
+    c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); maus = { x: e.clientX - r.left, y: e.clientY - r.top }; if (ruhig) zeichnen(0); });
+    c.addEventListener('pointerleave', () => { maus = null; if (ruhig) zeichnen(0); });
+    if (o.knopf) o.knopf.addEventListener('click', () => {
+      spielt = !spielt; if (spielt && T >= o.ende - 30) T = o.anfang;
+      o.knopf.textContent = spielt ? '❚❚ Ferma' : '▶ 12 ore accelerate'; neu();
+      if (ruhig) { spielt = false; T = o.ende; zeichnen(0); }
+    });
+    if (o.regler) o.regler.addEventListener('input', () => { spielt = false; o.knopf.textContent = '▶ 12 ore accelerate'; T = o.anfang + (o.ende - o.anfang) * o.regler.value / 1000; zeichnen(0); });
+    kasten.querySelectorAll('[data-ausschnitt]').forEach((k) => k.addEventListener('click', () => {
+      kasten.querySelectorAll('[data-ausschnitt]').forEach((x) => x.classList.toggle('an', x === k)); ziel = AUSSCHNITT[k.dataset.ausschnitt]; neu(); if (ruhig) { sicht = ziel.slice(); zeichnen(0); }
+    }));
+  }
+
+  function luftraum() {
+    const c = $('fr-luft'), L = D.luft;
+    if (!c || !L || !L.erzeugt) return;
+    karte(c, { ende: L.erzeugt, anfang: L.erzeugt - 12 * 3600, spuren: L.spuren, maschinen: L.maschinen, andere: L.andere, basen: L.basen, kh: L.kh, farben: {},
+      strahl: true, verblassen: true, knopf: $('fr-zr-knopf'), regler: $('fr-zr-regler'), zeit: $('fr-zr-zeit') });
+  }
+  function flugspuren() {
+    const c = $('fr-spuren'), S = D.statistik;
+    if (!c || !S) return;
+    const jetzt = Date.now() / 1000;
+    karte(c, { ende: jetzt, anfang: jetzt - 30 * 86400, spuren: S.spuren, basen: D.basen, kh: D.kh, farben: D.farben || {}, lichtpunkt: true });
+    document.querySelectorAll('[data-farbe]').forEach((e) => { e.style.background = (D.farben || {})[e.dataset.farbe] || FREMD; });
+  }
+
+  // ------------------------------------------------------------------ Höhenprofil je Maschine (letzte 12 Stunden)
+  function profile() {
+    const L = D.luft;
+    document.querySelectorAll('canvas.fr-profil').forEach((c) => {
+      const s = L && (L.spuren || []).find((x) => x.hex === c.dataset.hex), p = s ? s.p.filter((x) => x[3] != null) : [];
+      const farbe = getComputedStyle(c.closest('.fr-heli')).getPropertyValue('--farbe').trim() || BLAU;
+      wachsen(c, (f) => {
+        const { ctx, b, h } = leinwand(c);
+        ctx.clearRect(0, 0, b, h);
+        ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(0, h - 12.5); ctx.lineTo(b, h - 12.5); ctx.stroke(); ctx.setLineDash([]);
+        if (p.length < 2) { text(ctx, p.length ? 'un punto in 12 h, ' + de(p[0][3]) + ' m' : 'nessuna ricezione in volo in 12 h', 0, h - 18, '#6f819c', 11); return; }
+        const t0 = L.erzeugt - 12 * 3600, max = Math.max.apply(null, p.map((x) => x[3])), X = (t) => (t - t0) / (12 * 3600) * b, Y = (m) => h - 13 - m / max * (h - 26);
+        abschnitte(p).forEach((seg) => {
+          const bis = Math.max(1, Math.round(seg.length * f));
+          ctx.beginPath(); seg.slice(0, bis).forEach((x, i) => { if (i) ctx.lineTo(X(x[0]), Y(x[3])); else ctx.moveTo(X(x[0]), Y(x[3])); });
+          ctx.strokeStyle = farbe; ctx.lineWidth = 2; ctx.shadowColor = farbe; ctx.shadowBlur = 6; ctx.stroke(); ctx.shadowBlur = 0;
+          ctx.lineTo(X(seg[bis - 1][0]), h - 13); ctx.lineTo(X(seg[0][0]), h - 13); ctx.closePath(); ctx.globalAlpha = .18; ctx.fillStyle = farbe; ctx.fill(); ctx.globalAlpha = 1;
+        });
+        text(ctx, 'Quota, 12 h · max ' + de(max) + ' m', 0, h - 1, '#6f819c', 10); text(ctx, 'adesso', b, h - 1, '#6f819c', 10, 'right');
+      }, 1.6);
+    });
+  }
+
+  // ------------------------------------------------------------------ Flugwetter: Wolkenschichten und Windrose
+  function wolken() {
+    const c = $('fr-wolken'), W = D.fw;
+    if (!c || !W) return;
+    const w = zufall(11), oben = Math.max(1500, Math.ceil((Math.max.apply(null, [0].concat(W.schichten.map((s) => s.m))) + 400) / 500) * 500);
+    const stunde = new Date().getHours(), nacht = stunde < 7 || stunde >= 17;
+    const ballen = [];
+    W.schichten.forEach((s, nr) => { const n = s.achtel * 3; for (let i = 0; i < n; i++) ballen.push({ nr, x: w(), r: .6 + w() * .8, v: .6 + w() * .5, dy: (w() - .5) * 16 }); });
+    const tropfen = []; for (let i = 0; i < 130; i++) tropfen.push({ x: w(), y: w(), v: .7 + w() * .6 });
+    let uhr = 0;
+    schleife(c, (dt) => {
+      const { ctx, b, h } = leinwand(c);
+      uhr += dt;
+      const boden = h - 34, Y = (m) => boden - m / oben * (boden - 14), zug = (.004 + (W.kmh || 0) / 2500);
+      const g = ctx.createLinearGradient(0, 0, 0, boden);
+      if (nacht) { g.addColorStop(0, '#050a16'); g.addColorStop(1, '#122544'); } else { g.addColorStop(0, '#1f4f86'); g.addColorStop(1, '#5d8fc2'); }
+      ctx.fillStyle = g; ctx.fillRect(0, 0, b, h);
+      // Berg als Maßstab (Zierde)
+      const gipfel = [[.62, 0], [.7, 900], [.76, 700], [.84, 1700], [.9, 1300], [.96, 2300], [1.02, 1800]];
+      ctx.beginPath(); ctx.moveTo(b * .6, boden); gipfel.forEach((p) => ctx.lineTo(b * p[0], Y(Math.min(p[1], oben * .96)))); ctx.lineTo(b * 1.02, boden); ctx.closePath();
+      ctx.fillStyle = nacht ? '#0c1a2e' : '#274a6d'; ctx.fill();
+      // Höhenlinien
+      for (let m = 500; m <= oben; m += 500) { ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.moveTo(0, Y(m)); ctx.lineTo(b, Y(m)); ctx.stroke(); text(ctx, de(m) + ' m', 6, Y(m) - 4, 'rgba(232,238,247,.6)', 10); }
+      // Schichten
+      W.schichten.forEach((s, nr) => {
+        const y = Y(s.m);
+        ballen.forEach((k) => {
+          if (k.nr !== nr) return;
+          const x = (((k.x + uhr * zug * k.v) % 1.2) - .1) * b, r = 20 * k.r;
+          const f = ctx.createRadialGradient(x, y - r * .5 + k.dy * .3, 2, x, y - r * .5 + k.dy * .3, r * 1.7);
+          f.addColorStop(0, nacht ? 'rgba(150,170,200,.5)' : 'rgba(255,255,255,.62)'); f.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = f; ctx.beginPath(); ctx.ellipse(x, y - r * .5 + k.dy * .3, r * 1.7, r * .9, 0, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(b, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(6,10,18,.7)'; const beschriftung = s.wort + ' · ' + de(s.m) + ' m'; ctx.font = '600 12px ' + SCHRIFT; const bw = ctx.measureText(beschriftung).width + 14;
+        ctx.beginPath(); ctx.roundRect(b - bw - 8, y - 20, bw, 18, 6); ctx.fill(); text(ctx, beschriftung, b - 15, y - 7, '#fff', 12, 'right', true);
+      });
+      // Niederschlag unter der tiefsten Schicht (Zierde, Art laut Meldung)
+      if ((W.regen || W.schnee) && W.schichten.length && !ruhig) {
+        const ab = Y(Math.min.apply(null, W.schichten.map((s) => s.m)));
+        ctx.strokeStyle = W.schnee ? 'rgba(255,255,255,.8)' : 'rgba(160,205,255,.55)'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1;
+        tropfen.forEach((t) => {
+          const y = ab + ((t.y + uhr * (W.schnee ? .12 : .9) * t.v) % 1) * (boden - ab), x = ((t.x + uhr * zug * 2) % 1) * b;
+          if (W.schnee) { ctx.beginPath(); ctx.arc(x, y, 1.4, 0, Math.PI * 2); ctx.fill(); } else { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 2, y + 8); ctx.stroke(); }
+        });
+      }
+      if (W.nebel) { const n = ctx.createLinearGradient(0, boden - 70, 0, boden); n.addColorStop(0, 'rgba(200,210,225,0)'); n.addColorStop(1, 'rgba(200,210,225,.45)'); ctx.fillStyle = n; ctx.fillRect(0, boden - 70, b, 70); }
+      // Platz
+      ctx.fillStyle = '#0a121f'; ctx.fillRect(0, boden, b, h - boden);
+      ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.setLineDash([14, 10]); ctx.beginPath(); ctx.moveTo(10, boden + 9); ctx.lineTo(b * .55, boden + 9); ctx.stroke(); ctx.setLineDash([]);
+      text(ctx, 'Aeroporto di Bolzano, 240 m · altezze sul campo' + (W.sicht_m != null ? ' · visib. ' + (W.sicht_m >= 9999 ? '≥ 10 km' : de(W.sicht_m) + ' m') : ''), 10, h - 6, GRAU, 11);
+      if (!W.schichten.length) text(ctx, 'nessuno strato di nubi segnalato', b / 2, boden / 2, '#fff', 14, 'center', true);
+    });
+  }
+  function rose() {
+    const c = $('fr-rose'), W = D.fw;
+    if (!c || !W) return;
+    let uhr = 0;
+    schleife(c, (dt) => {
+      const { ctx, b, h } = leinwand(c), r = Math.min(b, h) / 2 - 12;
+      uhr += dt; ctx.clearRect(0, 0, b, h); ctx.save(); ctx.translate(b / 2, h / 2);
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fill(); ctx.strokeStyle = '#36517a'; ctx.lineWidth = 1.5; ctx.stroke();
+      for (let i = 0; i < 360; i += 30) { ctx.save(); ctx.rotate(i * Math.PI / 180); ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(0, -r + (i % 90 ? 5 : 9)); ctx.stroke(); ctx.restore(); }
+      [['N', 0, -r - 3], ['E', r + 7, 4], ['S', 0, r + 11], ['O', -r - 8, 4]].forEach((p) => text(ctx, p[0], p[1], p[2], GRAU, 10, 'center', true));
+      const farbe = (W.boe || W.kmh) >= 60 ? ROT : (W.boe || W.kmh) >= 35 ? ORANGE : BLAU;
+      if (W.kmh && W.aus != null) {
+        ctx.save(); ctx.rotate((W.aus + 180 + Math.sin(uhr * 1.7) * 5) * Math.PI / 180);
+        ctx.beginPath(); ctx.moveTo(0, -r + 12); ctx.lineTo(9, -r + 30); ctx.lineTo(3, -r + 30); ctx.lineTo(3, r - 16); ctx.lineTo(-3, r - 16); ctx.lineTo(-3, -r + 30); ctx.lineTo(-9, -r + 30); ctx.closePath();
+        ctx.fillStyle = farbe; ctx.shadowColor = farbe; ctx.shadowBlur = 10; ctx.fill(); ctx.restore();
+      } else if (W.kmh) { ctx.save(); ctx.rotate(uhr * .8); ctx.setLineDash([8, 8]); ctx.strokeStyle = farbe; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, r - 18, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+      ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2); ctx.fillStyle = '#0b1524'; ctx.fill(); ctx.strokeStyle = farbe; ctx.lineWidth = 2; ctx.stroke();
+      text(ctx, de(W.kmh), 0, 4, '#fff', 18, 'center', true); text(ctx, 'km/h', 0, 17, GRAU, 9, 'center');
+      ctx.restore();
+    });
+  }
+
+  // ------------------------------------------------------------------ Wind nach Höhe
+  function wind() {
+    const c = $('fr-wind'), W = D.wind;
+    if (!c || !W || !W.length) return;
+    const w = zufall(5), striche = W.map(() => { const l = []; for (let i = 0; i < 7; i++) l.push(w()); return l; });
+    const max = Math.max(60, Math.ceil(Math.max.apply(null, W.map((s) => Math.max(s.boe || 0, s.kmh))) / 10) * 10 + 10);
+    let uhr = 0, ein = ruhig ? 1 : 0;
+    schleife(c, (dt) => {
+      const { ctx, b, h } = leinwand(c);
+      uhr += dt; ein = Math.min(1, ein + dt / 1.3); const f = 1 - Math.pow(1 - ein, 3);
+      ctx.clearRect(0, 0, b, h);
+      const schmal = b < 560, links = schmal ? 132 : 250, rechts = 64, oben = 20, zeile = (h - oben - 6) / W.length, X = (v) => links + v / max * (b - links - rechts);
+      for (let v = 0; v <= max; v += 20) { ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.moveTo(X(v), oben); ctx.lineTo(X(v), h); ctx.stroke(); text(ctx, v + (v === max - max % 20 ? ' km/h' : ''), X(v), 12, '#6f819c', 10, 'center'); }
+      [35, 60].forEach((v, i) => { if (v > max) return; ctx.strokeStyle = i ? 'rgba(255,80,90,.45)' : 'rgba(255,159,28,.45)'; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(X(v), oben); ctx.lineTo(X(v), h); ctx.stroke(); ctx.setLineDash([]); });
+      W.forEach((s, i) => {
+        const y = oben + zeile * (i + .5), stark = Math.max(s.boe || 0, s.kmh), farbe = stark >= 60 ? ROT : stark >= 35 ? ORANGE : BLAU;
+        ctx.globalAlpha = s.alt ? .4 : 1;
+        text(ctx, schmal && s.name.length > 15 ? s.name.slice(0, 14) + '…' : s.name, 0, y + 1, '#e8eef7', schmal ? 10.5 : 12); text(ctx, de(s.hoehe) + ' m', links - 34, y + 1, '#8496b0', 10, 'right');
+        // Pfeil: wohin der Wind weht
+        ctx.save(); ctx.translate(links - 16, y - 3);
+        if (s.kmh >= 2 && s.aus != null) { ctx.rotate((s.aus + 180) * Math.PI / 180); ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(5, 0); ctx.lineTo(1.6, 0); ctx.lineTo(1.6, 8); ctx.lineTo(-1.6, 8); ctx.lineTo(-1.6, 0); ctx.lineTo(-5, 0); ctx.closePath(); ctx.fillStyle = farbe; ctx.fill(); }
+        else { ctx.beginPath(); ctx.arc(0, 0, 3.5, 0, Math.PI * 2); ctx.strokeStyle = '#6f819c'; ctx.lineWidth = 1.5; ctx.stroke(); }
+        ctx.restore();
+        ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(links, y - 7, b - links - rechts, 10);
+        const bis = X(s.kmh * f), g = ctx.createLinearGradient(links, 0, Math.max(links + 1, bis), 0); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(1, farbe);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(links, y - 7, Math.max(0, bis - links), 10, 5); ctx.fill();
+        if (s.boe != null && s.boe > s.kmh) { ctx.fillStyle = farbe; ctx.fillRect(X(s.boe * f) - 1.5, y - 10, 3, 16); }
+        if (!ruhig && s.kmh >= 2) {                       // Zierde: Striche ziehen so schnell, wie der Wind weht
+          ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.2;
+          striche[i].forEach((p) => { const x = links + ((p + uhr * s.kmh / 260) % 1) * (b - links - rechts), l = 6 + s.kmh / 4; ctx.globalAlpha = (s.alt ? .2 : .5) * Math.sin(((p + uhr * s.kmh / 260) % 1) * Math.PI); ctx.beginPath(); ctx.moveTo(x, y - 2); ctx.lineTo(x + l, y - 2); ctx.stroke(); });
+          ctx.globalAlpha = s.alt ? .4 : 1;
+        }
+        text(ctx, s.kmh < 2 ? 'calma' : de(s.kmh) + (s.boe != null ? ' / ' + de(s.boe) : ''), b, y + 1, '#fff', 11, 'right', true);
+        ctx.globalAlpha = 1;
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------ Flüge: je Tag, Uhr, Dauer und Höhe
+  function tage() {
+    const c = $('fr-tage'), S = D.statistik;
+    if (!c || !S) return;
+    const namen = Object.keys(S.je_tag), n = S.tage.length, summe = S.tage.map((_, i) => namen.reduce((a, k) => a + S.je_tag[k][i], 0)), max = Math.max(3, Math.max.apply(null, summe));
+    wachsen(c, (f) => {
+      const { ctx, b, h } = leinwand(c);
+      ctx.clearRect(0, 0, b, h);
+      const links = 26, unten = h - 22, breite = (b - links) / n, Y = (v) => unten - v / max * (unten - 14);
+      for (let v = 0; v <= max; v += Math.max(1, Math.ceil(max / 4))) { ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.moveTo(links, Y(v)); ctx.lineTo(b, Y(v)); ctx.stroke(); text(ctx, v, links - 6, Y(v) + 4, '#6f819c', 10, 'right'); }
+      S.tage.forEach((tag, i) => {
+        let unter = 0;
+        namen.forEach((k) => {
+          const v = S.je_tag[k][i] * f; if (!v) return;
+          const farbe = (D.farben || {})[k] || FREMD;
+          ctx.fillStyle = farbe; ctx.shadowColor = farbe; ctx.shadowBlur = 8; ctx.beginPath(); ctx.roundRect(links + breite * i + breite * .18, Y(unter + v), breite * .64, Y(unter) - Y(unter + v), 3); ctx.fill(); ctx.shadowBlur = 0;
+          unter += v;
+        });
+        if (i % Math.ceil(n / (b < 500 ? 5 : 10)) === 0 || i === n - 1) text(ctx, tag, links + breite * (i + .5), h - 6, '#6f819c', 10, 'center');
+      });
+      if (!S.anzahl) text(ctx, 'In diesem Zeitraum noch keine Flüge aufgezeichnet', b / 2, h / 2, GRAU, 13, 'center');
+      let lx = links + 4; namen.forEach((k) => { ctx.fillStyle = (D.farben || {})[k] || FREMD; ctx.beginPath(); ctx.arc(lx + 4, 8, 4, 0, Math.PI * 2); ctx.fill(); text(ctx, k, lx + 12, 12, GRAU, 10); lx += ctx.measureText(k).width + 26; });
+    });
+  }
+  function tagesuhr() {
+    const c = $('fr-uhr'), S = D.statistik;
+    if (!c || !S) return;
+    const max = Math.max(1, Math.max.apply(null, S.stunden));
+    let uhr = 0, ein = ruhig ? 1 : 0;
+    schleife(c, (dt) => {
+      const { ctx, b, h } = leinwand(c);
+      uhr += dt; ein = Math.min(1, ein + dt / 1.6); const f = 1 - Math.pow(1 - ein, 3);
+      ctx.clearRect(0, 0, b, h); ctx.save(); ctx.translate(b / 2, h / 2);
+      const R = Math.min(b, h) / 2 - 22, r0 = R * .34, W = (st) => (st / 24) * Math.PI * 2 - Math.PI / 2;
+      // Nacht und Tag (Winter in Südtirol grob 8 bis 16:30 Uhr hell, nur Hintergrund)
+      ctx.beginPath(); ctx.arc(0, 0, R, W(8), W(16.5)); ctx.arc(0, 0, r0, W(16.5), W(8), true); ctx.closePath(); ctx.fillStyle = 'rgba(255,212,59,.07)'; ctx.fill();
+      [1 / 3, 2 / 3, 1].forEach((k) => { ctx.beginPath(); ctx.arc(0, 0, r0 + (R - r0) * k, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.stroke(); });
+      S.stunden.forEach((v, st) => {
+        const a = W(st) + .02, e = W(st + 1) - .02, r = r0 + (R - r0) * (v / max) * f;
+        ctx.beginPath(); ctx.arc(0, 0, Math.max(r0 + 1.5, r), a, e); ctx.arc(0, 0, r0, e, a, true); ctx.closePath();
+        ctx.fillStyle = v ? ORANGE : 'rgba(255,255,255,.1)'; ctx.shadowColor = ORANGE; ctx.shadowBlur = v ? 10 : 0; ctx.fill(); ctx.shadowBlur = 0;
+        if (v) text(ctx, v, Math.cos((a + e) / 2) * (r + 9), Math.sin((a + e) / 2) * (r + 9) + 4, '#fff', 10, 'center', true);
+      });
+      [0, 6, 12, 18].forEach((st) => text(ctx, st + ' Uhr', Math.cos(W(st)) * (R + 12), Math.sin(W(st)) * (R + 12) + 4, GRAU, 10, 'center'));
+      // Zeiger: jetzt
+      const jetzt = new Date(), z = W(jetzt.getHours() + jetzt.getMinutes() / 60);
+      ctx.strokeStyle = BLAU; ctx.lineWidth = 2; ctx.shadowColor = BLAU; ctx.shadowBlur = 8; ctx.beginPath(); ctx.moveTo(Math.cos(z) * r0, Math.sin(z) * r0); ctx.lineTo(Math.cos(z) * R, Math.sin(z) * R); ctx.stroke(); ctx.shadowBlur = 0;
+      text(ctx, de(S.anzahl), 0, 2, '#fff', 24, 'center', true); text(ctx, 'Starts', 0, 17, GRAU, 10, 'center');
+      ctx.restore();
+    });
+  }
+  function streuung() {
+    const c = $('fr-streu'), S = D.statistik;
+    if (!c || !S) return;
+    const F = S.fluege, maxMin = Math.max(30, Math.max.apply(null, [0].concat(F.map((x) => x.min))) * 1.1), maxM = Math.max(2000, Math.max.apply(null, [0].concat(F.map((x) => x.hm || 0))) * 1.1);
+    wachsen(c, (f) => {
+      const { ctx, b, h } = leinwand(c);
+      ctx.clearRect(0, 0, b, h);
+      const links = 52, unten = h - 28, X = (v) => links + v / maxMin * (b - links - 16), Y = (v) => unten - v / maxM * (unten - 14);
+      for (let v = 0; v <= maxM; v += 1000) { ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.moveTo(links, Y(v)); ctx.lineTo(b, Y(v)); ctx.stroke(); text(ctx, de(v) + ' m', links - 6, Y(v) + 4, '#6f819c', 10, 'right'); }
+      for (let v = 0; v <= maxMin; v += Math.max(10, Math.ceil(maxMin / 60) * 10)) text(ctx, v + ' min', X(v), h - 8, '#6f819c', 10, 'center');
+      F.forEach((x) => {
+        const farbe = (D.farben || {})[x.name] || FREMD, r = (5 + Math.sqrt(x.km || 0) * 1.6) * f;
+        ctx.beginPath(); ctx.arc(X(x.min), Y((x.hm || 0) * f), r, 0, Math.PI * 2); ctx.fillStyle = farbe; ctx.globalAlpha = .55; ctx.shadowColor = farbe; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1; ctx.strokeStyle = farbe; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+      if (!F.length) text(ctx, 'In diesem Zeitraum noch keine Flüge aufgezeichnet', b / 2, h / 2, GRAU, 13, 'center');
+    });
+  }
+
+  // ------------------------------------------------------------------ Träger
+  function traeger() {
+    const c = $('fr-traeger'), T = D.traeger;
+    if (!c || !T) return;
+    const farbe = { heli: ORANGE, aad: BLAU }, max = Math.max.apply(null, T.vereine.map((v) => Math.max.apply(null, v.ertrag))) * 1.22;
+    wachsen(c, (f) => {
+      const { ctx, b, h } = leinwand(c);
+      ctx.clearRect(0, 0, b, h);
+      const links = 44, unten = h - 24, gruppe = (b - links) / T.jahre.length, Y = (v) => unten - v / max * (unten - 18);
+      for (let v = 0; v <= max; v += 5e6) { ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.moveTo(links, Y(v)); ctx.lineTo(b, Y(v)); ctx.stroke(); text(ctx, v / 1e6 + ' mln', links - 6, Y(v) + 4, '#6f819c', 10, 'right'); }
+      T.jahre.forEach((j, i) => {
+        const bw = Math.min(54, gruppe * .36);
+        T.vereine.forEach((v, k) => {
+          const x = links + gruppe * (i + .5) + (k - T.vereine.length / 2) * (bw + 6) + 3, fb = farbe[v.id] || FREMD, o = v.davon[i] * f, a = v.ertrag[i] * f;
+          ctx.fillStyle = fb; ctx.shadowColor = fb; ctx.shadowBlur = 10; ctx.beginPath(); ctx.roundRect(x, Y(o), bw, unten - Y(o), [0, 0, 3, 3]); ctx.fill(); ctx.shadowBlur = 0;
+          ctx.globalAlpha = .4; ctx.beginPath(); ctx.roundRect(x, Y(a), bw, Y(o) - Y(a), [3, 3, 0, 0]); ctx.fill(); ctx.globalAlpha = 1;
+          text(ctx, de(a / 1e6, 1), x + bw / 2, Y(a) - 5, '#fff', b < 520 ? 9 : 11, 'center', true);
+        });
+        text(ctx, j, links + gruppe * (i + .5), h - 6, GRAU, 11, 'center');
+      });
+      text(ctx, 'Proventi in mln €', links, 10, '#6f819c', 10);
+    });
+  }
+
+  // ------------------------------------------------------------------ Webcams, Betten, Bilder
+  function webcams() {
+    const wahl = $('fr-cam-wahl'), liste = document.querySelectorAll('.fr-cam');
+    if (!liste.length) return;
+    const laden = new IntersectionObserver((e) => e.forEach((x) => {
+      if (!x.isIntersecting) return;
+      const a = x.target, feld = a.querySelector('.bild'); laden.unobserve(a);
+      if (!a.dataset.bild) { feld.classList.add('leer'); return; }
+      const im = new Image(); im.referrerPolicy = 'no-referrer'; im.alt = a.querySelector('b').textContent;
+      im.onload = () => { feld.classList.add('da'); feld.appendChild(im); };
+      im.onerror = () => { feld.classList.add('leer'); feld.innerHTML = '<em>immagine non raggiungibile<\/em>'; };
+      im.src = a.dataset.bild + (a.dataset.bild.includes('?') ? '&' : '?') + '_=' + Math.floor(Date.now() / 300000);
+    }), { rootMargin: '200px' });
+    const zeigen = (region) => liste.forEach((a) => { a.hidden = a.dataset.region !== region; if (!a.hidden) laden.observe(a); });
+    if (wahl) {
+      const k = wahl.querySelectorAll('button');
+      k.forEach((x) => x.addEventListener('click', () => { k.forEach((y) => y.classList.toggle('an', y === x)); zeigen(x.dataset.region); }));
+      zeigen(k[0].dataset.region);
+    } else liste.forEach((a) => laden.observe(a));
+  }
+  function betten() {
+    document.querySelectorAll('[data-betten]').forEach((e) => { const n = Math.min(40, +e.dataset.betten || 0); for (let i = 0; i < n; i++) { const b = document.createElement('i'); b.style.setProperty('--i', i); e.appendChild(b); } });
+  }
+  function schau() {
+    const box = $('fr-schau');
+    if (!box) return;
+    const f = box.querySelectorAll('.folie'), zaehler = box.querySelector('.zaehler'), knopf = box.querySelector('.pause');
+    let i = 0, pause = false, uhr = null, sichtbar = false;
+    const zeige = (n) => {
+      i = (n + f.length) % f.length; clearTimeout(uhr);
+      [f[i], f[(i + 1) % f.length]].forEach((x) => { const im = x.querySelector('img'); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
+      f.forEach((x, k) => x.classList.toggle('an', k === i)); zaehler.textContent = (i + 1) + ' / ' + f.length;
+      if (!pause && sichtbar && f.length > 1 && !document.hidden) uhr = setTimeout(() => zeige(i + 1), 8000);
+    };
+    box.querySelector('.zurueck').addEventListener('click', () => zeige(i - 1)); box.querySelector('.vor').addEventListener('click', () => zeige(i + 1));
+    knopf.addEventListener('click', () => { pause = !pause; knopf.textContent = pause ? '▶ Riproduci' : '❚❚ Pausa'; zeige(i); });
+    new IntersectionObserver((e) => { sichtbar = e[e.length - 1].isIntersecting; zeige(i); }, { threshold: .2 }).observe(box);   // läuft nur, solange sichtbar
+    document.addEventListener('visibilitychange', () => zeige(i));
+  }
+
+  [luftraum, flugspuren, profile, wolken, rose, wind, tage, tagesuhr, streuung, traeger, webcams, betten, schau].forEach((f) => { try { f(); } catch (e) { console.error('Flugrettung-Grafik', f.name, e); } });
+})();
+</script>
+<script>// Sprung auf einen zugeklappten Block (Themenkacheln auf Waechter und Status): der angeklickte Block geht auf.
+// Beim Klick noch vor dem Scrollen des Browsers; hashchange/Laden fuer Zurueck-Taste und direkte Links.
+(function () {
+  const auf = (hash) => {
+    const d = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (d instanceof HTMLDetailsElement) d.open = true;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) auf(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', () => auf(location.hash));
+  auf(location.hash);
+})();
+
+// Gemeinsame Kleinigkeiten fuer alle Seiten (wird auch in die Finanzmarkt-Seite eingebettet, finanzmarkt/daten.py).
+// "i"-Knoepfe (details.info, core/templatetags/erklaerung.py): Klick/Tippen oder Darueberfahren mit der Maus.
+// Nur einer offen; schliessen mit Klick daneben, Esc oder Scrollen. Das Fenster steht fest am Bildschirm,
+// damit es in scrollbaren Tabellen nicht abgeschnitten wird.
+(function () {
+  const zu = (ausser) => document.querySelectorAll('details.info[open]').forEach((x) => { if (x !== ausser) x.open = false; });
+  let fest = null;         // per Klick geoeffnet: bleibt beim Wegfahren offen
+  let uhr;
+
+  function platzieren(d) {
+    const t = d.querySelector('.info-text'), k = d.querySelector('summary').getBoundingClientRect();
+    const B = document.documentElement.clientWidth, H = window.innerHeight;
+    Object.assign(t.style, { position: 'fixed', right: 'auto', left: '0px', top: '0px', maxHeight: '70vh' });
+    const b = t.offsetWidth, h = t.offsetHeight, unten = H - k.bottom - 12, oben = k.top - 12;
+    t.style.left = Math.max(8, Math.min(k.left - 20, B - b - 8)) + 'px';
+    if (h <= unten || unten >= oben) {
+      t.style.top = (k.bottom + 4) + 'px'; t.style.maxHeight = Math.max(120, unten) + 'px';
+    } else {
+      t.style.maxHeight = oben + 'px'; t.style.top = Math.max(8, k.top - 4 - Math.min(h, oben)) + 'px';
+    }
+  }
+  document.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (!(d instanceof HTMLDetailsElement) || !d.classList.contains('info')) return;
+    if (!d.open) { if (fest === d) fest = null; return; }
+    zu(d); platzieren(d);
+  }, true);
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest('details.info > summary');
+    if (s) {
+      const d = s.parentElement;
+      clearTimeout(uhr);
+      if (d.open && fest !== d) { e.preventDefault(); fest = d; }   // schon durch Darueberfahren offen: nur festhalten
+      else if (!d.open) fest = d;
+      return;
+    }
+    if (!e.target.closest('details.info')) zu();
+  });
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || !e.target.closest) return;
+    const d = e.target.closest('details.info');
+    clearTimeout(uhr);
+    if (!d) uhr = setTimeout(() => zu(fest), 250);
+    else if (!d.open && e.target.closest('summary')) uhr = setTimeout(() => { d.open = true; }, 180);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zu(); });
+  document.addEventListener('scroll', (e) => { if (!(e.target.closest && e.target.closest('.info-text'))) zu(); }, true);
+  window.addEventListener('resize', () => document.querySelectorAll('details.info[open]').forEach(platzieren));
+})();
+</script>
+<script>// Öffentliche Fassung (ab v1.0, 20.12.2026): baut die Seite im Browser aus den öffentlichen Dateien live.json und wetter.json.
+// Gleiche Rechenregeln wie server/dashboard-hub/src/flugrettung/anzeige.py (dort getestet). Keine erfundenen Positionen.
+(function () {
+  'use strict';
+  const qs = new URLSearchParams(location.search);
+  const ROH = 'https://raw.githubusercontent.com/acwildride/sar-me/flugrettung-daten/';
+  const DATEN = qs.get('daten') || ROH + 'live.json', WETTER = qs.get('wetter') || ROH + 'wetter.json';
+  const FOTO_BASE = 'https://acwildride.github.io/sar-me/';
+  const FRISCH_S = 120, ALT_MIN = 15, NEU_LADEN_MS = 300000;
+  const FARBEN = ['#4ea1ff', '#ff8a3d', '#2bd97c', '#b48cff', '#ff6fa5', '#ffd43b'];
+  const KH = [['Meran', 46.67707, 11.15197], ['Bozen', 46.49829, 11.3107], ['Schlanders', 46.62685, 10.7838], ['Brixen', 46.72371, 11.6481],
+    ['Bruneck', 46.79984, 11.93603], ['Innichen', 46.73378, 12.28385], ['Sterzing', 46.89823, 11.42572]];
+  const WOLKEN = { FEW: 'poche nubi', SCT: 'nubi sparse', BKN: 'molto nuvoloso', OVC: 'coperto', VV: 'cielo non visibile' };
+  const ACHTEL = { FEW: 2, SCT: 4, BKN: 6, OVC: 8, VV: 8 };
+  const WORT = { DZ: 'pioviggine', RA: 'pioggia', SN: 'neve', SG: 'neve granulosa', PL: 'granelli di ghiaccio', GR: 'grandine', GS: 'grandine minuta', RASN: 'pioggia mista a neve',
+    SNRA: 'pioggia mista a neve', BR: 'foschia', FG: 'nebbia', HZ: 'caligine', TS: 'temporale', TSRA: 'temporale con pioggia', SHRA: 'rovesci di pioggia',
+    SHSN: 'rovesci di neve', FZRA: 'pioggia congelantesi', FZDZ: 'pioviggine congelantesi', FZFG: 'nebbia congelantesi', MIFG: 'nebbia al suolo',
+    BCFG: 'banchi di nebbia', VCSH: 'rovesci nelle vicinanze', VCTS: 'temporale nelle vicinanze' };
+  const HIMMEL = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+  const ZONE = 'Europe/Rome';
+  const IT = document.documentElement.lang === 'it';      // die italienischen Texte setzt der Bau ein (italienisch.py)
+  const NAMEN = JSON.parse(document.getElementById('fr-namen').textContent), N = (n) => NAMEN[n] || n;
+
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const de = (x, n) => Number(x).toLocaleString('it-IT', { maximumFractionDigits: n || 0, minimumFractionDigits: n || 0 });
+  const vor = (sek) => { const s = Math.max(0, Math.round(sek)); return s < 120 ? s + ' s fa' : s < 7200 ? Math.round(s / 60) + ' min fa' : s < 172800 ? Math.round(s / 3600) + ' h fa' : Math.round(s / 86400) + ' giorni fa'; };
+  const zeit = (s) => new Date(s * 1000).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: ZONE });
+  const tag = (s) => new Date(s * 1000).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: ZONE }).replace(',', '');
+  const info = (k) => { const v = document.getElementById('i-' + k); return v ? v.innerHTML : ''; };
+  const bild = (f) => /^https?:/.test(f) ? f : FOTO_BASE + f;
+  const sicher = (u) => /^https:\/\//.test(u || '') ? u : '';
+  const jetzt = () => Date.now() / 1000;
+
+  function lage(s) {
+    return { lat: s.lat, lon: s.lon, boden: !!s.boden, m: s.boden || s.hoehe_ft == null ? null : Math.round(s.hoehe_ft * .3048),
+      kmh: s.gs_kt == null ? null : Math.round(s.gs_kt * 1.852), kurs: s.kurs == null ? null : s.kurs, kontakt: s.kontakt, ruf: s.rufzeichen || '', typ: s.typ || '' };
+  }
+  function flotte(live) {
+    const ref = live.erzeugt || 0, aktuell = {}, pruefung = new Set((live.kennzeichen_pruefung || []).map((p) => p.hex));
+    (live.aktuell || []).forEach((s) => { aktuell[s.hex] = s; });
+    return (live.maschinen || []).concat(live.ersatz || []).map((m, i) => {
+      const h = m.hex.toLowerCase(), s = aktuell[h] || (live.zuletzt || {})[h];
+      const frisch = !!aktuell[h] && ref - (aktuell[h].kontakt || 0) <= FRISCH_S, l = s ? lage(s) : null;
+      const art = pruefung.has(h) ? 'warn' : frisch ? 'live' : s ? 'alt' : 'aus';
+      const fotos = (m.fotos || []).filter(Boolean), f = fotos[0];
+      return { name: N(m.name || m.reg), reg: m.reg, hex: h, base: N(m.base || ''), lat: m.lat == null ? null : m.lat, lon: m.lon == null ? null : m.lon,
+        farbe: FARBEN[i % FARBEN.length], art, luft: !!(frisch && l && !l.boden && (l.kmh || 0) > 15), lage: art !== 'warn' ? l : null,
+        rolle: (m.rolle || {})[IT ? 'it' : 'de'] || '', foto: f ? bild(typeof f === 'string' ? f : f.datei) : '',
+        nachweis: (fotos.find((x) => typeof x === 'object' && x.credit) || {}).credit || '',
+        zuletzt: s && s.kontakt ? vor(ref - s.kontakt) : '', zuletzt_uhr: s && s.kontakt ? tag(s.kontakt) : '' };
+    });
+  }
+  function luftraum(live, M) {
+    const eigene = new Set(M.map((m) => m.hex)), namen = {};
+    Object.values(live.zuletzt || {}).forEach((s) => { namen[s.hex] = s.reg || s.rufzeichen || s.hex.toUpperCase(); });
+    const andere = (live.aktuell || []).filter((s) => !eigene.has(s.hex) && s.lat != null).map((s) => Object.assign({ hex: s.hex, reg: s.reg || s.rufzeichen || s.hex.toUpperCase() }, lage(s)));
+    const spuren = [];
+    Object.entries(live.spuren || {}).forEach(([h, punkte]) => {
+      const m = M.find((x) => x.hex === h);
+      if (m && m.art === 'warn') return;
+      spuren.push({ hex: h, name: m ? m.name : namen[h] || h.toUpperCase(), farbe: m ? m.farbe : '',
+        p: punkte.map((p) => [p[0], +p[1].toFixed(4), +p[2].toFixed(4), p[3] == null ? null : Math.round(p[3] * .3048), p.length < 5 || p[4] == null ? null : Math.round(p[4] * 1.852)]) });
+    });
+    const basen = {};
+    M.forEach((m) => { if (m.lat != null) { const k = m.lat + ',' + m.lon; (basen[k] = basen[k] || { ort: m.base, lat: m.lat, lon: m.lon, namen: [] }).namen.push(m.name); } });
+    return { erzeugt: live.erzeugt, maschinen: M.map((m) => ({ name: m.name, reg: m.reg, hex: m.hex, farbe: m.farbe, art: m.art, luft: m.luft, lage: m.lage, zuletzt: m.zuletzt })),
+      andere, spuren, basen: Object.values(basen), kh: KH.map((k) => ({ ort: N(k[0]), lat: k[1], lon: k[2] })) };
+  }
+  function flugwetter(w) {
+    const m = (w || {}).metar;
+    if (!m || !m.roh) return null;
+    const roh = ' ' + m.roh.split(' RMK')[0] + ' ', cavok = roh.includes(' CAVOK '), sv = roh.match(/KT (?:\d{3}V\d{3} )?(\d{4})(?:NDV)? /);
+    const sicht_m = cavok || (sv && sv[1] === '9999') ? 10000 : sv ? parseInt(sv[1], 10) : null;
+    const sicht = sicht_m == null ? '–' : sicht_m >= 9999 ? '≥ 10 km' : sicht_m >= 5000 ? de(sicht_m / 1000) + ' km' : de(sicht_m) + ' m';
+    const schichten = (m.wolken || []).filter((c) => c.ft != null).map((c) => ({ art: c.art, wort: WOLKEN[c.art] || c.art, achtel: ACHTEL[c.art] || 4, m: Math.round(c.ft * .3048 / 10) * 10 }));
+    const kmh = (kt) => Math.round(kt * 1.852), aus = m.wind_aus == null ? null : String(m.wind_aus);
+    let wind = 'calma di vento';
+    if (m.wind_kt) wind = (aus === 'VRB' || aus == null ? 'variabile' : 'da ' + HIMMEL[Math.round(parseInt(aus, 10) / 45) % 8] + ' (' + aus + '°)') + ' ' + kmh(m.wind_kt) + ' km/h' + (m.boe_kt ? ', raffiche ' + kmh(m.boe_kt) + ' km/h' : '');
+    const wetter = (m.wetter || '').split(' ').filter(Boolean).map((x) => { const t = x.match(/^([+-]?)(.*)$/); return (WORT[t[2]] || t[2]) + (t[1] === '+' ? ' (forte)' : t[1] === '-' ? ' (debole)' : ''); }).join(', ');
+    const alter = jetzt() - m.zeit;
+    return { zeit: zeit(m.zeit), alt: alter > 5400, vor: vor(alter), wind, sicht, wetter, temp: m.temp, taupunkt: m.taupunkt, qnh: m.qnh, roh: m.roh, taf: m.taf || '',
+      wolken_text: cavok ? 'nessuna nube sotto i 1500 m' : schichten.map((s) => s.wort + ' ' + de(s.m) + ' m').join(' · ') || '–',
+      daten: { aus: aus == null || aus === 'VRB' ? null : parseInt(aus, 10), kmh: kmh(m.wind_kt || 0), boe: m.boe_kt ? kmh(m.boe_kt) : null, sicht_m, schichten,
+        regen: /RA|DZ|SH/.test(m.wetter || ''), schnee: /SN|SG/.test(m.wetter || ''), nebel: /FG|BR/.test(m.wetter || ''), temp: m.temp, taupunkt: m.taupunkt } };
+  }
+  function windliste(w) {
+    const t = jetzt();
+    return ((w || {}).wind || []).filter((x) => t - (x.zeit || 0) <= 10800).map((x) => ({ name: N(x.name), hoehe: x.hoehe || 0, aus: x.aus == null ? null : x.aus, kmh: x.kmh || 0,
+      boe: x.boe == null ? null : x.boe, temp: x.temp, lat: x.lat, lon: x.lon, alt: t - x.zeit > 3600 })).sort((a, b) => b.hoehe - a.hoehe);
+  }
+  function webcams(w) {
+    const t = jetzt();
+    return ((w || {}).webcams || []).map((c) => ({ name: (IT && c.name_it) || c.name, region: N(c.region || 'S\u00fcdtirol'), hoehe: c.hoehe, bild: c.ok ? sicher(c.bild) : '', seite: sicher(c.seite),
+      betreiber: c.betreiber || '', frisch: !!(c.ok && c.stand && t - c.stand < 7200), stand: c.stand ? zeit(c.stand) : '' }));
+  }
+
+  // ---------------------------------------------------------------- Seite bauen
+  function bauen(live, wetter) {
+    const M = flotte(live), fw = flugwetter(wetter), wind = windliste(wetter), cams = webcams(wetter);
+    const regionen = [...new Set(cams.map((c) => c.region))];
+    const bilder = (live.galerie || []).map((g) => typeof g === 'string' ? g : g.datei).filter((f) => f && !/\.(mp4|webm|mov|m4v)$/i.test(f)).map(bild);
+    const alter = (jetzt() - (live.erzeugt || 0)) / 60, eigene = new Set(M.map((m) => m.hex));
+    const signal = M.filter((m) => m.art === 'live').length, luft = M.filter((m) => m.luft).length, weitere = (live.aktuell || []).filter((s) => !eigene.has(s.hex)).length;
+    const kacheln = [
+      ['Con segnale', signal, 'di ' + M.length, 'segnale di non più di 2 min fa', signal ? 'ok' : '', 'k-Signal'],
+      ['In volo', luft, '', 'elicotteri della flotta, oltre 15 km/h', luft ? 'ok' : '', 'k-Luft'],
+      ['Altri elicotteri', weitere, '', 'nel raggio di 150 km', '', 'k-Weitere'],
+      ['Dati delle ore', zeit(live.erzeugt), '', vor(alter * 60) + ', lettura ogni 5 min', alter > ALT_MIN ? 'fehler' : live.abfrage_ok === false ? 'warnung' : 'ok', 'k-Datenstand']];
+    const da = (id, an) => { const a = document.querySelector('.sprung a[href="#' + id + '"]'); if (a) a.hidden = !an; };
+    let h = '';
+    if (alter > ALT_MIN) h += '<p class="warnung">Da ' + Math.round(alter) + ' minuti nessun dato nuovo. Tutte le indicazioni sono superate.<\/p>';
+    if (live.abfrage_ok === false) h += '<p class="warnung">L’ultima lettura di adsb.lol non è riuscita. I valori provengono dall’ultima lettura valida.<\/p>';
+
+    h += '<section id="luftraum" class="fr-abschnitt" style="margin-top:0"><div class="fr-all fr-luftbox">' + info('luftraum') +
+      '<div class="fr-ueber"><b>Lo spazio aereo, adesso<\/b><span>Elicotteri ricevuti sull’Alto Adige e sulle zone vicine. A colori: Pelikan e Aiut Alpin. Passare con il mouse su un punto.<\/span><\/div>' +
+      '<canvas id="fr-luft" aria-label="Animazione: elicotteri ricevuti e loro rotte sull’Alto Adige"><\/canvas><div class="fr-schild" id="fr-schild" hidden><b><\/b><span><\/span><\/div>' +
+      '<div class="fr-unterzeile"><div class="fr-steuer"><button type="button" class="fr-knopf" id="fr-zr-knopf">▶ 12 ore accelerate<\/button><input type="range" id="fr-zr-regler" min="0" max="1000" value="1000" aria-label="Scegliere l’ora"><b id="fr-zr-zeit">adesso<\/b>' +
+      '<div class="fr-gruppe"><button type="button" data-ausschnitt="land" class="an">Alto Adige<\/button><button type="button" data-ausschnitt="weit">Dintorni<\/button><\/div><\/div>' +
+      '<div class="fr-legende">' + M.map((m) => '<span><i class="rund" style="background:' + m.farbe + '"><\/i>' + esc(m.name) + '<\/span>').join('') +
+      '<span><i class="rund" style="background:#8fa3bf"><\/i>altri elicotteri<\/span><span><i style="background:#ff505a"><\/i>ospedale<\/span><span><i class="ring"><\/i>base<\/span><\/div>' +
+      '<p class="hinweis">È disegnato solo ciò che è stato ricevuto: al massimo una posizione ogni 5 minuti, collegate da linee rette; le interruzioni oltre 10 minuti restano aperte. Nel fondovalle la ricezione spesso manca. «Nessuna ricezione» non significa «non in servizio». Il fascio rotante è decorativo. Non utilizzare per la centrale operativa, la navigazione o decisioni d’intervento.<\/p><\/div><\/div>' +
+      '<div class="kennzahlen" style="margin-top:1rem">' + kacheln.map((k) => '<div class="box kennzahl"><div class="label">' + k[0] + ' ' + info(k[5]) + '<\/div><div class="wert">' +
+        (k[4] ? '<span class="punkt ' + k[4] + '"><\/span>' : '') + esc(k[1]) + (k[2] ? '<span class="u">' + k[2] + '<\/span>' : '') + '<\/div><div class="sub">' + k[3] + '<\/div><\/div>').join('') + '<\/div><\/section>';
+
+    h += '<section id="flotte" class="fr-abschnitt"><h2>Flotta <small>cinque elicotteri titolari e quello di riserva<\/small> ' + info('flotte') + '<\/h2><div class="fr-flotte">' + M.map((m) => {
+      const z = m.art === 'live' ? '<i><\/i>' + (m.luft ? 'in volo' : 'segnale') : m.art === 'alt' ? 'ultimo: ' + m.zuletzt : m.art === 'warn' ? '⚠ verificare il codice' : 'nessuna ricezione';
+      const l = m.lage, n = ((live.spuren || {})[m.hex] || []).length;
+      return '<article class="fr-heli ' + m.art + '" style="--farbe:' + m.farbe + '"><div class="foto"' + (m.foto ? ' style="background-image:url(\'' + encodeURI(m.foto) + '\')"' : '') + '>' +
+        (m.nachweis ? '<span class="nachweis">© ' + esc(m.nachweis) + '<\/span>' : '') + '<span class="zustand">' + z + '<\/span><\/div><div class="innen"><h3>' + esc(m.name) + '<\/h3>' +
+        '<div class="reg">' + esc(m.reg) + ' · ' + esc(m.hex.toUpperCase()) + (m.base ? ' · base ' + esc(m.base) : '') + '<\/div>' + (m.rolle ? '<div class="reg">' + esc(m.rolle) + '<\/div>' : '') +
+        '<canvas class="fr-profil" data-hex="' + esc(m.hex) + '" aria-label="Profilo di quota delle ultime 12 ore"><\/canvas><div class="werte">' +
+        (l ? '<div><span>Quota<\/span><b>' + (l.m != null ? de(l.m) + ' m' : l.boden ? 'a terra' : '–') + '<\/b><\/div><div><span>Velocità<\/span><b>' + (l.kmh != null ? l.kmh + ' km/h' : '–') + '<\/b><\/div>' : '') +
+        '<div><span>Punti 12 h<\/span><b>' + n + '<\/b><\/div><\/div><div class="fuss">' +
+        (m.zuletzt_uhr ? 'Ultima ricezione ' + m.zuletzt_uhr : m.art === 'warn' ? 'Con questo codice trasmette un altro aeromobile, dettagli nella mappa.' : 'Non ricevuto negli ultimi 7 giorni') + '<\/div><\/div><\/article>';
+    }).join('') + '<\/div><\/section>';
+
+    h += '<section id="karte" class="fr-abschnitt"><h2>Mappa <small>rotte, webcam, vento, altri elicotteri, enti gestori<\/small> ' + info('karte') + '<\/h2>' +
+      '<div class="fr-all fr-rahmenbox"><iframe class="fr-rahmen" id="frRahmen" title="Mappa live elisoccorso" loading="lazy" src="flugrettung-karte.html?theme=dark' + (IT ? '&amp;lang=it' : '') + '"><\/iframe><\/div><\/section>';
+
+    if (fw) h += '<section id="flugwetter" class="fr-abschnitt"><h2>Meteo di volo Bolzano <small>LIPB, bollettino delle ' + fw.zeit + ', ' + fw.vor + '<\/small><\/h2>' + (fw.alt ? '<p class="warnung">Il bollettino meteo ha più di 90 minuti.<\/p>' : '') +
+      '<div class="fr-zwei"><div class="fr-all">' + info('wolken') + '<h3>Il cielo sopra l’aeroporto<\/h3><canvas id="fr-wolken" aria-label="Animazione: strati di nubi sopra l’aeroporto di Bolzano alla quota segnalata"><\/canvas>' +
+      '<p class="hinweis">Altezza e copertura degli strati sono dati segnalati. Nubi in movimento, pioggia e montagna sono decorative.<\/p><\/div><div class="fr-all">' + info('flugwetter') + '<h3>Il bollettino in parole<\/h3>' +
+      '<div class="fr-wetter"><canvas id="fr-rose" aria-label="Rosa dei venti, aeroporto di Bolzano"><\/canvas><dl><dt>Vento<\/dt><dd>' + esc(fw.wind) + '<\/dd><dt>Visibilità<\/dt><dd>' + fw.sicht + '<\/dd>' + (fw.wetter ? '<dt>Fenomeni<\/dt><dd>' + esc(fw.wetter) + '<\/dd>' : '') +
+      '<dt>Nubi sul campo<\/dt><dd>' + esc(fw.wolken_text) + '<\/dd>' + (fw.temp != null ? '<dt>Temperatura / punto di rugiada<\/dt><dd>' + esc(fw.temp) + ' / ' + esc(fw.taupunkt) + ' °C<\/dd>' : '') + (fw.qnh ? '<dt>QNH<\/dt><dd>' + esc(fw.qnh) + ' hPa<\/dd>' : '') + '<\/dl><\/div>' +
+      '<details class="klapp fr-roh"><summary>METAR e TAF originali<\/summary><code>' + esc(fw.roh) + '<\/code>' + (fw.taf ? '<code>' + esc(fw.taf) + '<\/code>' : '') + '<\/details>' +
+      '<p class="hinweis">Solo a titolo orientativo, non sostituisce il briefing meteorologico aeronautico. Fonte: NOAA aviationweather.gov.<\/p><\/div><\/div><\/section>';
+
+    if (wind.length) h += '<section id="wind" class="fr-abschnitt"><h2>Il vento dal fondovalle alla vetta <small>' + wind.length + ' stazioni del Servizio meteorologico provinciale<\/small><\/h2><div class="fr-all">' + info('wind') +
+      '<h3>In alto le stazioni più elevate<\/h3><canvas id="fr-wind" aria-label="Animazione: vento e raffiche alle stazioni, ordinate per quota"><\/canvas>' +
+      '<div class="fr-legende"><span><i style="background:#22d3ee"><\/i>raffiche sotto 35 km/h<\/span><span><i style="background:#ff9f1c"><\/i>da 35 km/h<\/span><span><i style="background:#ff505a"><\/i>da 60 km/h<\/span><span>Barra = vento medio, tratto = raffica, freccia = direzione verso cui soffia<\/span><\/div>' +
+      '<p class="hinweis">Le soglie di colore sono solo indicative, non limiti operativi. Righe sbiadite: valore più vecchio di un’ora.<\/p><\/div><\/section>';
+
+    if (cams.length) h += '<section id="webcams" class="fr-abschnitt"><h2>Webcam <small>' + cams.length + ' webcam<\/small> ' + info('webcams') + '<\/h2><div class="fr-gruppe hell" id="fr-cam-wahl">' +
+      regionen.map((r, i) => '<button type="button" data-region="' + esc(r) + '"' + (i ? '' : ' class="an"') + '>' + esc(r) + ' <small>' + cams.filter((c) => c.region === r).length + '<\/small><\/button>').join('') + '<\/div><div class="fr-cams" id="fr-cams">' +
+      cams.map((c) => '<a class="fr-cam' + (c.frisch ? '' : ' alt') + '" data-region="' + esc(c.region) + '"' + (c.seite ? ' href="' + esc(c.seite) + '"' : '') + ' target="_blank" rel="noopener noreferrer"' + (c.bild ? ' data-bild="' + esc(c.bild) + '"' : '') + '>' +
+        '<span class="bild">' + (c.bild ? '' : '<em>Immagine solo sul sito del gestore<\/em>') + '<\/span><span class="text"><b>' + esc(c.name) + '<\/b><small>' + (c.hoehe ? esc(c.hoehe) + ' m · ' : '') + (c.frisch ? 'ore ' + c.stand : 'nessuna immagine recente') + ' · © ' + esc(c.betreiber) + '<\/small><\/span><\/a>').join('') +
+      '<\/div><p class="notiz">Il browser carica le immagini direttamente dal gestore, qui non se ne salva nessuna. Un clic apre la webcam.<\/p><\/section>';
+
+    const T = JSON.parse(document.getElementById('fr-traegerdaten').textContent);
+    if (T) h += '<section id="traeger" class="fr-abschnitt"><h2>Enti gestori <small>proventi da bilancio, registro RUNTS<\/small><\/h2><div class="fr-all">' + info('traeger') + '<h3>Quanto costa l’elisoccorso in un anno<\/h3>' +
+      '<canvas id="fr-traeger" aria-label="Animazione: proventi annui delle due associazioni"><\/canvas><div class="fr-legende"><span><i style="background:#ff9f1c"><\/i>HELI: contratti con enti pubblici<\/span><span><i style="background:#ff9f1c;opacity:.4"><\/i>HELI: altri proventi<\/span>' +
+      '<span><i style="background:#22d3ee"><\/i>Aiut Alpin: contratti pubblici<\/span><span><i style="background:#22d3ee;opacity:.4"><\/i>Aiut Alpin: altri proventi<\/span><\/div>' +
+      '<p class="hinweis">Organi, tutti i dati di bilancio, attività e fonti si trovano <a href="#karte">nella mappa<\/a>, sezione sugli enti gestori.<\/p><\/div><\/section>';
+
+    if (bilder.length) h += '<section id="bilder" class="fr-abschnitt"><h2>L’elisoccorso dell’Alto Adige in immagini <small>' + bilder.length + ' foto<\/small> ' + info('bilder') + '<\/h2><div class="fr-schau" id="fr-schau">' +
+      bilder.map((b, i) => '<div class="folie' + (i ? '' : ' an') + '"><img ' + (i ? 'data-src' : 'src') + '="' + esc(b) + '" alt="Foto ' + (i + 1) + ' dell’elisoccorso dell’Alto Adige"><\/div>').join('') +
+      '<button type="button" class="nav zurueck" aria-label="Indietro">‹<\/button><button type="button" class="nav vor" aria-label="Avanti">›<\/button><button type="button" class="pause">❚❚ Pausa<\/button><span class="zaehler"><\/span><\/div><\/section>';
+
+    document.getElementById('fr-inhalt').innerHTML = h;
+    document.getElementById('fr-stand').textContent = ' Dati del ' + tag(live.erzeugt) + '.';
+    da('flugwetter', !!fw); da('wind', wind.length > 0); da('webcams', cams.length > 0); da('traeger', !!T); da('bilder', bilder.length > 0);
+
+    const d = document.createElement('script'); d.type = 'application/json'; d.id = 'fr-daten';
+    d.textContent = JSON.stringify({ luft: luftraum(live, M), fw: fw ? fw.daten : null, wind, traeger: T }); document.body.appendChild(d);
+    const s = document.createElement('script');                                 // die Grafiken des Hubs, unverändert
+    s.dataset.karte = URL.createObjectURL(new Blob([document.getElementById('fr-kartendaten').textContent], { type: 'application/json' }));
+    s.textContent = document.getElementById('fr-grafik').textContent; document.body.appendChild(s);
+
+    const f = document.getElementById('frRahmen');                              // Rahmenhöhe an den Inhalt anpassen (gleiche Herkunft)
+    const hoehe = () => { try { const x = f.contentDocument.documentElement.offsetHeight; if (x && Math.abs(f.offsetHeight - x) > 4) { f.style.height = x + 'px'; sessionStorage.setItem('fr-h', f.style.height); } } catch (e) { /* fremde Herkunft */ } };
+    f.addEventListener('load', hoehe); setInterval(hoehe, 1500);
+    try {                                                                       // nach dem Neuladen an derselben Stelle weiterlesen
+      const y = sessionStorage.getItem('fr-y'), h2 = sessionStorage.getItem('fr-h'); sessionStorage.removeItem('fr-y');
+      if (y) { if (h2) f.style.height = h2; scrollTo(0, +y); } else if (location.hash) { const z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView(); }
+    } catch (e) { /* gesperrt */ }
+  }
+
+  const holen = (u) => fetch(u + (u.includes('?') ? '&' : '?') + '_=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  Promise.all([holen(DATEN), holen(WETTER).catch(() => null)]).then((x) => bauen(x[0], x[1])).catch((e) => {
+    document.getElementById('fr-inhalt').innerHTML = '<p class="warnung">I dati live al momento non sono raggiungibili (' + esc(e.message) + '). La pagina riprova tra 5 minuti.<\/p>';
+  });
+  // neue Daten alle 5 Minuten: Seite neu laden, sobald sie sichtbar ist
+  let faellig = false;
+  const neu = () => { try { sessionStorage.setItem('fr-y', String(scrollY)); } catch (e) { /* gesperrt */ } location.reload(); };
+  setTimeout(() => { faellig = true; if (!document.hidden) neu(); }, NEU_LADEN_MS);
+  document.addEventListener('visibilitychange', () => { if (faellig && !document.hidden) neu(); });
+})();
+</script>
+</body></html>
