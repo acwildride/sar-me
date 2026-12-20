@@ -1,0 +1,473 @@
+<!doctype html><html lang="de" data-theme="light"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flugrettung Südtirol | Live-Radar v0.3</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root,[data-theme="light"]{color-scheme:light;
+ --bg:#f4f5f3;--fl:#fcfcfb;--fl2:#f0efec;--rand:#e1e0db;--rand2:#cfcdc6;
+ --tx:#0b0b0b;--tx2:#52514e;--tx3:#7a7975;--akzent:#1c5cab;--akzent-bg:#e6f0fc;
+ --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#8a52c7;--s5:#e87ba4;--s6:#eda100;
+ --ok:#0ca30c;--gelb:#fab219;--rot:#d03b3b;--grau:#9b9a94;
+ --ok-bg:#e8f6e8;--gelb-bg:#fff5dc;--rot-bg:#fbe7e7;--grau-bg:#efeeea;
+ --grid:#e8e7e2;--schatten:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);--karte:#e4e6e1}
+[data-theme="dark"]{color-scheme:dark;
+ --bg:#121211;--fl:#1a1a19;--fl2:#222220;--rand:#2e2e2b;--rand2:#3d3d39;
+ --tx:#f0efec;--tx2:#c3c2b7;--tx3:#8f8e86;--akzent:#6da7ec;--akzent-bg:#1c2a3d;
+ --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#a274e0;--s5:#d55181;--s6:#c98500;
+ --ok:#2bbf4a;--gelb:#fab219;--rot:#e05252;--grau:#6f6e68;
+ --ok-bg:#16301a;--gelb-bg:#33290f;--rot-bg:#3d1c1c;--grau-bg:#262624;
+ --grid:#2a2a27;--schatten:0 1px 2px rgba(0,0,0,.4);--karte:#1b1c1d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.kopf{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:18px;padding:10px 22px;background:var(--fl);border-bottom:1px solid var(--rand);flex-wrap:wrap}
+.marke{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--akzent);display:grid;place-items:center}
+.logo svg{width:28px;height:28px}
+.kopf h1{margin:0;font-size:18px;line-height:1.2}.marke span{font-size:12px;color:var(--tx2)}
+.rechts{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kopf-stand{font-size:12px;line-height:1.35;color:var(--tx2);text-align:right}.kopf-stand b{color:var(--tx)}
+.seg{display:inline-flex;border:1px solid var(--rand2);border-radius:9px;overflow:hidden;background:var(--fl)}
+.seg button{border:0;background:transparent;padding:5px 12px;cursor:pointer;color:var(--tx2);font-size:13px;font-weight:600}
+.seg button.an{background:var(--akzent-bg);color:var(--akzent)}
+.version{font-size:12px;color:var(--tx2);border:1px solid var(--rand2);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1480px;margin:0 auto;padding:18px 22px 40px}
+.hinweis{border-left:4px solid var(--gelb);background:var(--gelb-bg);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--tx);margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.karte,.kpi{background:var(--fl);border:1px solid var(--rand);border-radius:12px;box-shadow:var(--schatten)}
+.kpi{padding:14px 16px}.kpi .lbl{font-size:12.5px;color:var(--tx2);display:flex;gap:6px;align-items:center}
+.kpi .val{font-size:28px;font-weight:650;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .ctx{font-size:12px;color:var(--tx3)}
+.punkt{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.haupt{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);gap:14px;align-items:start}
+.kartenkopf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--rand)}
+.kartenkopf h2{margin:0;font-size:15px;margin-right:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--tx2);cursor:pointer;user-select:none}
+#map{height:640px;background:var(--karte)}
+.leaflet-container{font:inherit}
+.kartenfuss{padding:10px 14px;font-size:12px;color:var(--tx3);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.kartenfuss i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.flotte{display:grid;gap:10px;max-height:760px;overflow:auto;padding-right:2px}
+.fz{background:var(--fl);border:1px solid var(--rand);border-radius:12px;box-shadow:var(--schatten);padding:12px 14px;border-left:4px solid var(--farbe,var(--grau));cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.fz:hover{box-shadow:0 2px 14px rgba(0,0,0,.09)}.fz.fokus{outline:2px solid var(--farbe);outline-offset:-1px}
+.fz.leer{opacity:.78;padding:9px 14px}
+.fz-kopf{display:flex;align-items:center;gap:10px}
+.foto{margin:-12px -14px 10px -14px;height:150px;border-radius:11px 11px 0 0;background:var(--fl2) center/cover no-repeat;position:relative;transition:background-image .6s}
+.fz.leer .foto{height:96px;margin:-9px -14px 8px -14px}
+.foto .bildnr{position:absolute;right:8px;bottom:6px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);border-radius:6px;padding:1px 6px}
+.foto .credit{position:absolute;left:8px;bottom:6px;font-size:10.5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.show{position:relative;aspect-ratio:16/7;min-height:260px;background:#0b0b0b;border-radius:12px;overflow:hidden;box-shadow:var(--schatten)}
+.show .folie{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.show .folie.an{opacity:1}
+.show img{width:100%;height:100%;object-fit:cover;display:block}
+.show .folie.an img{animation:kenburns 9s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.0)}to{transform:scale(1.07)}}
+.show .text{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}
+.show .text b{font-size:17px;display:block}.show .text span{font-size:12px;opacity:.85}
+.show .nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(0,0,0,.35);color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:20px}
+.show .nav:hover{background:rgba(0,0,0,.6)}.show .zurueck{left:12px}.show .vor{right:12px}
+.show .punkte{position:absolute;right:16px;bottom:14px;display:flex;gap:6px}
+.show .punkte button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer}.show .punkte button.an{background:#fff}
+.show .pause{position:absolute;right:12px;top:12px;border:0;background:rgba(0,0,0,.35);color:#fff;border-radius:8px;padding:4px 9px;cursor:pointer;font-size:12px}
+@media(prefers-reduced-motion:reduce){.show .folie.an img{animation:none}}
+.fz.detail{border-left-color:var(--akzent);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.schliessen{margin-left:6px;border:1px solid var(--rand2);background:var(--fl);border-radius:8px;width:26px;height:26px;cursor:pointer;color:var(--tx2);line-height:1}
+.detailtitel{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--akzent);font-weight:700;margin-bottom:6px}
+.fz-kopf h3{margin:0;font-size:15px}.fz-kopf .reg{font-size:12px;color:var(--tx2)}
+.status{margin-left:auto;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.status.live{background:var(--ok-bg);color:var(--ok)}.status.alt{background:var(--gelb-bg);color:#9a6a00}.status.aus{background:var(--grau-bg);color:var(--tx2)}.status.warn{background:var(--rot-bg);color:var(--rot)}
+[data-theme="dark"] .status.alt{color:var(--gelb)}
+.status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:5px;animation:puls 1.6s infinite}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(12,163,12,.55)}70%{box-shadow:0 0 0 6px rgba(12,163,12,0)}100%{box-shadow:0 0 0 0 rgba(12,163,12,0)}}
+.werte{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:10px 12px;align-items:center;margin-top:10px}
+.kompass{width:58px;height:58px;grid-row:span 2}
+.wert .k{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em}
+.wert .v{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.wert .v small{font-size:11.5px;font-weight:500;color:var(--tx2);margin-left:2px}
+.spark{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spark figure{margin:0}.spark figcaption{font-size:11px;color:var(--tx3);display:flex;justify-content:space-between}
+.spark svg{display:block;width:100%;height:46px;overflow:visible}
+.zeile{margin-top:8px;font-size:12px;color:var(--tx2);display:flex;flex-wrap:wrap;gap:4px 12px}
+.zeile b{color:var(--tx);font-weight:600}
+.empfang{height:4px;border-radius:2px;background:var(--grid);margin-top:9px;overflow:hidden}.empfang i{display:block;height:100%;background:var(--ok)}
+.warnung{margin-top:8px;font-size:12px;background:var(--rot-bg);color:var(--rot);border-radius:8px;padding:6px 9px}
+.entfernen{margin-top:8px;font-size:12px;border:1px solid var(--rand2);background:transparent;border-radius:7px;padding:3px 9px;cursor:pointer;color:var(--tx2)}
+.neu{background:var(--fl);border:1px dashed var(--rand2);border-radius:12px;padding:10px 14px}
+.neu>button{border:0;background:none;color:var(--akzent);font-weight:600;cursor:pointer;padding:2px 0}
+#addForm{display:grid;gap:7px;margin-top:8px}#addForm[hidden]{display:none}
+#addForm input{width:100%;padding:8px;border:1px solid var(--rand2);border-radius:7px;background:var(--fl);color:var(--tx);font:inherit}
+#addForm label{font-size:12.5px;font-weight:600}.knopf{border:0;border-radius:8px;padding:7px 12px;background:var(--akzent);color:#fff;cursor:pointer;font-weight:600}
+[data-theme="dark"] .knopf{color:#0b0b0b}.knopf.zweit{background:var(--fl2);color:var(--tx)}
+h2.sek{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--tx2);margin:22px 0 10px;font-weight:650}
+table.weitere{width:100%;border-collapse:collapse;font-size:13px}
+table.weitere th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx3);font-weight:600;text-align:left;padding:8px 12px;border-bottom:1px solid var(--rand)}
+table.weitere td{padding:8px 12px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+table.weitere tbody tr{cursor:pointer}table.weitere tbody tr:hover{background:var(--fl2)}table.weitere tr.fokus{background:var(--akzent-bg)}
+.zeigen{font-size:12px;color:var(--akzent);font-weight:600;white-space:nowrap}
+.meldung{margin:12px 0 0;padding:9px 13px;border-radius:10px;font-size:13px;border:1px solid var(--rand);background:var(--fl)}
+.meldung.ok{border-left:4px solid var(--ok)}.meldung.warn{border-left:4px solid var(--gelb);background:var(--gelb-bg)}.meldung.fehler{border-left:4px solid var(--rot);background:var(--rot-bg)}
+.fuss{margin-top:18px;font-size:12px;color:var(--tx3);line-height:1.6}
+.flugwetter{padding:11px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;font-size:13px}.flugwetter h2{margin:0;font-size:14px}.flugwetter .fw{min-width:0}.flugwetter .fw span{color:var(--tx2);font-size:12px;margin-right:5px}.flugwetter .alt{color:var(--gelb);font-weight:650}
+.flugwetter details{flex-basis:100%;font-size:12px;color:var(--tx2)}.flugwetter summary{cursor:pointer}.flugwetter code{display:block;margin-top:5px;font-size:12px;white-space:normal;color:var(--tx)}.flugwetter small{color:var(--tx3)}
+.cam{width:17px;height:17px;border-radius:50%;background:#1d5fa8;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}.camhuelle{display:flex;align-items:center;justify-content:center}.cam.nachbar{background:#fff;border-color:#1d5fa8}.cam.nachbar svg{fill:#1d5fa8}.cam.alt{background:#8a8f96;border-color:#fff}.cam.alt svg{fill:#fff!important}.cam svg{width:9px;height:9px;fill:#fff}
+.windp{display:flex;flex-direction:column;align-items:center;font:700 9px/1 "Segoe UI",system-ui,sans-serif;color:#222;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}.windp.alt{opacity:.45}.windp svg{width:15px;height:15px;overflow:visible}
+.campop .bild{aspect-ratio:16/9;margin:6px 0;border-radius:8px;overflow:hidden;background:#ddd}.campop .bild img{display:block;width:100%;height:100%;object-fit:contain}.campop .bild.breit{overflow-x:auto}.campop .bild.breit img{width:auto;max-width:none}
+details.galerie{margin-top:22px}details.galerie summary{cursor:pointer;color:var(--tx2)}details.galerie summary h2{display:inline;margin:0 0 0 4px}details.galerie .anzahl{font-size:12px;color:var(--tx3);margin-left:8px}details.galerie[open] summary{margin-bottom:10px}
+.fz.zu{opacity:.85;padding:8px 14px}.fz .mini{width:64px;height:40px;flex:none;border-radius:7px;background:var(--fl2) center/cover no-repeat}
+.klappen{border:0;background:none;color:var(--tx2);cursor:pointer;font-size:15px;line-height:1;padding:6px;margin-right:-6px;border-radius:6px}.klappen:hover{background:var(--fl2)}
+details.quelle{margin-top:12px;font-size:12.5px;color:var(--tx2)}details.quelle input{width:100%;padding:7px;border:1px solid var(--rand2);border-radius:7px;background:var(--fl);color:var(--tx);margin:6px 0}
+.heli{position:relative;width:52px;height:52px}
+.heli .rumpf{position:absolute;inset:0;transition:transform .8s ease}
+.heli svg{width:52px;height:52px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.heli.klein{width:30px;height:30px}.heli.klein svg{width:30px;height:30px}
+.heli .name{position:absolute;top:48px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--fl);color:var(--tx);border:1px solid var(--rand2);box-shadow:var(--schatten)}
+.heli.klein .name{top:28px;font-weight:600;color:var(--tx2)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--fl);color:var(--tx)}
+.leaflet-popup-content{margin:10px 12px;font-size:12.5px;line-height:1.5}
+[data-theme="dark"] .leaflet-bar a{background:#222220;color:#f0efec;border-color:#3d3d39}
+[data-theme="dark"] .leaflet-control-attribution{background:rgba(26,26,25,.8);color:#8f8e86}[data-theme="dark"] .leaflet-control-attribution a{color:#6da7ec}
+[data-theme="dark"] .leaflet-tooltip{background:#222220;color:#f0efec;border-color:#3d3d39}
+.kats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:12px;align-items:start}
+.kat{background:var(--fl);border:1px solid var(--rand);border-left:4px solid #d03b3b;border-radius:12px;box-shadow:var(--schatten);font-size:13px;scroll-margin-top:80px}
+.kat.nachbar{border-left-color:var(--rand2)}.kat[open]{grid-column:1/-1}.kat summary{cursor:pointer;padding:12px 14px;list-style-position:inside}.kat summary b{font-size:15px}.kat summary .stufe{color:var(--tx2);font-size:12px;margin-left:8px}
+.kz{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kz span{background:var(--fl2);border-radius:7px;padding:3px 8px;font-size:12px;color:var(--tx2)}.kz b{color:var(--tx);font-size:12.5px!important}
+.kat .innen{padding:0 14px 14px;display:grid;gap:12px}.kat .spalten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px 22px;align-items:start}
+.kat h4{margin:0 0 5px;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--tx2)}.kat table{width:100%;border-collapse:collapse}.kat td{padding:4px 6px 4px 0;border-bottom:1px solid var(--grid);vertical-align:top}.kat td:nth-child(2){width:26px;text-align:center}.kat td:last-child{color:var(--tx2);font-size:12px}
+.kat table.frei th{text-align:left;font-size:11.5px;color:var(--tx2);padding:0 14px 4px 0}.kat table.frei td{width:auto;text-align:left;font-size:13px;white-space:nowrap;padding-right:14px}.kat a,.katpop a{color:var(--akzent)}
+.kat .block{border-radius:9px;padding:9px 12px}.kat .ja{background:var(--ok-bg)}.kat .bedingt{background:var(--gelb-bg)}.kat .nein{background:var(--rot-bg)}.kat .block h5{margin:8px 0 2px;font-size:13px}.kat .block h5 small{font-weight:500;color:var(--tx2);margin-left:5px}.kat ul{margin:0;padding-left:18px}.kat li{margin:2px 0}
+.kat.traeger{border-left-color:var(--akzent)}.traeger .innen,.org{grid-template-columns:minmax(0,1fr)}.org{display:grid;gap:14px;justify-items:center;text-align:center}.org .reihe{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:relative;width:100%}
+.org .reihe+.reihe::before{content:"";position:absolute;top:-14px;left:50%;height:14px;border-left:2px solid var(--rand2)}.org .feld{background:var(--fl2);border:1px solid var(--rand);border-radius:9px;padding:7px 12px;min-width:150px;max-width:300px}.org .feld.leitung{border-color:var(--akzent)}.org .feld small{display:block;color:var(--tx2);font-size:11.5px}
+.balken{display:grid;grid-template-columns:38px 1fr auto;gap:5px 9px;align-items:center}.balken .bahn{height:15px;display:flex;gap:2px}.balken i{display:block;height:100%;background:var(--akzent)}.balken i+i{opacity:.4;border-radius:0 4px 4px 0}.balken .zahl{text-align:right;font-variant-numeric:tabular-nums}.legende i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--akzent);margin:0 5px 0 0}.legende i.hell{opacity:.4;margin-left:12px}
+.rollen{overflow-x:auto}.kat table.geld th{font-size:11.5px;color:var(--tx2);text-align:right;padding:0 0 4px 12px}.kat table.geld th:first-child{text-align:left;padding-left:0}.kat table.geld td,.kat table.geld td:nth-child(2),.kat table.geld td:last-child{width:auto;text-align:right;white-space:nowrap;padding:4px 0 4px 12px;font-size:13px;color:var(--tx);font-variant-numeric:tabular-nums}.kat table.geld td:first-child{text-align:left;padding-left:0;white-space:normal;min-width:150px}.kat table.geld tr.fett td{font-weight:650}
+.kat .quelle{font-size:11.5px;color:var(--tx3);margin:0}.katpop .kz span{display:inline-block}.katpop button{margin-top:8px}
+@media(max-width:1000px){.haupt{grid-template-columns:1fr}#map{height:460px}.flotte{max-height:none}}
+@media(prefers-reduced-motion:reduce){.status.live::before{animation:none}}
+</style></head><body>
+<header class="kopf"><div class="marke"><div class="logo"><svg viewBox="-20 -20 40 40" aria-hidden="true"><g fill="#fff"><ellipse cx="0" cy="-3" rx="5" ry="8"/><rect x="-1.1" y="3" width="2.2" height="14" rx="1"/><rect x="-5" y="15" width="10" height="2" rx="1"/></g><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"><line x1="-17" y1="-3" x2="17" y2="-3"/><line x1="0" y1="-20" x2="0" y2="14"/></g></svg></div><div><h1 id="title"></h1><span id="dept"></span></div></div>
+<div class="rechts"><div class="kopf-stand" id="kopfStand"></div><div class="seg" role="group" aria-label="Sprache"><button id="bDe">DE</button><button id="bIt">IT</button></div><div class="seg" role="group" aria-label="Darstellung"><button id="bHell"></button><button id="bDunkel"></button></div><span class="version">v0.9 · by A. Clara</span></div></header>
+<div class="wrap">
+<div class="kpis">
+ <div class="kpi"><div class="lbl" id="kMon"></div><div class="val" id="vMon">–</div><div class="ctx" id="cMon"></div></div>
+ <div class="kpi"><div class="lbl"><i class="punkt" style="background:var(--ok)"></i><span id="kLive"></span></div><div class="val" id="vLive">–</div><div class="ctx" id="cLive"></div></div>
+ <div class="kpi"><div class="lbl" id="kAir"></div><div class="val" id="vAir">–</div><div class="ctx" id="cAir"></div></div>
+ <div class="kpi"><div class="lbl" id="kOther"></div><div class="val" id="vOther">–</div><div class="ctx" id="cOther"></div></div>
+ <div class="kpi"><div class="lbl" id="kStand"></div><div class="val" id="vStand">–</div><div class="ctx" id="cStand"></div></div>
+</div>
+<section class="karte flugwetter" id="flugwetter" hidden></section>
+<div class="haupt">
+ <section class="karte" style="overflow:hidden"><div class="kartenkopf"><h2 id="hMap"></h2>
+  <div class="seg" role="group" id="segZeit"><button data-h="1">1 h</button><button data-h="3">3 h</button><button data-h="12">12 h</button></div>
+  <label class="chip"><input type="checkbox" id="showOthers" checked><span id="lOthers"></span></label>
+  <label class="chip" id="chipCam" hidden><input type="checkbox" id="showCam"><span id="lCam"></span></label>
+  <label class="chip" id="chipWind" hidden><input type="checkbox" id="showWind"><span id="lWind"></span></label>
+  <div class="seg"><button id="fit"></button></div></div>
+  <div id="map" role="region" aria-label="Karte"></div>
+  <div class="kartenfuss"><span><i style="background:var(--s1)"></i><span id="lg1"></span></span><span><i style="background:var(--grau)"></i><span id="lg2"></span></span><span id="lg3"></span><span id="lgN"></span><span id="lgW" hidden></span></div>
+ </section>
+ <aside><div class="flotte" id="fleet"></div>
+  <div class="neu" style="margin-top:10px"><button type="button" id="addToggle"></button><form id="addForm" hidden><label for="reg" id="lReg"></label><input id="reg" required placeholder="I-XXXX" maxlength="12"><label for="hex" id="lHex"></label><input id="hex" placeholder="300abc" maxlength="6"><div style="font-size:12px;color:var(--tx3)" id="formHint"></div><div style="display:flex;gap:8px"><button type="submit" class="knopf" id="save"></button><button type="button" class="knopf zweit" id="cancelAdd"></button></div></form></div>
+ </aside>
+</div>
+<div class="meldung" id="status" aria-live="polite"></div>
+<h2 class="sek" id="hOthers"></h2>
+<div class="karte" style="overflow-x:auto"><table class="weitere"><thead><tr><th id="tReg"></th><th id="tTyp"></th><th id="tCall"></th><th id="tAlt"></th><th id="tSpd"></th><th id="tDist"></th><th id="tCon"></th><th></th></tr></thead><tbody id="othersBody"></tbody></table></div>
+<section id="katBox" hidden><h2 class="sek" id="hKat"></h2><div class="kats" id="kats"></div><p class="fuss" id="katHin" style="margin-top:8px"></p></section>
+<section id="trBox"><h2 class="sek" id="hTr"></h2><div class="kats" id="trs"></div><p class="fuss" id="trHin" style="margin-top:8px"></p></section>
+<details class="galerie" id="galerieBox" hidden><summary><h2 class="sek" id="hGal"></h2><span class="anzahl" id="nGal"></span></summary><div class="show" id="show" aria-roledescription="carousel"></div></details>
+<div class="hinweis" id="notice" style="margin-top:22px"></div>
+<details class="quelle"><summary id="hSet"></summary><label for="endpoint" id="lApi"></label><input id="endpoint"><button class="knopf" id="apply"></button><p id="apihint"></p></details>
+<p class="fuss" id="foot"></p>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>(()=>{'use strict';
+const DEFAULT_DATA='https://raw.githubusercontent.com/acwildride/sar-me/flugrettung-daten/live.json';
+const FRESH_S=120,DATA_STALE_S=900,GAP_S=600,ZU_S=5400,POLL_MS=300000,KH_MERAN=[46.67707,11.15197];
+const KH=[{de:'Meran',it:'Merano',p:KH_MERAN},{de:'Bozen',it:'Bolzano',p:[46.49829,11.3107]},{de:'Schlanders',it:'Silandro',p:[46.62685,10.7838]},{de:'Brixen',it:'Bressanone',p:[46.72371,11.6481]},{de:'Bruneck',it:'Brunico',p:[46.79984,11.93603]},{de:'Innichen',it:'San Candido',p:[46.73378,12.28385]},{de:'Sterzing',it:'Vipiteno',p:[46.89823,11.42572]}]; // Standorte: OpenStreetMap, 18.12.2026
+const KH_NACHBAR=[ // grosse Krankenhaeuser der Nachbargebiete, ohne Osttirol (OpenStreetMap, 18.12.2026)
+ {de:'Trient',it:'Trento',p:[46.05631,11.13328],r:'t'},
+ {de:'Rovereto',it:'Rovereto',p:[45.88206,11.04163],r:'t'},
+ {de:'Belluno',it:'Belluno',p:[46.13861,12.2001],r:'b'},
+ {de:'Feltre',it:'Feltre',p:[46.02359,11.908],r:'b'},
+ {de:'Sondrio',it:'Sondrio',p:[46.17155,9.88094],r:'s'},
+ {de:'Sondalo',it:'Sondalo',p:[46.33508,10.32354],r:'s'},
+ {de:'Innsbruck (Universitätsklinik)',it:'Innsbruck (clinica universitaria)',p:[47.26209,11.38635],r:'n'},
+ {de:'Hall in Tirol',it:'Hall in Tirol',p:[47.28373,11.51478],r:'n'},
+ {de:'Schwaz',it:'Schwaz',p:[47.34411,11.70471],r:'n'},
+ {de:'Zams',it:'Zams',p:[47.16141,10.59359],r:'n'},
+ {de:'Kufstein',it:'Kufstein',p:[47.57126,12.15036],r:'n'},
+ {de:'St. Johann in Tirol',it:'St. Johann in Tirol',p:[47.52072,12.42983],r:'n'},
+ {de:'Reutte',it:'Reutte',p:[47.47357,10.71238],r:'n'}];
+const REGION={t:['Trentino','Trentino'],b:['Belluno','Belluno'],s:['Sondrio','Sondrio'],n:['Nordtirol','Tirolo del Nord']};
+const SUEDTIROL=[[46.22,10.38],[47.09,12.48]];
+const FOTO_BASE='https://acwildride.github.io/sar-me/';
+const FARBEN=['--s1','--s2','--s3','--s4','--s5','--s6'];
+const $=id=>document.getElementById(id),safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={de:{dept:'Anästhesie & Intensivstation Meran',title:'Flugrettung Südtirol · Live-Radar',
+notice:'<b>Hinweis:</b> „Kein Empfang“ bedeutet nicht „Transponder aus“ oder „nicht im Einsatz“ – tief fliegende Hubschrauber in Tälern erreichen oft keinen Bodenempfänger. Die Route zeigt nur tatsächlich empfangene Positionen. Nicht für Disposition, Navigation oder Einsatzentscheidungen.',
+mon:'Überwachte Maschinen',monC:'Stamm + Ersatz',live:'Aktueller Empfang',liveC:'Meldung ≤ 2 min vor Datenstand',air:'In der Luft',airC:'mit aktueller Position',other:'Weitere Hubschrauber',otherC:'im Empfangsbereich',stand:'Datenstand',standC:'zentral alle 5 min',
+map:'Flugkarte Südtirol',khs:'Krankenhaus',spTitel:'NAH-Stützpunkte Südtirol',spTel:'Telefon Stützpunkt',mobil:'Mobil NAH',satellit:'Satellit NAH',dokTitel:'SOPs und Anweisungen',katPdf:'Original-PDF',telTitel:'Einsatzzentralen der Nachbargebiete',katTitel:'Krankenhäuser: Leistungskatalog Notfallmedizin',katZeigen:'Leistungskatalog',katQuelle:'Quelle',katHin:'Wörtlich aus den Leistungskatalogen übernommen. Nur zur Orientierung, maßgeblich sind das Originaldokument und die Auskunft der Leitstelle.',lgN:'Gefüllte Symbole = Südtirol, weiße Symbole mit farbigem Rand = Krankenhäuser und Webcams der Nachbargebiete',cams:'Webcams',wind:'Wind',lgW:'Windpfeile zeigen, wohin der Wind weht; Zahl = Böen in km/h (orange ab 35, rot ab 60)',fw:'Flugwetter Bozen (LIPB)',fwZeit:'Meldung',sicht:'Sicht',wolken:'Wolken',tp:'Temp./Taupunkt',ueber:'über Platz',veraltet:'veraltet',roh:'Originalmeldung METAR/TAF',fwHin:'Nur zur Orientierung, kein Ersatz für die Flugwetterberatung. Quelle: NOAA aviationweather.gov.',boe:'Böen',still:'windstill',wechselnd:'wechselnd',camAlt:'kein aktuelles Bild',camNur:'Bild beim Betreiber ansehen',camStand:'Bild von',camLink:'Zur Kamera',wQuelle:'Quelle: Landeswetterdienst Südtirol',wAus:'aus',keineW:'keine Wolken unter 5.000 ft',others:'Weitere Hubschrauber',fit:'Alle zeigen',lg1:'Beobachtete Route (Farbe je Maschine, verblasst mit Alter, Pfeile = Flugrichtung)',lg2:'Weitere Hubschrauber',lg3:'Lücken über 10 min werden nicht verbunden',
+add:'+ Ersatzmaschine hinzufügen',reg:'Kennzeichen',hex:'ICAO24 (optional)',hint:'Ohne ICAO24 wird das Kennzeichen unter den empfangenen Hubschraubern gesucht. Nur in diesem Browser gespeichert; dauerhaft für alle über die zentrale Flottenliste.',save:'Hinzufügen',cancel:'Abbrechen',light:'Hell',dark:'Dunkel',
+sLive:'Empfang',sLiveNoPos:'Empfang ohne Position',sOld:'Zuletzt',sNone:'Kein Empfang',sCheck:'Kennung prüfen',
+alt:'Höhe',spd:'Geschw.',vs:'Steigen',sq:'Squawk',crs:'Kurs',ground:'am Boden',altP:'Höhenprofil',spdP:'Geschwindigkeit',
+base:'Basis',kh:'KH Meran',src:'Quelle',call:'Rufzeichen',type:'Typ',airtime:'beob. Flugzeit heute',last:'Letzte Position',nopos:'keine Position',
+none:'Seit Aufzeichnungsbeginn (17.12.2026) nicht empfangen.',remove:'Entfernen',
+srcA:'ADS-B',srcM:'MLAT',srcS:'Mode-S (ohne Position)',
+detail:'Ausgewählt · weiterer Hubschrauber',close:'Schließen',gal:'Flugrettung Südtirol in Bildern',fotos:'Fotos',auf:'Aufklappen',zu:'Einklappen',prev:'Zurück',next:'Weiter',pause:'❚❚ Pause',play:'▶ Abspielen',checking:'Live-Daten werden geladen …',success:'Live-Daten geladen',failed:'Live-Daten nicht erreichbar',blocked:'Angezeigte Werte sind ggf. veraltet.',srcFail:'Der Datensammler konnte die Quelle zuletzt nicht abfragen',dataStale:'Achtung: Seit über 15 Minuten keine neuen Daten vom zentralen Datensammler – alle Angaben veraltet.',
+lookupFail:'Kennzeichen derzeit nicht im Empfang – bitte ICAO24 eintragen.',added:'Ersatzmaschine hinzugefügt',deleted:'Ersatzmaschine entfernt',duplicate:'Bereits vorhanden',invalid:'Ungültiges Kennzeichen oder ICAO24',
+mismatch:'Unter dieser ICAO24 meldet sich {g} ({t}), nicht {e}. Zuordnung prüfen.',hOthers:'Weitere Hubschrauber im Empfangsbereich',tReg:'Kennzeichen',tTyp:'Typ',tCall:'Rufzeichen',tAlt:'Höhe',tSpd:'Geschw.',tDist:'Entf. KH Meran',tCon:'Kontakt',show:'Auf Karte ›',noOthers:'Derzeit keine weiteren Hubschrauber empfangen.',
+settings:'Datenquelle',api:'Adresse der Live-Daten',apply:'Übernehmen',apihint:'CLAUDE-SRV fragt alle 5 Minuten EINMAL zentral bei adsb.lol ab und legt das Ergebnis im GitHub-Repository sar-me ab; Browser lesen nur diese Datei. Keine Schlüssel im HTML.',
+foot:'Daten: adsb.lol (Community-ADS-B-Netz, ODbL 1.0) über zentralen Datensammler · Karte: Esri, OpenStreetMap-Mitwirkende · Leaflet. Daten nicht garantiert vollständig; Ziel und Route werden nicht übertragen, die eingezeichnete Route besteht nur aus empfangenen Positionen. Beobachtete Flugzeit = Summe der empfangenen Flugabschnitte, keine Einsatzzeit. Ersatzmaschinen und Ansicht nur lokal im Browser gespeichert.',
+ago:s=>'vor '+s,rec:'Datensätze'},
+it:{dept:'Anestesia e Terapia Intensiva Merano',title:'Elisoccorso Alto Adige · Radar live',
+notice:'<b>Attenzione:</b> «Nessuna ricezione» non significa «transponder spento» o «fuori servizio» – gli elicotteri a bassa quota nelle valli spesso non raggiungono alcun ricevitore. Il percorso mostra solo posizioni effettivamente ricevute. Non utilizzare per gestione interventi, navigazione o decisioni operative.',
+mon:'Elicotteri monitorati',monC:'flotta + sostitutivi',live:'Ricezione attuale',liveC:'messaggio ≤ 2 min prima dell’aggiornamento',air:'In volo',airC:'con posizione attuale',other:'Altri elicotteri',otherC:'nell’area di ricezione',stand:'Aggiornamento dati',standC:'centrale ogni 5 min',
+map:'Mappa di volo Alto Adige',khs:'Ospedale',spTitel:'Basi elisoccorso Alto Adige',spTel:'Telefono base',mobil:'Cellulare elicottero',satellit:'Satellitare elicottero',dokTitel:'SOP e istruzioni',katPdf:'PDF originale',telTitel:'Centrali operative dei territori vicini',katTitel:'Ospedali: catalogo delle prestazioni di emergenza',katZeigen:'Catalogo prestazioni',katQuelle:'Fonte',katHin:'Testo originale in tedesco, ripreso alla lettera dai cataloghi. Solo orientativo: fanno fede il documento originale e le indicazioni della centrale operativa.',lgN:'Simboli pieni = Alto Adige, simboli bianchi con bordo colorato = ospedali e webcam dei territori vicini',cams:'Webcam',wind:'Vento',lgW:'Le frecce indicano dove soffia il vento; numero = raffiche in km/h (arancio da 35, rosso da 60)',fw:'Meteo di volo Bolzano (LIPB)',fwZeit:'Bollettino',sicht:'Visibilità',wolken:'Nubi',tp:'Temp./rugiada',ueber:'sul campo',veraltet:'non attuale',roh:'Messaggio originale METAR/TAF',fwHin:'Solo orientativo, non sostituisce il briefing meteo aeronautico. Fonte: NOAA aviationweather.gov.',boe:'raffiche',still:'calma',wechselnd:'variabile',camAlt:'nessuna immagine attuale',camNur:'Vedi immagine dal gestore',camStand:'Immagine delle',camLink:'Vai alla webcam',wQuelle:'Fonte: Servizio meteo Alto Adige',wAus:'da',keineW:'nessuna nube sotto 5.000 ft',others:'Altri elicotteri',fit:'Mostra tutti',lg1:'Percorso osservato (colore per velivolo, sfuma con l’età, frecce = direzione)',lg2:'Altri elicotteri',lg3:'Interruzioni oltre 10 min non vengono collegate',
+add:'+ Aggiungi elicottero sostitutivo',reg:'Marche',hex:'ICAO24 (facoltativo)',hint:'Senza ICAO24 la registrazione viene cercata tra gli elicotteri ricevuti. Salvato solo in questo browser; in modo permanente per tutti tramite l’elenco centrale.',save:'Aggiungi',cancel:'Annulla',light:'Chiaro',dark:'Scuro',
+sLive:'Ricezione',sLiveNoPos:'Ricezione senza posizione',sOld:'Ultimo',sNone:'Nessuna ricezione',sCheck:'Verificare codice',
+alt:'Quota',spd:'Velocità',vs:'Salita',sq:'Squawk',crs:'Rotta',ground:'a terra',altP:'Profilo quota',spdP:'Velocità',
+base:'Base',kh:'Osp. Merano',src:'Fonte',call:'Nominativo',type:'Tipo',airtime:'tempo volo oss. oggi',last:'Ultima posizione',nopos:'nessuna posizione',
+none:'Non ricevuto dall’inizio della registrazione (17/12/2026).',remove:'Rimuovi',
+srcA:'ADS-B',srcM:'MLAT',srcS:'Mode-S (senza posizione)',
+detail:'Selezionato · altro elicottero',close:'Chiudi',gal:'Elisoccorso Alto Adige in immagini',fotos:'foto',auf:'Espandi',zu:'Riduci',prev:'Indietro',next:'Avanti',pause:'❚❚ Pausa',play:'▶ Riproduci',checking:'Caricamento dati live …',success:'Dati live caricati',failed:'Dati live non raggiungibili',blocked:'I valori mostrati potrebbero essere obsoleti.',srcFail:'Il raccoglitore non è riuscito a interrogare la fonte',dataStale:'Attenzione: nessun nuovo dato dal raccoglitore centrale da oltre 15 minuti – informazioni obsolete.',
+lookupFail:'Registrazione al momento non ricevuta – inserire ICAO24.',added:'Elicottero sostitutivo aggiunto',deleted:'Elicottero sostitutivo rimosso',duplicate:'Già presente',invalid:'Registrazione o ICAO24 non valido',
+mismatch:'Con questo ICAO24 trasmette {g} ({t}), non {e}. Verificare l’assegnazione.',hOthers:'Altri elicotteri nell’area di ricezione',tReg:'Marche',tTyp:'Tipo',tCall:'Nominativo',tAlt:'Quota',tSpd:'Velocità',tDist:'Dist. osp. Merano',tCon:'Contatto',show:'Sulla mappa ›',noOthers:'Al momento nessun altro elicottero ricevuto.',
+settings:'Fonte dati',api:'Indirizzo dei dati live',apply:'Applica',apihint:'CLAUDE-SRV interroga adsb.lol UNA volta ogni 5 minuti e salva il risultato nel repository GitHub sar-me; i browser leggono solo questo file. Nessuna chiave nel file HTML.',
+foot:'Dati: adsb.lol (rete ADS-B comunitaria, ODbL 1.0) tramite raccoglitore centrale · Mappa: Esri, contributori OpenStreetMap · Leaflet. Dati non garantiti completi; destinazione e itinerario non vengono trasmessi, il percorso disegnato consiste solo di posizioni ricevute. Tempo di volo osservato = somma dei tratti ricevuti, non durata dell’intervento. Sostitutivi e impostazioni salvati solo localmente.',
+ago:s=>s+' fa',rec:'record'}};
+const qs=new URLSearchParams(location.search);
+let lang=(qs.get('lang')||localStorage.getItem('heliLang'))==='it'?'it':'de';
+let dark=qs.get('theme')?qs.get('theme')==='dark':localStorage.getItem('heliTheme')==='dark';
+let stunden=+localStorage.getItem('heliHours')||3;if(![1,3,12].includes(stunden))stunden=3;
+let extra=[];try{extra=JSON.parse(localStorage.getItem('heliExtras')||'[]').filter(a=>a&&/^[0-9a-f]{6}$/i.test(a.hex)&&/^[A-Z0-9-]{3,12}$/i.test(a.reg)).map(a=>({name:a.reg,reg:a.reg,hex:a.hex.toLowerCase(),extra:true})).slice(0,30)}catch{}
+let endpoint=qs.get('daten')||localStorage.getItem('heliEndpoint')||DEFAULT_DATA,data=null,loadOk=false,fetching=false,lastErr=null,fokus=null,ersterFit=true;
+const t=k=>T[lang][k],loc=()=>lang==='de'?'de-DE':'it-IT';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const nf=(v,d=0)=>Number(v).toLocaleString(loc(),{maximumFractionDigits:d,minimumFractionDigits:d});
+const uhr=s=>s?new Date(s*1000).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'}):'–';
+const datum=s=>s?new Date(s*1000).toLocaleString(loc(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
+const alter=s=>{if(!Number.isFinite(s))return'–';s=Math.max(0,Math.round(s));return t('ago')(s<120?s+' s':s<7200?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':Math.round(s/86400)+' d')};
+const jetzt=()=>Date.now()/1000;
+const rad=x=>x*Math.PI/180;
+function dist(a,b){const R=6371,dl=rad(b[0]-a[0]),dn=rad(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function peil(a,b){const y=Math.sin(rad(b[1]-a[1]))*Math.cos(rad(b[0])),x=Math.cos(rad(a[0]))*Math.sin(rad(b[0]))-Math.sin(rad(a[0]))*Math.cos(rad(b[0]))*Math.cos(rad(b[1]-a[1]));return(Math.atan2(y,x)*180/Math.PI+360)%360}
+const himmel=g=>(lang==='de'?['N','NO','O','SO','S','SW','W','NW']:['N','NE','E','SE','S','SO','O','NO'])[Math.round(g/45)%8];
+function fleet(){const base=(data&&data.maschinen)||[],central=(data&&data.ersatz)||[];const seen=new Set();return base.concat(central,extra).filter(a=>{const h=a.hex.toLowerCase();if(seen.has(h))return false;seen.add(h);return true}).map((a,i)=>({...a,hex:a.hex.toLowerCase(),farbe:FARBEN[i%FARBEN.length]}))}
+function zustand(hex){if(!data)return{art:'aus'};const pr=(data.kennzeichen_pruefung||[]).find(p=>p.hex===hex);const cur=(data.aktuell||[]).find(s=>s.hex===hex);const s=cur||(data.zuletzt||{})[hex];if(pr)return{art:'warn',s,pr};if(!s)return{art:'aus'};const ref=data.erzeugt,frisch=!!cur&&ref-(s.kontakt||0)<=FRESH_S;const posFrisch=frisch&&s.lat!=null&&s.position_zeit&&ref-s.position_zeit<=FRESH_S;return{art:frisch?(posFrisch?'live':'livenopos'):'alt',s,posFrisch,frisch}}
+function spur(hex){const p=((data&&data.spuren&&data.spuren[hex])||[]);const grenze=(data?data.erzeugt:jetzt())-stunden*3600;return p.filter(x=>x[0]>=grenze)}
+function abschnitte(p){const out=[];let cur=[];for(const x of p){if(cur.length&&x[0]-cur[cur.length-1][0]>GAP_S){out.push(cur);cur=[]}cur.push(x)}if(cur.length)out.push(cur);return out}
+function flugzeit(hex){const p=(data&&data.spuren&&data.spuren[hex])||[];const heute=new Date();heute.setHours(0,0,0,0);const ab=heute/1000;let s=0;for(const seg of abschnitte(p.filter(x=>x[0]>=ab)))for(let i=1;i<seg.length;i++)if(seg[i][3]!=null||seg[i-1][3]!=null)s+=seg[i][0]-seg[i-1][0];return s}
+function werte(s){return{alt:s.boden?null:Number.isFinite(s.hoehe_ft)?s.hoehe_ft*0.3048:null,spd:Number.isFinite(s.gs_kt)?s.gs_kt*1.852:null,crs:Number.isFinite(s.kurs)?s.kurs:null,vs:Number.isFinite(s.rate_ftmin)?s.rate_ftmin*0.3048:null}}
+const quelleTxt=q=>q&&q.startsWith('adsb')?t('srcA'):q==='mlat'?t('srcM'):q==='mode_s'?t('srcS'):(q||'–');
+function kompass(kurs,farbe,aktiv){const k=Number.isFinite(kurs);let ticks='';for(let i=0;i<360;i+=30)ticks+=`<line x1="0" y1="-25" x2="0" y2="${i%90?-22:-20}" stroke="var(--rand2)" stroke-width="${i%90?1:1.6}" transform="rotate(${i})"/>`;
+ return`<svg class="kompass" viewBox="-29 -29 58 58" aria-label="${t('crs')} ${k?Math.round(kurs)+'°':'–'}"><circle r="26" fill="var(--fl2)" stroke="var(--rand)"/>${ticks}<text y="-12" text-anchor="middle" font-size="8" font-weight="700" fill="var(--tx3)">N</text>${k?`<g transform="rotate(${kurs})"><path d="M0,-21 L6,6 L0,2 L-6,6 Z" fill="${aktiv?farbe:'var(--grau)'}"/></g>`:'<circle r="3" fill="var(--grau)"/>'}<text y="21" text-anchor="middle" font-size="8.5" font-weight="650" fill="var(--tx2)">${k?Math.round(kurs)+'°':'–'}</text></svg>`}
+function sparkline(p,idx,farbe,faktor,einheit){const pts=idx===3?p:p.filter(x=>x[idx]!=null);if(pts.length<2)return`<svg viewBox="0 0 100 46" preserveAspectRatio="none"><line x1="0" y1="40" x2="100" y2="40" stroke="var(--grid)"/></svg><figcaption><span>–</span><span></span><span></span></figcaption>`;
+ const v=x=>x[idx]==null?0:x[idx]*faktor;const t0=pts[0][0],t1=pts[pts.length-1][0],vals=pts.map(v);const mx=Math.max(...vals,1),mn=Math.min(...vals,0);const X=x=>((x-t0)/Math.max(1,t1-t0))*100,Y=w=>40-(w-mn)/Math.max(1e-6,mx-mn)*34;
+ let d='',area='';for(const seg of abschnitte(pts)){const s=seg.map(x=>`${X(x[0]).toFixed(1)},${Y(v(x)).toFixed(1)}`);d+='M'+s.join(' L');area+=`M${X(seg[0][0]).toFixed(1)},40 L`+s.join(' L')+` L${X(seg[seg.length-1][0]).toFixed(1)},40 Z`}
+ return`<svg viewBox="0 0 100 46" preserveAspectRatio="none"><line x1="0" y1="40" x2="100" y2="40" stroke="var(--grid)"/><path d="${area}" fill="${farbe}" opacity=".14"/><path d="${d}" fill="none" stroke="${farbe}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><figcaption><span>${uhr(t0)}</span><span>max ${nf(mx)} ${einheit}</span><span>${uhr(t1)}</span></figcaption>`}
+function heliSvg(farbe,fliegt){return`<svg viewBox="-24 -24 48 48"><g transform="translate(0,1) scale(1.35)" stroke="#1d1d1b" stroke-width=".7" stroke-linejoin="round"><path d="M-1.2,4.5 L-1.2,14 L1.2,14 L1.2,4.5 Z" fill="${farbe}"/><rect x="-4.2" y="12.6" width="8.4" height="2" rx="1" fill="${farbe}"/><path d="M0,-9.5 C4.4,-9.5 5.2,-4 5,0 C4.8,4 3.2,6.5 0,6.5 C-3.2,6.5 -4.8,4 -5,0 C-5.2,-4 -4.4,-9.5 0,-9.5 Z" fill="${farbe}"/><path d="M0,-8.7 C2.9,-8.7 3.7,-5.6 3.5,-4 L-3.5,-4 C-3.7,-5.6 -2.9,-8.7 0,-8.7 Z" fill="#cfe6ff" stroke-width=".4"/></g>
+<g class="rotor">${fliegt?'<animateTransform attributeName="transform" type="rotate" from="0 0 -2" to="360 0 -2" dur="0.24s" repeatCount="indefinite"/>':''}<circle cx="0" cy="-2" r="21" fill="#fff" opacity="${fliegt?.16:.06}"/><g stroke="#1d1d1b" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"><line x1="0" y1="-2" x2="0" y2="-23"/><line x1="0" y1="-2" x2="21" y2="-2"/><line x1="0" y1="-2" x2="0" y2="19"/><line x1="0" y1="-2" x2="-21" y2="-2"/></g><circle cx="0" cy="-2" r="2.2" fill="#fff" stroke="#1d1d1b" stroke-width=".8"/></g></svg>`}
+function heliIcon(name,farbe,kurs,fliegt,deckkraft,klein){return L.divIcon({className:'',iconSize:klein?[30,30]:[52,52],iconAnchor:klein?[15,15]:[26,26],popupAnchor:[0,-18],
+ html:`<div class="heli ${fliegt?'fliegt':''} ${klein?'klein':''}" style="opacity:${deckkraft}"><div class="rumpf" style="transform:rotate(${Number.isFinite(kurs)?kurs:0}deg)">${heliSvg(farbe,fliegt)}</div><div class="name">${safe(name)}</div></div>`})}
+let map=null,routen=null,marker=null,basen=null,kachelHell=null,kachelDunkel=null,schatten=null,markerByHex=new Map();
+if(window.L){map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5}).fitBounds(SUEDTIROL);
+ kachelHell=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Tiles © Esri · © OpenStreetMap · ADS-B: adsb.lol (ODbL)'});
+ kachelDunkel=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles © Esri · © OpenStreetMap · ADS-B: adsb.lol (ODbL)'}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade_Dark/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,opacity:.45}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,pane:'shadowPane'})]);
+ basen=L.layerGroup().addTo(map);routen=L.layerGroup().addTo(map);marker=L.layerGroup().addTo(map);
+ map.on('click',()=>{if(fokus){fokus=null;render()}})}
+function kacheln(){if(!map)return;[kachelHell,kachelDunkel].forEach(l=>map.hasLayer(l)&&map.removeLayer(l));(dark?kachelDunkel:kachelHell).addTo(map)}
+function route(p,farbe,aktiv,hervor){const n=p.length;if(!n)return;const tEnd=p[n-1][0],tAnf=p[0][0];
+ for(const seg of abschnitte(p)){if(seg.length<2)continue;let lauf=0;
+  for(let i=1;i<seg.length;i++){const a=seg[i-1],b=seg[i];const frac=(b[0]-tAnf)/Math.max(1,tEnd-tAnf);
+   L.polyline([[a[1],a[2]],[b[1],b[2]]],{color:farbe,weight:hervor?5:3.5,opacity:(aktiv?.35:.2)+frac*(aktiv?.6:.35),lineCap:'round',interactive:false}).addTo(routen);
+   lauf+=dist([a[1],a[2]],[b[1],b[2]]);if(lauf>=4){lauf=0;const g=peil([a[1],a[2]],[b[1],b[2]]);
+    L.marker([(a[1]+b[1])/2,(a[2]+b[2])/2],{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[12,12],iconAnchor:[6,6],html:`<svg width="12" height="12" viewBox="-6 -6 12 12" style="transform:rotate(${g}deg)"><path d="M0,-5 L4,3 L0,1 L-4,3 Z" fill="${farbe}" stroke="#fff" stroke-width=".8"/></svg>`})}).addTo(routen)}}}
+ const s0=p[0];L.circleMarker([s0[1],s0[2]],{radius:4,color:'#fff',weight:1.5,fillColor:farbe,fillOpacity:1}).bindTooltip(uhr(s0[0])).addTo(routen)}
+function zeichneKarte(list){if(!map)return;routen.clearLayers();marker.clearLayers();basen.clearLayers();markerByHex.clear();
+ const gesehen=new Set();
+ const basisFl=data?data.maschinen.concat(data.ersatz||[]).filter(a=>a.lat!=null):[];
+ for(const a of basisFl){const k=a.lat+','+a.lon;if(gesehen.has(k))continue;gesehen.add(k);const namen=basisFl.filter(b=>b.lat+','+b.lon===k).map(b=>b.name).join(' / ');
+  L.circleMarker([a.lat,a.lon],{radius:4,color:css('--tx3'),weight:1.2,fillColor:css('--fl'),fillOpacity:1}).bindTooltip(`${safe(a.base)} – ${safe(namen)}`).bindPopup(()=>basisPopup(a.base,namen)).addTo(basen)}
+ for(const k of KH){const g=k.p===KH_MERAN?20:16,n=t('khs')+' '+k[lang];L.marker(k.p,{title:n,alt:n,zIndexOffset:100,icon:L.divIcon({className:'',iconSize:[g,g],html:`<svg class="khsym" width="${g}" height="${g}" viewBox="0 0 22 22"><rect x="1" y="1" width="20" height="20" rx="5" fill="#d03b3b" stroke="#fff" stroke-width="1.5"/><path d="M9 5h4v4h4v4h-4v4H9v-4H5V9h4z" fill="#fff"/></svg>`})}).bindPopup(()=>katPopup(k.de,`<b>${safe(n)}</b>`)).addTo(basen)}
+ for(const k of KH_NACHBAR){const n=t('khs')+' '+k[lang],r=REGION[k.r][lang==='it'?1:0];L.marker(k.p,{title:n+' · '+r,alt:n,zIndexOffset:50,icon:L.divIcon({className:'',iconSize:[15,15],html:'<svg class="khnachbar" width="15" height="15" viewBox="0 0 22 22"><rect x="1.5" y="1.5" width="19" height="19" rx="5" fill="#fff" stroke="#d03b3b" stroke-width="2.4"/><path d="M9.2 5.5h3.6v3.7h3.7v3.6h-3.7v3.7H9.2v-3.7H5.5V9.2h3.7z" fill="#d03b3b"/></svg>'})}).bindPopup(()=>katPopup(k.de,`<b>${safe(n)}</b><br>${safe(r)}`)).addTo(basen)}
+ for(const a of list){const z=zustand(a.hex);if(!z.s||z.art==='warn')continue;const farbe=css(a.farbe);route(spur(a.hex),farbe,z.posFrisch,fokus===a.hex);
+  if(z.s.lat!=null&&(!stumm(z)||offen.has(a.hex))){const w=werte(z.s);const fliegt=z.posFrisch&&!z.s.boden&&(w.spd||0)>15;const m=L.marker([z.s.lat,z.s.lon],{icon:heliIcon(a.name,farbe,w.crs,fliegt,z.posFrisch?1:.55,false),zIndexOffset:1000}).addTo(marker);
+   m.bindPopup(popup(a.name+' · '+a.reg,z.s));m.on('click',()=>{fokus=a.hex;markiere()});markerByHex.set(a.hex,m)}}
+ const known=new Set(list.map(a=>a.hex));for(const s of (data&&data.aktuell)||[]){if(known.has(s.hex)||s.lat==null)continue;if(!$('showOthers').checked&&fokus!==s.hex)continue;const w=werte(s);const f=fokus===s.hex;const farbe=f?css('--akzent'):css('--grau');
+  route(spur(s.hex),farbe,f,f);const fliegt=!s.boden&&(w.spd||0)>15&&data.erzeugt-(s.position_zeit||0)<=FRESH_S;
+  const m=L.marker([s.lat,s.lon],{icon:heliIcon(s.reg||s.rufzeichen||s.hex.toUpperCase(),farbe,w.crs,fliegt,f?1:.8,true),zIndexOffset:f?1100:500}).addTo(marker);m.bindPopup(popup((s.reg||s.hex.toUpperCase())+(s.typ?' · '+s.typ:''),s));m.on('click',()=>{fokus=s.hex;markiere()});markerByHex.set(s.hex,m)}}
+function popup(titel,s){const w=werte(s);return`<b>${safe(titel)}</b><br>${s.rufzeichen?safe(s.rufzeichen)+' · ':''}${quelleTxt(s.quelle_art)}<br>${t('alt')}: ${w.alt==null?(s.boden?t('ground'):'–'):nf(w.alt)+' m'} · ${t('spd')}: ${w.spd==null?'–':nf(w.spd)+' km/h'}<br>${t('crs')}: ${w.crs==null?'–':Math.round(w.crs)+'° '+himmel(w.crs)} · ${t('vs')}: ${w.vs==null?'–':nf(w.vs)+' m/min'}<br>${t('kh')}: ${s.lat!=null?nf(dist(KH_MERAN,[s.lat,s.lon]),1)+' km':'–'}<br><span style="color:var(--tx3)">${datum(s.position_zeit||s.kontakt)} (${alter(jetzt()-(s.position_zeit||s.kontakt))})</span>`}
+const offen=new Set(); // von Hand aufgeklappte Kacheln
+const stumm=z=>z.art==='aus'?!!data:z.art==='alt'&&data.erzeugt-(z.s.kontakt||0)>ZU_S; // laenger als 1,5 h kein Signal
+function kachel(a){const z=zustand(a.hex),s=z.s,farbe=css(a.farbe),klappbar=!a.detail&&stumm(z);if(!klappbar)offen.delete(a.hex);const zu=klappbar&&!offen.has(a.hex);const el=document.createElement('article');el.className='fz'+(zu?' zu':z.art==='aus'?' leer':'')+(fokus===a.hex?' fokus':'');el.style.setProperty('--farbe',farbe);el.tabIndex=0;el.dataset.hex=a.hex;
+ const st=z.art==='live'?`<span class="status live">${t('sLive')}</span>`:z.art==='livenopos'?`<span class="status live">${t('sLiveNoPos')}</span>`:z.art==='alt'?`<span class="status alt">${t('sOld')} ${alter(data.erzeugt-s.kontakt)}</span>`:z.art==='warn'?`<span class="status warn">⚠ ${t('sCheck')}</span>`:`<span class="status aus">${t('sNone')}</span>`;
+ const fotos=(a.fotos||[]).filter(Boolean);let h='';if(a.detail)h+=`<div class="detailtitel">${t('detail')}</div>`;
+ let mini='';if(fotos.length){const i=(Math.floor(Date.now()/POLL_MS)+[...a.hex].reduce((x,c)=>x+c.charCodeAt(0),0))%fotos.length;const f=fotos[i];const url=typeof f==='string'?f:f.datei;const cr=typeof f==='string'?'':(f.credit||'');if(zu)mini=`<div class="mini" role="img" aria-label="${safe(a.name)}" style="background-image:url('${safe(/^https?:/.test(url)?url:FOTO_BASE+url)}')"></div>`;else h+=`<div class="foto" role="img" aria-label="${safe(a.name)}" style="background-image:url('${safe(/^https?:/.test(url)?url:FOTO_BASE+url)}')">${cr?`<span class="credit">© ${safe(cr)}</span>`:''}${fotos.length>1?`<span class="bildnr">${i+1}/${fotos.length}</span>`:''}</div>`}
+ h+=`<div class="fz-kopf">${mini}<div><h3>${safe(a.name)}</h3><div class="reg">${safe(a.reg)} · ${a.hex.toUpperCase()}${a.base?' · '+t('base')+' '+safe(a.base):''}</div>${a.rolle?`<div class="reg">${safe(a.rolle[lang]||a.rolle.de)}</div>`:''}</div>${st}${a.detail?`<button class="schliessen" type="button" aria-label="${t('close')}" title="${t('close')}">×</button>`:''}${klappbar?`<button class="klappen" type="button" aria-expanded="${!zu}" aria-label="${t(zu?'auf':'zu')}" title="${t(zu?'auf':'zu')}">${zu?'▸':'▾'}</button>`:''}</div>`;
+ if(zu);else if(z.art==='warn')h+=`<div class="warnung">⚠ ${safe(t('mismatch').replace('{g}',z.pr.gemeldet).replace('{t}',z.pr.typ||'?').replace('{e}',z.pr.erwartet))}</div>`;
+ else if(!s)h+=`<div class="zeile">${t('none')}</div>`;
+ else{const w=werte(s),aktiv=z.frisch,p=spur(a.hex),vsTxt=w.vs==null?'–':(w.vs>30?'▲ ':w.vs<-30?'▼ ':'')+nf(Math.abs(w.vs))+'<small>m/min</small>';
+  h+=`<div class="werte">${kompass(w.crs,farbe,aktiv)}<div class="wert"><div class="k">${t('alt')}</div><div class="v">${w.alt==null?(s.boden?t('ground'):'–'):nf(w.alt)+'<small>m</small>'}</div></div><div class="wert"><div class="k">${t('spd')}</div><div class="v">${w.spd==null?'–':nf(w.spd)+'<small>km/h</small>'}</div></div><div class="wert"><div class="k">${t('vs')}</div><div class="v">${vsTxt}</div></div>
+  <div class="wert"><div class="k">${t('crs')}</div><div class="v">${w.crs==null?'–':himmel(w.crs)}</div></div><div class="wert"><div class="k">${t('sq')}</div><div class="v" style="${['7700','7600','7500'].includes(s.squawk)?'color:var(--rot)':''}">${safe(s.squawk||'–')}</div></div><div class="wert"><div class="k">${t('kh')}</div><div class="v">${s.lat!=null?nf(dist(KH_MERAN,[s.lat,s.lon]),1)+'<small>km</small>':'–'}</div></div></div>`;
+  h+=`<div class="spark"><figure>${sparkline(p,3,farbe,0.3048,'m')}<figcaption style="justify-content:center">${t('altP')} (${stunden} h)</figcaption></figure><figure>${sparkline(p,4,farbe,1.852,'km/h')}<figcaption style="justify-content:center">${t('spdP')} (${stunden} h)</figcaption></figure></div>`;
+  const ft=flugzeit(a.hex),bd=a.lat!=null&&s.lat!=null?dist([a.lat,a.lon],[s.lat,s.lon]):null;
+  h+=`<div class="zeile"><span><b>${t('src')}:</b> ${quelleTxt(s.quelle_art)}</span>${s.rufzeichen?`<span><b>${t('call')}:</b> ${safe(s.rufzeichen)}</span>`:''}${s.typ?`<span><b>${t('type')}:</b> ${safe(s.typ)}</span>`:''}<span><b>${t('airtime')}:</b> ${ft?Math.round(ft/60)+' min':'–'}</span>${bd!=null?`<span><b>${t('base')}:</b> ${nf(bd,1)} km ${himmel(peil([a.lat,a.lon],[s.lat,s.lon]))}</span>`:''}<span><b>${t('last')}:</b> ${s.lat!=null?datum(s.position_zeit):t('nopos')}</span></div>`;
+  const ag=jetzt()-s.kontakt;h+=`<div class="empfang" title="${alter(ag)}"><i style="width:${Math.max(4,100-Math.min(100,ag/9))}%;background:${aktiv?'var(--ok)':'var(--gelb)'}"></i></div>`}
+ el.innerHTML=h;
+ const kl=el.querySelector('.klappen');if(kl){kl.addEventListener('click',ev=>{ev.stopPropagation();zu?offen.add(a.hex):offen.delete(a.hex);render()});kl.addEventListener('keydown',ev=>ev.stopPropagation())}
+ if(a.detail){el.classList.add('detail');el.querySelector('.schliessen').addEventListener('click',ev=>{ev.stopPropagation();fokus=null;render()})}
+ if(a.extra){const b=document.createElement('button');b.type='button';b.className='entfernen';b.textContent=t('remove');b.addEventListener('click',ev=>{ev.stopPropagation();extra=extra.filter(x=>x.hex!==a.hex);speichereExtra();render();meldung(t('deleted'),'ok')});el.appendChild(b)}
+ el.addEventListener('click',()=>zeige(a.hex));el.addEventListener('keydown',e=>{if(e.key==='Enter')zeige(a.hex)});return el}
+function markiere(){document.querySelectorAll('.fz').forEach(e=>e.classList.toggle('fokus',e.dataset.hex===fokus));document.querySelectorAll('#othersBody tr').forEach(e=>e.classList.toggle('fokus',e.dataset.hex===fokus))}
+function zeige(hex){fokus=hex;offen.add(hex);render();const m=markerByHex.get(hex);if(map&&m){$('map').scrollIntoView({behavior:'smooth',block:'center'});map.flyTo(m.getLatLng(),Math.max(map.getZoom(),11),{duration:.8});setTimeout(()=>m.openPopup(),850)}}
+function render(karte=true){const list=fleet();$('fleet').innerHTML='';
+ const zs=list.map(a=>zustand(a.hex));const live=zs.filter(z=>z.art==='live'||z.art==='livenopos').length;const luft=zs.filter(z=>z.frisch&&z.s&&!z.s.boden&&(werte(z.s).spd||0)>15);
+ list.map((a,i)=>({a,z:zs[i]})).sort((x,y)=>rang(x.z)-rang(y.z)).forEach(({a})=>$('fleet').appendChild(kachel(a)));
+ const known=new Set(list.map(a=>a.hex));const others=((data&&data.aktuell)||[]).filter(s=>!known.has(s.hex));
+ const fo=others.find(s=>s.hex===fokus);if(fo){const k=kachel({name:fo.reg||fo.rufzeichen||fo.hex.toUpperCase(),reg:fo.reg||'–',hex:fo.hex,farbe:'--akzent',detail:true});$('fleet').prepend(k);$('fleet').scrollTop=0}
+ $('othersBody').innerHTML=others.length?others.map(s=>{const w=werte(s);return`<tr data-hex="${s.hex}" class="${fokus===s.hex?'fokus':''}"><td><b>${safe(s.reg||s.hex.toUpperCase())}</b></td><td>${safe(s.typ||'–')}</td><td>${safe(s.rufzeichen||'–')}</td><td>${w.alt==null?(s.boden?t('ground'):'–'):nf(w.alt)+' m'}</td><td>${w.spd==null?'–':nf(w.spd)+' km/h'}</td><td>${s.lat!=null?nf(dist(KH_MERAN,[s.lat,s.lon]),1)+' km':'–'}</td><td>${alter(jetzt()-s.kontakt)}</td><td class="zeigen">${s.lat!=null?t('show'):''}</td></tr>`}).join(''):`<tr><td colspan="8" style="color:var(--tx3)">${data?t('noOthers'):'–'}</td></tr>`;
+ $('othersBody').querySelectorAll('tr[data-hex]').forEach(tr=>tr.addEventListener('click',()=>zeige(tr.dataset.hex)));
+ $('vMon').textContent=list.length;$('vLive').textContent=loadOk?live:'–';$('vAir').textContent=loadOk?luft.length:'–';$('cAir').textContent=loadOk?luft.filter(z=>z.posFrisch).length+' '+t('airC'):t('airC');$('vOther').textContent=loadOk?others.length:'–';
+ $('vStand').textContent=data?uhr(data.erzeugt):'–';$('cStand').textContent=data?alter(jetzt()-data.erzeugt)+' · '+t('standC'):t('standC');
+ $('kopfStand').innerHTML=data?`${t('stand')}: <b>${datum(data.erzeugt)}</b><br>${safe(data.quelle||'')}`:'';
+ if(karte)zeichneKarte(list);
+ if(ersterFit&&map&&data){ersterFit=false;map.fitBounds(SUEDTIROL)}
+ statusZeile()}
+const rang=z=>({live:0,livenopos:1,alt:2,warn:3,aus:4})[z.art];
+function meldung(s,k=''){$('status').textContent=s;$('status').className='meldung '+k}
+function statusZeile(){if(fetching)return meldung(t('checking'));if(!loadOk)return meldung(t('failed')+(lastErr?' ('+lastErr+')':'')+'. '+t('blocked'),'fehler');
+ const ag=jetzt()-data.erzeugt;if(ag>DATA_STALE_S)return meldung(t('dataStale')+' ('+alter(ag)+')','fehler');if(!data.abfrage_ok)return meldung(t('srcFail')+': '+(data.fehler||'?')+'. '+t('blocked'),'warn');
+ meldung(t('success')+' · '+datum(data.erzeugt)+' · '+(data.aktuell||[]).length+' '+t('rec')+' · '+data.quelle,'ok')}
+function localize(){document.documentElement.lang=lang;document.documentElement.dataset.theme=dark?'dark':'light';
+ const m={dept:'dept',title:'title',kMon:'mon',cMon:'monC',kLive:'live',cLive:'liveC',kAir:'air',kOther:'other',cOther:'otherC',kStand:'stand',hMap:'map',lOthers:'others',lCam:'cams',lgW:'lgW',lgN:'lgN',lWind:'wind',fit:'fit',lg1:'lg1',lg2:'lg2',lg3:'lg3',addToggle:'add',lReg:'reg',lHex:'hex',formHint:'hint',save:'save',cancelAdd:'cancel',hOthers:'hOthers',tReg:'tReg',tTyp:'tTyp',tCall:'tCall',tAlt:'tAlt',tSpd:'tSpd',tDist:'tDist',tCon:'tCon',hSet:'settings',lApi:'api',apply:'apply',apihint:'apihint',foot:'foot',bHell:'light',bDunkel:'dark'};
+ for(const[id,k]of Object.entries(m))$(id).textContent=t(k);$('notice').innerHTML=t('notice');document.title=t('title')+' v0.9';
+ $('bDe').classList.toggle('an',lang==='de');$('bIt').classList.toggle('an',lang==='it');$('bHell').classList.toggle('an',!dark);$('bDunkel').classList.toggle('an',dark);
+ document.querySelectorAll('#segZeit button').forEach(b=>b.classList.toggle('an',+b.dataset.h===stunden));kacheln();render()}
+async function refresh(){if(fetching)return;fetching=true;statusZeile();
+ try{const u=new URL(endpoint,location.href);u.searchParams.set('t',Math.floor(Date.now()/60000));const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);let r;try{r=await fetch(u,{signal:ctl.signal,cache:'no-store',credentials:'same-origin'})}finally{clearTimeout(tm)}
+  if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(!j||!Number.isFinite(j.erzeugt)||!Array.isArray(j.aktuell))throw Error('JSON');data=j;loadOk=true;lastErr=null}
+ catch(e){loadOk=false;lastErr=e.name==='AbortError'?'Timeout':e.message}finally{fetching=false;render()}}
+const speichereExtra=()=>localStorage.setItem('heliExtras',JSON.stringify(extra.map(({reg,hex})=>({reg,hex}))));
+$('endpoint').value=endpoint;
+$('bDe').onclick=()=>{lang='de';localStorage.setItem('heliLang',lang);localize()};$('bIt').onclick=()=>{lang='it';localStorage.setItem('heliLang',lang);localize()};
+$('bHell').onclick=()=>{dark=false;localStorage.setItem('heliTheme','light');localize()};$('bDunkel').onclick=()=>{dark=true;localStorage.setItem('heliTheme','dark');localize()};
+document.querySelectorAll('#segZeit button').forEach(b=>b.onclick=()=>{stunden=+b.dataset.h;localStorage.setItem('heliHours',stunden);localize()});
+$('showOthers').onchange=render;for(const[id,k]of[['showCam','heliCam'],['showWind','heliWind']]){$(id).checked=localStorage.getItem(k)!=='0';$(id).onchange=()=>{localStorage.setItem(k,$(id).checked?'1':'0');wetterKarte()}}
+$('fit').onclick=()=>{if(!map)return;fokus=null;render();const pts=[];marker.eachLayer(l=>l.getLatLng&&pts.push(l.getLatLng()));routen.eachLayer(l=>l.getLatLngs&&pts.push(...l.getLatLngs()));if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:12});else map.fitBounds(SUEDTIROL)};
+$('apply').onclick=()=>{try{const v=$('endpoint').value.trim()||DEFAULT_DATA;new URL(v,location.href);endpoint=v;if(v===DEFAULT_DATA)localStorage.removeItem('heliEndpoint');else localStorage.setItem('heliEndpoint',v);refresh()}catch{meldung('Invalid URL','fehler')}};
+$('addToggle').onclick=()=>{$('addForm').hidden=!$('addForm').hidden};$('cancelAdd').onclick=()=>{$('addForm').hidden=true};
+$('addForm').addEventListener('submit',ev=>{ev.preventDefault();const reg=$('reg').value.trim().toUpperCase().replace(/\s/g,''),hexIn=$('hex').value.trim().toLowerCase();
+ if(!/^[A-Z0-9-]{3,12}$/.test(reg)||hexIn&&!/^[a-f0-9]{6}$/.test(hexIn))return meldung(t('invalid'),'fehler');
+ let hex=hexIn;if(!hex){const norm=x=>String(x||'').toUpperCase().replace(/-/g,'');const pool=((data&&data.aktuell)||[]).concat(Object.values((data&&data.zuletzt)||{}));const m=pool.find(s=>norm(s.reg)===norm(reg));hex=m&&m.hex;if(!hex)return meldung(t('lookupFail'),'fehler')}
+ if(fleet().some(a=>a.reg.toUpperCase()===reg||a.hex===hex))return meldung(t('duplicate'),'fehler');if(extra.length>=30)return meldung('Max. 30','fehler');
+ extra.push({name:reg,reg,hex,extra:true});speichereExtra();$('reg').value='';$('hex').value='';$('addForm').hidden=true;render();meldung(t('added')+': '+reg+' ('+hex.toUpperCase()+')','ok')});
+let gal={liste:[],i:0,timer:null,pause:false,sig:''};
+function galerie(){const raw=((data&&data.galerie)||[]).filter(g=>g&&g.datei&&!/\.(mp4|webm|mov|m4v)$/i.test(g.datei));const sig=JSON.stringify(raw)+lang;if(sig===gal.sig)return;gal.sig=sig;
+ $('galerieBox').hidden=!raw.length;$('hGal').textContent=t('gal');$('nGal').textContent=raw.length+' '+t('fotos');if(!raw.length)return;
+ gal.liste=raw.slice().sort(()=>Math.random()-.5);gal.i=0;const url=f=>/^https?:/.test(f)?f:FOTO_BASE+f;const box=$('show');
+ box.innerHTML=gal.liste.map((g,i)=>{const titel=lang==='it'&&g.titel_it?g.titel_it:(g.titel||'');const med=`<img loading="lazy" alt="${safe(titel)}" src="${safe(url(g.datei))}">`;return`<div class="folie" data-i="${i}">${med}${titel||g.credit?`<div class="text">${titel?`<b>${safe(titel)}</b>`:''}${g.credit?`<span>© ${safe(g.credit)}</span>`:''}</div>`:''}</div>`}).join('')+
+ (gal.liste.length>1?`<button class="nav zurueck" aria-label="${t('prev')}">‹</button><button class="nav vor" aria-label="${t('next')}">›</button><button class="pause"></button><div class="punkte">${gal.liste.length<=20?gal.liste.map((_,i)=>`<button aria-label="${i+1}" data-i="${i}"></button>`).join(''):''}</div>`:'');
+ if(gal.liste.length>1){box.querySelector('.zurueck').onclick=()=>folie(gal.i-1,true);box.querySelector('.vor').onclick=()=>folie(gal.i+1,true);box.querySelectorAll('.punkte button').forEach(b=>b.onclick=()=>folie(+b.dataset.i,true));box.querySelector('.pause').onclick=()=>{gal.pause=!gal.pause;folie(gal.i)}}
+ folie(0)}
+function folie(n,hand){const box=$('show'),fs=box.querySelectorAll('.folie');if(!fs.length)return;gal.i=(n+fs.length)%fs.length;clearTimeout(gal.timer);
+ fs.forEach((f,i)=>f.classList.toggle('an',i===gal.i));
+ box.querySelectorAll('.punkte button').forEach((b,i)=>b.classList.toggle('an',i===gal.i));const pb=box.querySelector('.pause');if(pb)pb.textContent=gal.pause?t('play'):t('pause');
+ if(gal.pause||fs.length<2||!$('galerieBox').open)return;gal.timer=setTimeout(()=>folie(gal.i+1),8000)}
+$('galerieBox').addEventListener('toggle',()=>folie(gal.i)); // Diashow laeuft nur aufgeklappt
+const altRender=render;render=function(k){altRender(k);galerie()};
+// ---- Flugwetter: METAR/TAF, Windstationen, Webcams (wetter.json vom Sammler) ----
+const WETTER_URL=qs.get('wetter')||'https://raw.githubusercontent.com/acwildride/sar-me/flugrettung-daten/wetter.json';
+let wetter=null,camLage=null,windLage=null;
+if(map){windLage=L.layerGroup().addTo(map);camLage=L.layerGroup().addTo(map)}
+const WX={de:{DZ:'Nieselregen',RA:'Regen',SN:'Schnee',SG:'Schneegriesel',PL:'Eiskörner',GR:'Hagel',GS:'Graupel',RASN:'Schneeregen',SNRA:'Schneeregen',BR:'feuchter Dunst',FG:'Nebel',HZ:'trockener Dunst',TS:'Gewitter',TSRA:'Gewitter mit Regen',SHRA:'Regenschauer',SHSN:'Schneeschauer',FZRA:'gefrierender Regen',FZDZ:'gefrierender Niesel',FZFG:'gefrierender Nebel',MIFG:'Bodennebel',BCFG:'Nebelschwaden',VCSH:'Schauer in der Nähe',VCTS:'Gewitter in der Nähe'},it:{DZ:'pioviggine',RA:'pioggia',SN:'neve',SG:'neve granulosa',PL:'gelicidio',GR:'grandine',GS:'neve tonda',RASN:'pioggia e neve',SNRA:'pioggia e neve',BR:'foschia',FG:'nebbia',HZ:'caligine',TS:'temporale',TSRA:'temporale con pioggia',SHRA:'rovesci di pioggia',SHSN:'rovesci di neve',FZRA:'pioggia congelante',FZDZ:'pioviggine congelante',FZFG:'nebbia congelante',MIFG:'nebbia bassa',BCFG:'banchi di nebbia',VCSH:'rovesci in vicinanza',VCTS:'temporale in vicinanza'}};
+const WOLKE={de:{FEW:'gering',SCT:'aufgelockert',BKN:'stark bewölkt',OVC:'bedeckt',VV:'Himmel nicht erkennbar'},it:{FEW:'poche',SCT:'sparse',BKN:'molto nuvoloso',OVC:'coperto',VV:'cielo invisibile'}};
+function wxText(w){return w.split(' ').map(x=>{const m=x.match(/^([+-]?)(.*)$/),n=WX[lang][m[2]]||m[2];return n+(m[1]==='+'?(lang==='it'?' (forte)':' (stark)'):m[1]==='-'?(lang==='it'?' (debole)':' (leicht)'):'')}).join(', ')}
+function wetterKachel(){const m=wetter&&wetter.metar,box=$('flugwetter');box.hidden=!m;if(!m)return;const alt=jetzt()-m.zeit>5400,off=box.querySelector('details')?.open;
+ const r=' '+m.roh.split(' RMK')[0]+' ',cavok=/ CAVOK /.test(r),sv=r.match(/KT (?:\d{3}V\d{3} )?(\d{4})(?:NDV)? /);const sicht=cavok||sv&&sv[1]==='9999'?'≥ 10 km':sv?(+sv[1]>=5000?nf(+sv[1]/1000)+' km':nf(+sv[1])+' m'):'–';
+ const wk=cavok?t('keineW'):(m.wolken||[]).filter(c=>c.ft!=null).map(c=>`${WOLKE[lang][c.art]||c.art} ${nf(Math.round(c.ft*.3048/10)*10)} m`).join(' · ');
+ const kmh=x=>nf(x*1.852),wd=!m.wind_kt?t('still'):`${m.wind_aus==='VRB'?t('wechselnd'):t('wAus')+' '+himmel(+m.wind_aus)+' ('+m.wind_aus+'°)'} ${kmh(m.wind_kt)} km/h${m.boe_kt?', '+t('boe')+' '+kmh(m.boe_kt)+' km/h':''}`;
+ const fw=(k,v)=>v?`<div class="fw"><span>${k}</span><b>${safe(v)}</b></div>`:'';
+ box.innerHTML=`<h2>${t('fw')}</h2><div class="fw${alt?' alt':''}">${t('fwZeit')} ${uhr(m.zeit)}${alt?' · '+t('veraltet'):''}</div>`+fw(t('wind'),wd)+fw(t('sicht'),sicht)+fw('',m.wetter&&wxText(m.wetter))+fw(t('wolken')+' '+t('ueber'),wk)+fw(t('tp'),m.temp!=null?`${nf(m.temp)} / ${nf(m.taupunkt)} °C`:'')+fw('QNH',m.qnh?nf(m.qnh).replace(/[.,\s]/g,'')+' hPa':'')+
+  `<details${off?' open':''}><summary>${t('roh')}</summary><code>${safe(m.roh)}</code>${m.taf?`<code>${safe(m.taf)}</code>`:''}</details><small>${t('fwHin')}</small>`}
+function wetterKarte(){if(!camLage)return;const W=wetter||{};$('chipCam').hidden=!(W.webcams||[]).length;$('chipWind').hidden=!(W.wind||[]).length;camLage.clearLayers();windLage.clearLayers();
+ const nahCam=w=>$('showCam').checked&&(W.webcams||[]).some(c=>Math.abs(c.lat-w.lat)<.05&&Math.abs(c.lon-w.lon)<.07); // Pfeil neben die Kamera ruecken
+ $('lgW').hidden=!$('showWind').checked||!(W.wind||[]).length;
+ if($('showWind').checked)for(const w of W.wind||[]){const ag=jetzt()-w.zeit;if(ag>10800)continue;const b=Math.max(w.boe||0,w.kmh||0),f=b>=60?'#c62828':b>=35?'#d98200':'#2b6f8f',ruhig=w.kmh<2||w.aus==null;
+  const sym=ruhig?`<circle r="4.5" fill="#fff" stroke="${f}" stroke-width="2.5"/>`:`<g transform="rotate(${w.aus+180})"><path d="M0,-11 L6.5,-1.5 L2,-1.5 L2,10 L-2,10 L-2,-1.5 L-6.5,-1.5 Z" fill="${f}" stroke="#fff" stroke-width="1.2"/></g>`;
+  L.marker([w.lat,w.lon],{zIndexOffset:-500,title:w.name,icon:L.divIcon({className:'',iconSize:[24,25],iconAnchor:[nahCam(w)?-6:12,8],html:`<div class="windp${ag>3600?' alt':''}"><svg viewBox="-12 -12 24 24">${sym}</svg>${nf(b)}</div>`})}).addTo(windLage)
+   .bindPopup(`<b>${safe(w.name)}</b> · ${nf(w.hoehe)} m<br>${t('wind')}: ${ruhig?t('still'):t('wAus')+' '+himmel(w.aus)+' '+nf(w.kmh)+' km/h'}<br>${t('boe')}: ${w.boe==null?'–':nf(w.boe)+' km/h'}${w.temp==null?'':`<br>${nf(w.temp,1)} °C`}<br><span style="color:#777">${datum(w.zeit)} (${alter(ag)})<br>${t('wQuelle')}</span>`)}
+ if($('showCam').checked)for(const c of W.webcams||[]){const frisch=c.ok&&c.stand&&jetzt()-c.stand<7200,name=lang==='it'&&c.name_it?c.name_it:c.name;
+  const m=L.marker([c.lat,c.lon],{zIndexOffset:-200,title:name,alt:'Webcam '+name,icon:L.divIcon({className:'camhuelle',iconSize:[24,24],html:`<div class="cam${c.region?' nachbar':''}${frisch?'':' alt'}"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3zM12 17.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z" fill-rule="evenodd"/></svg></div>`})}).addTo(camLage);
+  const inhalt=()=>{const d=document.createElement('div');d.className='campop';d.innerHTML=`<b>${safe(name)}</b>${c.hoehe?' · '+nf(c.hoehe)+' m':''}${c.region?' · '+safe(lang==='it'&&c.region_it?c.region_it:c.region):''}${c.bild&&c.ok?'<div class="bild"></div>':'<br>'}${frisch?'':`<div>⚠ ${t('camAlt')}</div>`}<a href="${safe(c.seite)}" target="_blank" rel="noopener noreferrer">${t(c.bild?'camLink':'camNur')} ↗</a> <span style="color:#777">© ${safe(c.betreiber)}</span><div class="cz" style="color:#777"></div>`;
+   if(c.stand)d.querySelector('.cz').textContent=t('camStand')+' '+datum(c.stand)+' ('+alter(jetzt()-c.stand)+')';
+   if(c.bild&&c.ok){const im=new Image();im.referrerPolicy='no-referrer';im.alt=name;im.onload=()=>{if(im.naturalWidth>im.naturalHeight*3)d.querySelector('.bild').classList.add('breit')};im.onerror=()=>{d.querySelector('.bild').remove();d.querySelector('.cz').textContent=t('camAlt')};im.src=c.bild+(c.bild.includes('?')?'&':'?')+'_='+Math.floor(Date.now()/300000);d.querySelector('.bild').appendChild(im)}
+   return d};
+  m.on('popupopen',e=>e.popup.setContent(inhalt())).bindPopup('',{minWidth:Math.min(380,$('map').clientWidth-70),maxWidth:Math.min(380,$('map').clientWidth-70)})}}
+const popupOffen=()=>{let o=false;for(const l of[camLage,windLage])l&&l.eachLayer(m=>{if(m.isPopupOpen())o=true});return o};
+async function wetterLaden(){try{const r=await fetch(WETTER_URL+(WETTER_URL.includes('?')?'&':'?')+'t='+Math.floor(Date.now()/60000),{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw 0;wetter=await r.json()}catch{}wetterKachel();if(!popupOffen())wetterKarte()}
+const altLocalize=localize;localize=function(){altLocalize();wetterKachel();wetterKarte()};
+// ---- Leistungskataloge der Krankenhaeuser: nur wo ?kataloge= angegeben ist (Hub). Interne Dokumente, oeffentlich nicht geladen. ----
+let kataloge=null;const katOffen=new Set();
+const katVon=ort=>kataloge&&kataloge.haeuser.find(h=>h.ort===ort);
+const kzHtml=h=>`<div class="kz">${h.kennzahlen.map(([k,v])=>`<span>${safe(k)} <b>${safe(v)}</b></span>`).join('')}</div>`;
+function katPopup(ort,titel){if(!kataloge)return titel;const h=katVon(ort),n=KH_NACHBAR.find(k=>k.de===ort),tel=n&&kataloge.telefon.nummern.find(x=>x[2]===n.r);const d=document.createElement('div');d.className='katpop';d.innerHTML=`${titel}${h?`<br>${safe(h.stufe)}${kzHtml(h)}`:''}${tel?`<div style="margin-top:6px">☎ ${safe(tel[0])}: ${telLink(tel[1])}</div>`:''}${kataloge.dokumente.filter(x=>x.ort===ort).map(x=>`<div style="margin-top:6px">📄 ${dokLink(x.pdf,x.titel)}</div>`).join('')}${h?`<button type="button" class="knopf">${t('katZeigen')} ↓</button>`:''}`;if(h)d.querySelector('button').onclick=()=>katZeige(ort);return d}
+const mailLink=m=>`<a href="mailto:${safe(m)}">${safe(m)}</a>`;
+function basisPopup(base,namen){const s=kataloge&&kataloge.stuetzpunkte.zeilen.find(x=>x[5]===base);return `<b>${safe(base)}</b><br>${safe(namen)}`+(s?`<div style="margin-top:6px">☎ ${telLink(s[1])}<br>${t('mobil')}: ${telLink(s[2])}<br>${t('satellit')}: ${telLink(s[3])}<br>${mailLink(s[4])}</div>`:'')}
+const PDF_BASE=(qs.get('kataloge')||'').replace(/[^/]*$/,'katalog/');
+const dokLink=(pdf,text)=>`<a href="${safe(PDF_BASE+pdf)}" target="_blank" rel="noopener">${safe(text)} ↗</a>`;
+const telLink=n=>`<a href="tel:${safe(n.replace(/^00/,'+').replace(/ /g,''))}">${safe(n)}</a>`;
+function katZeige(ort){katOffen.add(ort);katKacheln();const e=document.querySelector(`.kat[data-ort="${ort}"]`);if(e)e.scrollIntoView({block:'start'})}
+function katKacheln(){const box=$('katBox');box.hidden=!kataloge;if(!kataloge)return;
+ const tab=(titel,l)=>l.length?`<div><h4>${titel}</h4><table>${l.map(([s,n,z])=>`<tr><td>${safe(n)}</td><td>${safe(s)}</td><td>${z.split(' / ').map(safe).join('<br>')}</td></tr>`).join('')}</table></div>`:'';
+ const block=(art,titel,l)=>l.length?`<div class="block ${art}"><h4>${titel}</h4>${l.map(g=>`<h5>${safe(g.name)}${g.zusatz?`<small>${safe(g.zusatz)}</small>`:''}</h5><ul>${g.punkte.map(p=>`<li>${safe(p)}</li>`).join('')}</ul>`).join('')}</div>`:'';
+ const name=h=>{const k=[...KH,...KH_NACHBAR].find(x=>x.de===h.ort);return k?k[lang]:h.ort},eigen=h=>KH.some(x=>x.de===h.ort);
+ $('hKat').textContent=t('katTitel');$('katHin').textContent=t('katHin');
+ $('kats').innerHTML=kataloge.haeuser.map(h=>{const q=kataloge.quellen[h.quelle];return`<details class="kat${eigen(h)?'':' nachbar'}" data-ort="${safe(h.ort)}"${katOffen.has(h.ort)?' open':''}><summary><b>${t('khs')} ${safe(name(h))}</b><span class="stufe">${safe(h.stufe)}</span>${kzHtml(h)}</summary><div class="innen">${h.hinweis?`<div>${safe(h.hinweis)}</div>`:''}<div class="spalten">${block('ja','Zuweisen · Leistungsspektrum',h.ja)+block('nein','Nicht zuweisen · Negativliste',h.nein)+block('bedingt','Eingeschränkt · vor der Zuweisung Verfügbarkeit prüfen (über LNZ)',h.bedingt)}</div><div class="spalten">${tab('Fachdisziplinen',h.faecher)+tab('Diagnostik',h.diagnostik)}</div><p class="quelle">● Im Haus, 24/7 · ◐ Aktiver Dienst zu den genannten Zeiten, sonst Rufbereitschaft · ○ Nur zu den genannten Zeiten · – Nicht verfügbar<br>${t('katQuelle')}: ${safe(q.titel)} (${safe(q.von)}) · ${dokLink(h.pdf,t('katPdf'))}</p></div></details>`}).join('')+
+ Object.values(kataloge.quellen).flatMap(q=>q.listen.map(l=>`<details class="kat" data-ort="${safe(l.name)}"${katOffen.has(l.name)?' open':''}><summary><b>${safe(l.name)}</b></summary><div class="innen"><div>${safe(l.zusatz)}</div><ul>${l.punkte.map(p=>`<li>${safe(p)}</li>`).join('')}</ul><p class="quelle">${t('katQuelle')}: ${safe(q.titel)}</p></div></details>`)).join('');
+ if(kataloge.telefon.nummern.length)$('kats').insertAdjacentHTML('beforeend',`<details class="kat" data-ort="telefon"${katOffen.has('telefon')?' open':''}><summary><b>☎ ${t('telTitel')}</b></summary><div class="innen"><div>${safe(kataloge.telefon.titel)}</div><table>${kataloge.telefon.nummern.map(n=>`<tr><td>${safe(n[0])}</td><td style="width:auto;text-align:left">${telLink(n[1])}</td></tr>`).join('')}</table></div></details>`);
+ const sp=kataloge.stuetzpunkte;if(sp.zeilen.length)$('kats').insertAdjacentHTML('beforeend',`<details class="kat" data-ort="stuetzpunkte"${katOffen.has('stuetzpunkte')?' open':''}><summary><b>☎ ${t('spTitel')}</b></summary><div class="innen"><div style="overflow-x:auto"><table class="frei"><tr><th></th><th>${t('spTel')}</th><th>${t('mobil')}</th><th>${t('satellit')}</th><th>E-Mail</th></tr>${sp.zeilen.map(z=>`<tr><td><b>${safe(z[0])}</b></td><td>${telLink(z[1])}</td><td>${telLink(z[2])}</td><td>${telLink(z[3])}</td><td>${mailLink(z[4])}</td></tr>`).join('')}</table></div><p class="quelle">${safe(sp.hinweis)} · ${t('katQuelle')}: ${safe(sp.titel)}, ${safe(sp.stand)} · ${dokLink(sp.pdf,t('katPdf'))}</p></div></details>`);
+ if(kataloge.dokumente.length)$('kats').insertAdjacentHTML('beforeend',`<details class="kat" data-ort="dokumente"${katOffen.has('dokumente')?' open':''}><summary><b>📄 ${t('dokTitel')}</b></summary><div class="innen"><table>${kataloge.dokumente.map(x=>`<tr><td>${dokLink(x.pdf,x.titel)}</td><td style="width:auto;text-align:left">${safe(x.stand)}</td></tr>`).join('')}</table></div></details>`);
+ $('kats').querySelectorAll('.kat').forEach(e=>e.addEventListener('toggle',()=>{e.open?katOffen.add(e.dataset.ort):katOffen.delete(e.dataset.ort)}))}
+const katLocalize=localize;localize=function(){katLocalize();katKacheln()};
+if(qs.get('kataloge'))fetch(qs.get('kataloge'),{cache:'no-store',credentials:'same-origin'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{kataloge=d;katKacheln();render()}).catch(()=>{});
+wetterLaden();setInterval(wetterLaden,POLL_MS);
+/* ---- Traeger: Organe und Jahresabschluesse von HELI und Aiut Alpin Dolomites (oeffentlich: RUNTS, Vereinsseiten) ---- */
+const TRL={
+de:{titel:'Träger der Flugrettung: Organe und Bilanzen',hin:'Stand 18.12.2026. Beide Vereine sind ehrenamtliche Organisationen (ODV/EO) des Dritten Sektors und hinterlegen ihre Jahresabschlüsse im staatlichen Register RUNTS. Beträge in Euro, auf ganze Euro gerundet.',org:'Organe und Leitung',ein:'Erträge pro Jahr',oeff:'Verträge mit öffentlichen Körperschaften',rest:'übrige Erträge',tab:'Jahresabschlüsse',taetig:'Tätigkeit 2025',ertrag:'Erträge gesamt',davon:'davon Verträge mit öffentlichen Körperschaften',kosten:'Kosten gesamt',erg:'Ergebnis nach Steuern',ek:'Eigenkapital 31.12.',bank:'Flüssige Mittel 31.12.',bil:'Bilanzsumme 31.12.',posten:'Größte Posten 2025',aufw:'Kosten',ertr:'Erträge',quelle:'Quellen',suche:'Suche mit Steuernummer'},
+it:{titel:'Enti gestori dell’elisoccorso: organi e bilanci',hin:'Aggiornato al 18/12/2026. Entrambe le associazioni sono organizzazioni di volontariato (ODV) del Terzo settore e depositano i bilanci nel registro nazionale RUNTS. Importi in euro, arrotondati all’unità.',org:'Organi e direzione',ein:'Proventi per anno',oeff:'contratti con enti pubblici',rest:'altri proventi',tab:'Bilanci d’esercizio',taetig:'Attività 2025',ertrag:'Totale proventi',davon:'di cui contratti con enti pubblici',kosten:'Totale costi',erg:'Risultato dopo le imposte',ek:'Patrimonio netto 31/12',bank:'Disponibilità liquide 31/12',bil:'Totale attivo 31/12',posten:'Voci principali 2025',aufw:'Costi',ertr:'Proventi',quelle:'Fonti',suche:'ricerca con codice fiscale'}};
+const TRAEGER=[
+{id:'heli',name:{de:'HELI – Flugrettung Südtirol EO',it:'HELI – Elisoccorso Alto Adige ODV'},cf:'94106510210',wo:{de:'Bozen · Pelikan 1, 2 und 3',it:'Bolzano · Pelikan 1, 2 e 3'},
+org:[[['Mitgliederversammlung','Assemblea dei soci',''],['Kontrollorgan','Organo di controllo','Giulia Di Stefano, Peter Gliera, Robert Nicolussi']],
+[['Vorstand','Consiglio direttivo','Ivo Bonamico, Thomas Hellrigl, Alberto Covi; Marc Kaufmann (koopt.)']],
+[['Präsident','Presidente','Ivo Bonamico',1],['Vizepräsident','Vicepresidente','Thomas Hellrigl']],
+[['Direktor','Direttore','Stefan Viehweider',1],['Sanitätsdirektor','Direttore sanitario','Hannes Mutschlechner'],['Technischer Beirat','Comitato tecnico','']],
+[['Medizinische Leitung','Responsabili medici','P1 Marc Kaufmann · P2 Christian Masoner · P3 Maria Mair'],['Operative Leitung','Responsabili operativi','P1 Oliver Kasslatter · P2 C. Tamanini · P3 H. Gamper'],['Betreiberfirma','Operatore aereo','Avincis Aviation Italia S.p.A.']]],
+j:{ertrag:[12075612,13354527,15223541,14795166,14692619],davon:[10620336,11398989,14483091,14744612,14669474],kosten:[12075504,13354501,15222941,14794675,14690543],erg:[0,0,0,0,0],ek:[5500,15001,15001,15001,15001],bank:[1340162,247091,1109479,2488821,580775],bil:[3001315,2560749,2951526,2650344,2272121]},
+kosten:[['Nutzung von Gütern Dritter','Godimento beni di terzi',13019836],['Dienstleistungen','Servizi',1185669],['Allgemeine Verwaltung','Supporto generale',273871],['Material und Waren','Materiali e merci',172068],['Abschreibungen','Ammortamenti',29117]],
+ertraege:[['Verträge mit öffentlichen Körperschaften','Contratti con enti pubblici',14669474],['Bankzinsen','Interessi bancari',19684],['Sonstige','Altri',3361],['Private Beiträge','Contributi privati',100]],
+taetig:{de:'2.792 Einsätze, 109.960 Flugminuten, 2.652 Patienten. Pelikan 1: 1.066 · Pelikan 2: 1.011 · Pelikan 3: 715 Einsätze.',it:'2.792 interventi, 109.960 minuti di volo, 2.652 pazienti. Pelikan 1: 1.066 · Pelikan 2: 1.011 · Pelikan 3: 715 interventi.'},
+note:{de:'HELI weist jedes Jahr ein Ergebnis von 0 € aus. Die Hubschrauber gehören nicht dem Verein, sie werden von der Betreiberfirma gestellt. Laut Sozialbilanz 2025 ist der Hubschrauberbetrieb der mit Abstand größte Kostenpunkt.',it:'HELI chiude ogni anno con risultato pari a 0 €. Gli elicotteri non sono di proprietà dell’associazione, ma messi a disposizione dall’operatore aereo. Secondo il bilancio sociale 2025 l’esercizio degli elicotteri è di gran lunga la voce di costo maggiore.'},
+links:[['Transparenz','Trasparenza','https://www.heli.bz.it/de/verein/transparenz-943.html'],['Organigramm 05/2026','Organigramma 05/2026','https://www.heli.bz.it/de/verein/vorstand-organigramm-907.html']]},
+{id:'aad',name:{de:'Aiut Alpin Dolomites ODV',it:'Aiut Alpin Dolomites ODV'},cf:'94026630213',wo:{de:'Pontives, Lajen',it:'Pontives, Laion'},
+org:[[['Vollversammlung','Assemblea generale',{de:'19 Bergrettungsstellen',it:'19 stazioni di soccorso alpino'}],['Kontrollorgan und Revision','Organo di controllo e revisione','Piergiuseppe Nicoletti']],
+[['Vorstand','Consiglio direttivo','Josef Rainer, Andreas Anvidalfarei, Manuel Mayrl, Martin Riz, Manuel Soccol']],
+[['Präsident','Presidente','Adam Holzknecht',1],['Vizepräsident','Vicepresidente','Fabian Oberbacher']],
+[['Operativer Direktor','Direttore operativo','Martin Dejori'],['Sanitätsdirektor','Direttore sanitario','Alex Hofer'],['Technischer Direktor','Direttore tecnico','Hubert Moroder'],['Betreiberfirma','Operatore aereo','Star Work Sky s.a.s.']]],
+j:{ertrag:[2448148,4057822,4607398,4266576,4568772],davon:[1926526,3168537,4055991,3522429,3610529],kosten:[2446840,3460687,4356644,4248841,4546502],erg:[1308,597135,250754,17735,22270],ek:[5295857,7356713,7328159,7345894,7368263],bank:[2491034,4543830,3315884,5783094,5499534],bil:[6226956,7684499,8108963,9311153,8765726]},
+kosten:[['Dienstleistungen','Servizi',2337018],['Nutzung von Gütern Dritter','Godimento beni di terzi',918467],['Sonstige Aufwendungen','Oneri diversi di gestione',464124],['Rückstellungen','Accantonamenti',420000],['Abschreibungen','Ammortamenti',244800],['Material und Waren','Materiali e merci',83760],['Personal','Personale',78179]],
+ertraege:[['Verträge mit öffentlichen Körperschaften','Contratti con enti pubblici',3610529],['Leistungen an Dritte','Prestazioni a terzi',441531],['Fördermitglieder','Soci sostenitori',152226],['Andere Tätigkeiten','Attività diverse',147333],['5 Promille','5 per mille',123977],['Bankzinsen','Interessi bancari',47907],['Spenden','Erogazioni liberali',18732]],
+taetig:{de:'1.130 Einsätze, davon 113 mit Nachtsichtgerät, 1.142 Patienten, 3.480 Fördermitglieder, 13.198 Stunden Freiwilligenarbeit.',it:'1.130 interventi, di cui 113 con visori notturni, 1.142 pazienti, 3.480 soci sostenitori, 13.198 ore di volontariato.'},
+note:{de:'Ein gezeichnetes Organigramm veröffentlicht der Verein nicht. Die Darstellung folgt der Organliste auf der Vereinsseite und der Sozialbilanz 2025. Rückstellung 2025 für die Wartung der beiden Hubschrauber.',it:'L’associazione non pubblica un organigramma grafico. Lo schema segue l’elenco degli organi sul sito e il bilancio sociale 2025. Accantonamento 2025 per la manutenzione dei due elicotteri.'},
+links:[['Sozialbilanzen','Bilanci sociali','https://aiut-alpin-dolomites.com/bilanci-sociali/'],['Transparenz','Trasparenza','https://aiut-alpin-dolomites.com/pubblicita-e-trasparenza-legge-n-124-2017/'],['Vereinsorgane','Organi','https://aiut-alpin-dolomites.com/chi-siamo/']]}];
+const TRJ=[2021,2022,2023,2024,2025],trOffen=new Set();
+function traegerZeigen(){const L=TRL[lang],i=lang==='it'?1:0,tx=v=>typeof v==='object'?v[lang]:v;
+ const posten=l=>`<table class="geld">${l.map(p=>`<tr><td>${safe(p[i])}</td><td>${nf(p[2])}</td></tr>`).join('')}</table>`;
+ $('hTr').textContent=L.titel;$('trHin').textContent=L.hin;
+ $('trs').innerHTML=TRAEGER.map(v=>{const max=Math.max(...v.j.ertrag);
+  return`<details class="kat traeger" data-tr="${v.id}"${trOffen.has(v.id)?' open':''}><summary><b>${safe(v.name[lang])}</b><span class="stufe">${safe(v.wo[lang])}</span></summary><div class="innen">
+<div><h4>${L.org}</h4><div class="org">${v.org.map(r=>`<div class="reihe">${r.map(f=>`<div class="feld${f[3]?' leitung':''}"><small>${safe(f[i])}</small>${safe(tx(f[2]))}</div>`).join('')}</div>`).join('')}</div></div>
+<div><h4>${L.ein}</h4><div class="balken">${TRJ.map((j,n)=>{const a=v.j.ertrag[n],o=v.j.davon[n];return`<span>${j}</span><span class="bahn"><i style="width:${o/max*100}%" title="${L.oeff}: ${nf(o)} €"></i><i style="width:${(a-o)/max*100}%" title="${L.rest}: ${nf(a-o)} €"></i></span><span class="zahl">${nf(a/1e6,2)} Mio. €</span>`}).join('')}</div><p class="quelle legende" style="margin-top:6px"><i></i>${L.oeff}<i class="hell"></i>${L.rest}</p></div>
+<div><h4>${L.tab}</h4><div class="rollen"><table class="geld"><tr><th></th>${TRJ.map(j=>`<th>${j}</th>`).join('')}</tr>${['ertrag','davon','kosten','erg','ek','bank','bil'].map(k=>`<tr${k==='ertrag'||k==='kosten'||k==='erg'?' class="fett"':''}><td>${L[k]}</td>${v.j[k].map(z=>`<td>${nf(z)}</td>`).join('')}</tr>`).join('')}</table></div></div>
+<div class="spalten"><div><h4>${L.posten}: ${L.aufw}</h4>${posten(v.kosten)}</div><div><h4>${L.posten}: ${L.ertr}</h4>${posten(v.ertraege)}</div></div>
+<div><h4>${L.taetig}</h4>${safe(v.taetig[lang])}</div><div>${safe(v.note[lang])}</div>
+<p class="quelle">${L.quelle}: <a href="https://servizi.lavoro.gov.it/runts/it-it/Ricerca-enti" target="_blank" rel="noopener">RUNTS</a> (${L.suche} ${v.cf}) · ${v.links.map(l=>`<a href="${l[2]}" target="_blank" rel="noopener">${safe(l[i])}</a>`).join(' · ')}</p></div></details>`}).join('');
+ document.querySelectorAll('#trs details').forEach(d=>d.addEventListener('toggle',()=>{trOffen[d.open?'add':'delete'](d.dataset.tr)}))}
+const trLocalize=localize;localize=function(){trLocalize();traegerZeigen()};
+localize();refresh();setInterval(refresh,POLL_MS);setInterval(()=>{if(data)render(false)},60000);
+})();</script></body></html>
